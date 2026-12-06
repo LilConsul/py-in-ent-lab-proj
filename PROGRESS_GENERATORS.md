@@ -32,5 +32,3 @@ How do you stop early without leaving the raw file open?
 What can still grow without bound even though the live memory is bounded?
 
 What should the future plot do before the first measurement arrives?
-
-

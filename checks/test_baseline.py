@@ -4,13 +4,14 @@ From the project folder:
     python -m unittest discover -s checks -p "test_*.py" -v
 These checks do not call unfinished student functions.
 """
+
 import copy
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from analysis import basic_summary, select_series
 from calibration import calibrate_value
@@ -31,13 +32,16 @@ class BaselineChecks(unittest.TestCase):
 
     def test_basic_statistics(self):
         """Check the numbers that the first run displays."""
-        self.assertEqual(basic_summary([20.0, 21.0, 22.0]),
-                         {"count": 3, "mean": 21.0, "minimum": 20.0, "maximum": 22.0})
+        self.assertEqual(
+            basic_summary([20.0, 21.0, 22.0]),
+            {"count": 3, "mean": 21.0, "minimum": 20.0, "maximum": 22.0},
+        )
 
     def test_empty_selection(self):
         """Missing observations must not become invented zero measurements."""
-        self.assertEqual(basic_summary([]),
-                         {"count": 0, "mean": None, "minimum": None, "maximum": None})
+        self.assertEqual(
+            basic_summary([]), {"count": 0, "mean": None, "minimum": None, "maximum": None}
+        )
 
     def test_series_selection(self):
         """Use the complete identity and consume a one-use iterator correctly."""
@@ -100,12 +104,19 @@ class BaselineChecks(unittest.TestCase):
 
     def test_imports_are_quiet(self):
         """Importing modules must not start a run or create files."""
-        code = ("import sys; sys.path.insert(0, " + repr(str(ROOT)) + "); "
-                "import run, readers, calibration, analysis, storage, logging_service; "
-                "import configuration, processing")
+        code = (
+            "import sys; sys.path.insert(0, " + repr(str(ROOT)) + "); "
+            "import run, readers, calibration, analysis, storage, logging_service; "
+            "import configuration, processing"
+        )
         with tempfile.TemporaryDirectory() as folder:
-            result = subprocess.run([sys.executable, "-B", "-c", code], cwd=folder,
-                                    text=True, capture_output=True, check=True)
+            result = subprocess.run(
+                [sys.executable, "-B", "-c", code],
+                cwd=folder,
+                text=True,
+                capture_output=True,
+                check=True,
+            )
             self.assertEqual(result.stdout, "")
             self.assertEqual(result.stderr, "")
             self.assertEqual(list(Path(folder).iterdir()), [])

@@ -3,6 +3,7 @@
 Run: python run_finite.py
 Start here before moving to the configuration-based run.py. No config file is read.
 """
+
 import logging
 import sys
 from pathlib import Path
@@ -29,8 +30,10 @@ def main() -> None:
     """Read -> explore -> select -> calibrate -> summarise -> save."""
     # Configuration-file validation is the next stage. For this visible-settings
     # example, at least guard against accidentally using the input as a destination.
-    targets = [OUTPUT_DIR / name for name in
-               ("run.log", "calibrated.csv", "calibrated.jsonl", "summary.json")]
+    targets = [
+        OUTPUT_DIR / name
+        for name in ("run.log", "calibrated.csv", "calibrated.jsonl", "summary.json")
+    ]
     if INPUT_PATH.resolve() in [path.resolve() for path in targets]:
         raise ValueError("An output/log path must not overwrite the input file.")
     configure_logging("INFO", OUTPUT_DIR / "run.log")
@@ -44,8 +47,7 @@ def main() -> None:
 
     selected_readings = select_series(raw_readings, **SELECTION)
     LOGGER.info("Selected %d records for %s", len(selected_readings), SELECTION)
-    calibrated_readings = [calibrate_reading(record, SCALE, OFFSET)
-                           for record in selected_readings]
+    calibrated_readings = [calibrate_reading(record, SCALE, OFFSET) for record in selected_readings]
     LOGGER.info("Calibration enabled: scale=%s, offset=%s", SCALE, OFFSET)
     if not calibrated_readings:
         LOGGER.warning("Selection is empty; no readings were calibrated.")
@@ -55,15 +57,18 @@ def main() -> None:
     # One selected result, two serialisations: both writers are completed examples.
     save_csv(OUTPUT_DIR / "calibrated.csv", calibrated_readings)
     save_jsonl(OUTPUT_DIR / "calibrated.jsonl", calibrated_readings)
-    save_json(OUTPUT_DIR / "summary.json", {
-        "source": {"path": str(INPUT_PATH), "format": INPUT_FORMAT},
-        "series": {**SELECTION, "unit": UNITS[SELECTION["metric"]]},
-        "calibration_applied": True,
-        "calibration": {"enabled": True, "scale": SCALE, "offset": OFFSET},
-        "summary": summary,
-        "raw_exploration": exploration,
-        "raw_series_summaries": raw_summaries,
-    })
+    save_json(
+        OUTPUT_DIR / "summary.json",
+        {
+            "source": {"path": str(INPUT_PATH), "format": INPUT_FORMAT},
+            "series": {**SELECTION, "unit": UNITS[SELECTION["metric"]]},
+            "calibration_applied": True,
+            "calibration": {"enabled": True, "scale": SCALE, "offset": OFFSET},
+            "summary": summary,
+            "raw_exploration": exploration,
+            "raw_series_summaries": raw_summaries,
+        },
+    )
     for path in targets[1:]:
         LOGGER.info("Saved %s", path)
     print("Calibrated summary:", summary)

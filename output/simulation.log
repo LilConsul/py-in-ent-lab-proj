@@ -1,0 +1,4 @@
+INFO | __main__ | Loaded configuration: /home/szumlat/room_visual/config/dashboard_live.json
+INFO | run_stream | Recording session: /home/szumlat/room_visual/output/sessions/20261118T071113_580286Z_24423469
+INFO | run_stream | Ctrl+C received; closing the current recording.
+INFO | run_stream | Session interrupted: 7732 raw readings saved

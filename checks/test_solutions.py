@@ -3,16 +3,17 @@
 Read the small original checks first. These tests add unusual inputs, path safety,
 non-mutation and integration checks. All output is isolated in temporary folders.
 """
+
 import copy
 import itertools
 import json
 import logging
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from analysis import explore_data, extended_summary, summarise_by_series
 from calibration import calibrate_reading
@@ -105,9 +106,12 @@ class ReaderAndAnalysisChecks(unittest.TestCase):
 
     def test_all_three_identity_parts_keep_groups_separate(self):
         record = self.records[0]
-        readings = [record, {**record, "room": "office", "value": 10.0},
-                    {**record, "sensor_id": "station-02", "value": 30.0},
-                    {**record, "metric": "humidity", "unit": "%", "value": 50.0}]
+        readings = [
+            record,
+            {**record, "room": "office", "value": 10.0},
+            {**record, "sensor_id": "station-02", "value": 30.0},
+            {**record, "metric": "humidity", "unit": "%", "value": 50.0},
+        ]
         results = summarise_by_series(readings)
         self.assertEqual(len(results), 4)
         self.assertEqual(sorted(r["summary"]["mean"] for r in results), [10, 20, 30, 50])
@@ -115,8 +119,9 @@ class ReaderAndAnalysisChecks(unittest.TestCase):
 
     def test_office_temperature_is_not_the_laboratory_average(self):
         summaries = summarise_by_series(self.records)
-        office = next(r for r in summaries
-                      if r["room"] == "office" and r["metric"] == "temperature")
+        office = next(
+            r for r in summaries if r["room"] == "office" and r["metric"] == "temperature"
+        )
         self.assertAlmostEqual(office["summary"]["mean"], 23.5)
 
     def test_grouping_rejects_inconsistent_units(self):
@@ -138,6 +143,7 @@ class ReaderAndAnalysisChecks(unittest.TestCase):
     def test_pipeline_consumes_original_source_only_once(self):
         class OnePass:
             """Fail if a consumer tries to start the original iterable twice."""
+
             def __init__(self, records):
                 self.records = records
                 self.calls = 0
@@ -170,8 +176,9 @@ class ReaderAndAnalysisChecks(unittest.TestCase):
         self.assertEqual(result["readings"], [])
         self.assertTrue(result["calibration_applied"])
         self.assertEqual(result["summary"]["count"], 0)
-        self.assertTrue(all(value is None for key, value in result["summary"].items()
-                            if key != "count"))
+        self.assertTrue(
+            all(value is None for key, value in result["summary"].items() if key != "count")
+        )
 
 
 class StorageAndLoggingChecks(unittest.TestCase):
@@ -181,8 +188,10 @@ class StorageAndLoggingChecks(unittest.TestCase):
         record = read_csv(ROOT / "data" / "tiny.csv")[0]
         rows = [calibrate_reading({**record, "room": 'Zażółć, "test"\nroom'}, 1.02, -0.4)]
         with tempfile.TemporaryDirectory() as directory:
-            for name, writer, reader in (("x.csv", save_csv, read_csv),
-                                         ("x.jsonl", save_jsonl, read_jsonl)):
+            for name, writer, reader in (
+                ("x.csv", save_csv, read_csv),
+                ("x.jsonl", save_jsonl, read_jsonl),
+            ):
                 with self.subTest(name=name):
                     path = Path(directory) / "nested" / name
                     writer(path, rows)
@@ -244,14 +253,28 @@ class ConfigurationChecks(unittest.TestCase):
             for replacement in (None, [], "text", 1):
                 config = example_config()
                 config[section] = replacement
-                with self.subTest(section=section, value=replacement), self.assertRaises(ValueError):
+                with (
+                    self.subTest(section=section, value=replacement),
+                    self.assertRaises(ValueError),
+                ):
                     validate_config(config)
 
     def test_no_implicit_numeric_or_boolean_conversion(self):
         cases = [("enabled", value) for value in ("false", 0, 1, None)]
-        cases += [(key, value) for key in ("scale", "offset")
-                  for value in (True, False, "1.0", None, float("inf"), -float("inf"),
-                                float("nan"), 10 ** 1000)]
+        cases += [
+            (key, value)
+            for key in ("scale", "offset")
+            for value in (
+                True,
+                False,
+                "1.0",
+                None,
+                float("inf"),
+                -float("inf"),
+                float("nan"),
+                10**1000,
+            )
+        ]
         for key, value in cases:
             config = example_config()
             config["calibration"][key] = value
@@ -265,13 +288,21 @@ class ConfigurationChecks(unittest.TestCase):
             validate_config(config)
 
     def test_whitespace_only_text_and_non_text_paths_are_rejected(self):
-        for section, key in (("input", "path"), ("selection", "room"),
-                             ("selection", "sensor_id"), ("output", "readings_path"),
-                             ("output", "summary_path"), ("logging", "path")):
+        for section, key in (
+            ("input", "path"),
+            ("selection", "room"),
+            ("selection", "sensor_id"),
+            ("output", "readings_path"),
+            ("output", "summary_path"),
+            ("logging", "path"),
+        ):
             for value in (" \t ", 0, [], {}):
                 config = example_config()
                 config[section][key] = value
-                with self.subTest(field=f"{section}.{key}", value=value), self.assertRaises(ValueError):
+                with (
+                    self.subTest(field=f"{section}.{key}", value=value),
+                    self.assertRaises(ValueError),
+                ):
                     validate_config(config)
 
     def test_valid_strings_keep_their_spelling(self):
@@ -283,11 +314,13 @@ class ConfigurationChecks(unittest.TestCase):
         self.assertEqual(config, before)
 
     def test_exact_choices_reject_wrong_case_and_containers(self):
-        for section, key, value in (("input", "format", "CSV"),
-                                    ("selection", "metric", "Temperature"),
-                                    ("logging", "level", "info"),
-                                    ("input", "format", []),
-                                    ("selection", "metric", {})):
+        for section, key, value in (
+            ("input", "format", "CSV"),
+            ("selection", "metric", "Temperature"),
+            ("logging", "level", "info"),
+            ("input", "format", []),
+            ("selection", "metric", {}),
+        ):
             config = example_config()
             config[section][key] = value
             with self.subTest(field=f"{section}.{key}"), self.assertRaises(ValueError):
@@ -315,26 +348,39 @@ class ConfigurationChecks(unittest.TestCase):
             self.assertIsNone(result["logging"]["path"])
 
     def test_all_six_pairs_of_destinations_are_checked(self):
-        fields = [("input", "path"), ("output", "readings_path"),
-                  ("output", "summary_path"), ("logging", "path")]
+        fields = [
+            ("input", "path"),
+            ("output", "readings_path"),
+            ("output", "summary_path"),
+            ("logging", "path"),
+        ]
         with tempfile.TemporaryDirectory() as directory:
             for one, two in itertools.combinations(fields, 2):
                 config = example_config()
                 config[one[0]][one[1]] = "../shared"
                 config[two[0]][two[1]] = "../unused/../shared"
-                with self.subTest(one=one, two=two), self.assertRaisesRegex(ValueError, "collision"):
+                with (
+                    self.subTest(one=one, two=two),
+                    self.assertRaisesRegex(ValueError, "collision"),
+                ):
                     resolve_paths(config, Path(directory) / "config")
 
     def test_all_outputs_are_prevented_from_overwriting_config(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "settings.json"
-            for section, key in (("output", "readings_path"), ("output", "summary_path"),
-                                 ("logging", "path")):
+            for section, key in (
+                ("output", "readings_path"),
+                ("output", "summary_path"),
+                ("logging", "path"),
+            ):
                 config = example_config()
                 config[section][key] = path.name
                 text = json.dumps(config)
                 path.write_text(text, encoding="utf-8")
-                with self.subTest(field=f"{section}.{key}"), self.assertRaisesRegex(ValueError, "configuration"):
+                with (
+                    self.subTest(field=f"{section}.{key}"),
+                    self.assertRaisesRegex(ValueError, "configuration"),
+                ):
                     load_config(path)
                 self.assertEqual(path.read_text(encoding="utf-8"), text)
 
@@ -364,8 +410,13 @@ class ApplicationChecks(unittest.TestCase):
 
     def run_script(self, script="run.py", *args):
         # Deliberately start outside the project to test path anchoring.
-        return subprocess.run([sys.executable, "-B", str(self.project / script), *args],
-                              cwd=self.base, text=True, capture_output=True, timeout=15)
+        return subprocess.run(
+            [sys.executable, "-B", str(self.project / script), *args],
+            cwd=self.base,
+            text=True,
+            capture_output=True,
+            timeout=15,
+        )
 
     def save_config(self, config):
         self.config_path.write_text(json.dumps(config), encoding="utf-8")
@@ -482,9 +533,18 @@ class ApplicationChecks(unittest.TestCase):
         self.assertEqual(report["raw_exploration"]["record_count"], 36)
 
     def test_importing_both_entry_points_does_not_create_outputs(self):
-        code = "import sys; sys.path.insert(0, " + repr(str(self.project)) + "); import run, run_finite"
-        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=self.base,
-                                text=True, capture_output=True, timeout=15)
+        code = (
+            "import sys; sys.path.insert(0, "
+            + repr(str(self.project))
+            + "); import run, run_finite"
+        )
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            cwd=self.base,
+            text=True,
+            capture_output=True,
+            timeout=15,
+        )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "")
         self.assertEqual(result.stderr, "")

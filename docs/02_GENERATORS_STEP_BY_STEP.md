@@ -12,6 +12,7 @@ def three_values():
     yield 21.0
     yield 22.0
 
+
 values = three_values()
 print(next(values))
 print(next(values))

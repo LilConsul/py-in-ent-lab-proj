@@ -5,12 +5,13 @@ Run from the project folder:
 An unimplemented task is SKIPPED with its task ID. A skip does not mean a pass.
 Once you replace its NotImplementedError, the relevant check starts checking it.
 """
+
 import copy
 import json
 import logging
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from analysis import explore_data, extended_summary, summarise_by_series
 from calibration import calibrate_reading
@@ -88,21 +89,41 @@ class TaskChecks(unittest.TestCase):
         self.assertEqual(info["time_end"], "2026-10-01T12:05:00+00:00")
         self.assertEqual(len(info["series"]), 6)
         self.assertEqual({s["count"] for s in info["series"]}, {6})
-        self.assertEqual(info["series"], sorted(info["series"],
-                         key=lambda s: (s["room"], s["sensor_id"], s["metric"])))
+        self.assertEqual(
+            info["series"],
+            sorted(info["series"], key=lambda s: (s["room"], s["sensor_id"], s["metric"])),
+        )
         self.assertEqual(self.records, before)
 
     def test_E1_empty_inventory(self):
         """An empty file has no start time, rooms or measurement series."""
-        self.assertEqual(self.task(explore_data, []),
-                         {"record_count": 0, "rooms": [], "sensor_ids": [], "metrics": [],
-                          "time_start": None, "time_end": None, "series": []})
+        self.assertEqual(
+            self.task(explore_data, []),
+            {
+                "record_count": 0,
+                "rooms": [],
+                "sensor_ids": [],
+                "metrics": [],
+                "time_start": None,
+                "time_end": None,
+                "series": [],
+            },
+        )
 
     def test_S1_statistics_and_small_samples(self):
         """Check sample, not population, standard deviation and both warm-up cases."""
         result = self.task(extended_summary, [20.0, 21.0, 22.0])
-        self.assertEqual(result, {"count": 3, "mean": 21.0, "minimum": 20.0,
-                                 "maximum": 22.0, "median": 21.0, "sample_sd": 1.0})
+        self.assertEqual(
+            result,
+            {
+                "count": 3,
+                "mean": 21.0,
+                "minimum": 20.0,
+                "maximum": 22.0,
+                "median": 21.0,
+                "sample_sd": 1.0,
+            },
+        )
         self.assertIsNone(self.task(extended_summary, [20.0])["sample_sd"])
         empty = self.task(extended_summary, [])
         self.assertIsNone(empty["sample_sd"])
@@ -112,8 +133,12 @@ class TaskChecks(unittest.TestCase):
         """A single output file may contain separate summaries, never a mixed-unit mean."""
         result = self.task(summarise_by_series, self.records)
         self.assertEqual(len(result), 6)
-        lab = next(s for s in result if (s["room"], s["sensor_id"], s["metric"]) ==
-                   ("laboratory", "station-01", "temperature"))
+        lab = next(
+            s
+            for s in result
+            if (s["room"], s["sensor_id"], s["metric"])
+            == ("laboratory", "station-01", "temperature")
+        )
         self.assertAlmostEqual(lab["summary"]["mean"], 21.0)
         self.assertEqual(lab["unit"], "C")
         self.assertEqual(self.task(summarise_by_series, []), [])
@@ -133,8 +158,9 @@ class TaskChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "new" / "readings.jsonl"
             self.task(save_jsonl, path, self.records)
-            self.assertEqual([json.loads(line) for line in path.read_text().splitlines()],
-                             self.records)
+            self.assertEqual(
+                [json.loads(line) for line in path.read_text().splitlines()], self.records
+            )
             self.task(save_jsonl, path, [])
             self.assertEqual(path.read_text(), "")
 
@@ -164,10 +190,16 @@ class TaskChecks(unittest.TestCase):
     def test_X1_invalid_choices(self):
         """Reject typos and wrong value types before any output is opened."""
         self.task(validate_config, self.config)  # One skip if X1 is not started yet.
-        changes = [("input", "format", "xml"), ("selection", "room", ""),
-                   ("selection", "metric", "voltage"), ("calibration", "enabled", "false"),
-                   ("calibration", "scale", True), ("calibration", "offset", float("nan")),
-                   ("logging", "level", "INF0"), ("output", "summary_path", "")]
+        changes = [
+            ("input", "format", "xml"),
+            ("selection", "room", ""),
+            ("selection", "metric", "voltage"),
+            ("calibration", "enabled", "false"),
+            ("calibration", "scale", True),
+            ("calibration", "offset", float("nan")),
+            ("logging", "level", "INF0"),
+            ("output", "summary_path", ""),
+        ]
         for section, key, value in changes:
             with self.subTest(section=section, key=key):
                 config = copy.deepcopy(self.config)
@@ -213,8 +245,12 @@ class TaskChecks(unittest.TestCase):
         """Pass a one-use iterator; select first, calibrate once, then summarise."""
         before = copy.deepcopy(self.records)
         settings_before = copy.deepcopy(self.config)
-        result = self.task(process_readings, iter(self.records), self.config["selection"],
-                           self.config["calibration"])
+        result = self.task(
+            process_readings,
+            iter(self.records),
+            self.config["selection"],
+            self.config["calibration"],
+        )
         self.assertEqual(len(result["readings"]), 6)
         self.assertAlmostEqual(result["summary"]["mean"], 21.02)
         self.assertTrue(result["calibration_applied"])
@@ -224,7 +260,9 @@ class TaskChecks(unittest.TestCase):
     def test_X3_disabled_and_empty(self):
         """Disabling calibration is explicit; an empty selection remains empty."""
         calibration = {"enabled": False, "scale": 100.0, "offset": 200.0}
-        result = self.task(process_readings, iter(self.records), self.config["selection"], calibration)
+        result = self.task(
+            process_readings, iter(self.records), self.config["selection"], calibration
+        )
         self.assertAlmostEqual(result["summary"]["mean"], 21.0)
         self.assertFalse(result["calibration_applied"])
         empty = self.task(process_readings, iter([]), self.config["selection"], calibration)

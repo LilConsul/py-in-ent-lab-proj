@@ -3,6 +3,7 @@
 CSV is the original worked example. R1 and R2 now supply equivalent JSON and
 JSON Lines readers. Every format uses parse_record as the same input boundary.
 """
+
 import csv
 import json
 from pathlib import Path

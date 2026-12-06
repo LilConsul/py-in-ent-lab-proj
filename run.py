@@ -3,6 +3,7 @@
 Run `python run.py` for the unchanged finite example, or use the new JSON files
 under config/. Importing this module starts neither acquisition nor file writing.
 """
+
 import argparse
 import logging
 from pathlib import Path
@@ -29,9 +30,13 @@ def main(config_path: Path = ROOT / "config" / "example.json") -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Read a file or record paced sensor generators.")
-    parser.add_argument("config", nargs="?", type=Path,
-                        default=ROOT / "config" / "example.json",
-                        help="JSON configuration (relative CLI paths start in your terminal directory)")
+    parser.add_argument(
+        "config",
+        nargs="?",
+        type=Path,
+        default=ROOT / "config" / "example.json",
+        help="JSON configuration (relative CLI paths start in your terminal directory)",
+    )
     args = parser.parse_args()
     try:
         main(args.config)

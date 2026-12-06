@@ -3,6 +3,7 @@
 The console tells you what is happening now; the optional file keeps earlier runs.
 Numerical functions remain quiet. A log is not a measurement-data product.
 """
+
 import logging
 from pathlib import Path
 from typing import Optional
@@ -24,5 +25,6 @@ def configure_logging(level: str = "INFO", log_path: Optional[Path] = None) -> N
 
     # Replacing the entry point's old handlers prevents duplicate messages.
     # This global reset suits our standalone script, not a general-purpose library.
-    logging.basicConfig(level=level, handlers=handlers, force=True,
-                        format="%(levelname)s | %(name)s | %(message)s")
+    logging.basicConfig(
+        level=level, handlers=handlers, force=True, format="%(levelname)s | %(name)s | %(message)s"
+    )
