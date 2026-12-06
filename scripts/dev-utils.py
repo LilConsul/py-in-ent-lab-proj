@@ -32,3 +32,54 @@ def dashboard() -> None:
         *sys.argv[1:],
     ]
     raise SystemExit(subprocess.call(command, cwd=ROOT))
+
+
+def live() -> None:
+    """Run the live simulated room sensor session."""
+    config = sys.argv[1] if len(sys.argv) > 1 else "config/dashboard_live.json"
+    raise SystemExit(subprocess.call([sys.executable, "run.py", config], cwd=ROOT))
+
+
+def finite() -> None:
+    """Run the finite-file or configured workflow."""
+    raise SystemExit(subprocess.call([sys.executable, "run.py", *sys.argv[1:]], cwd=ROOT))
+
+
+def checks() -> None:
+    """Run the project unit checks."""
+    raise SystemExit(
+        subprocess.call(
+            [
+                sys.executable,
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "checks",
+                "-p",
+                "*.py",
+                "-v",
+            ],
+            cwd=ROOT,
+        )
+    )
+
+
+def browser_checks() -> None:
+    """Run the Streamlit AppTest browser checks."""
+    raise SystemExit(
+        subprocess.call(
+            [
+                sys.executable,
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "browser_checks",
+                "-p",
+                "test_*.py",
+                "-v",
+            ],
+            cwd=ROOT,
+        )
+    )

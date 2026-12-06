@@ -8,6 +8,10 @@ dependencies = ["streamlit>=1.37,<2"]
 [project.scripts]
 test = "scripts:test"
 dashboard = "scripts:dashboard"
+live = "scripts:live"
+finite = "scripts:finite"
+checks = "scripts:checks"
+browser-checks = "scripts:browser_checks"
 
 [build-system]
 requires = ["setuptools>=68"]

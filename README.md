@@ -30,7 +30,7 @@ they use the locked project environment.
 The bundled source is an offline synthetic demo; it does not need a collector:
 
 ```bash
-uv run streamlit run dashboard.py --server.address=127.0.0.1
+uv run dashboard
 ```
 
 Open the local address printed by Streamlit. Keep the dashboard bound to
@@ -41,7 +41,7 @@ localhost; this example does not include authentication.
 In a second terminal from the project directory:
 
 ```bash
-uv run python run.py config/dashboard_live.json
+uv run live
 ```
 
 In the dashboard, rescan the session folders and select that session's
@@ -49,7 +49,7 @@ In the dashboard, rescan the session folders and select that session's
 updates a bounded snapshot; browser refreshes only read the snapshot and do not
 change the sampling rate. Stop collection with Ctrl+C.
 
-The finite-file workflow is still available with `uv run python run.py`.
+The finite-file workflow is available with `uv run finite`.
 Other simulation examples are in `config/`.
 
 ## Data and analysis
@@ -69,8 +69,9 @@ grow over time.
 ## Checks
 
 ```bash
-uv run python -m unittest discover -s checks -p "*.py" -v
-uv run python -m unittest discover -s browser_checks -p "test_*.py" -v
+uv run checks
+uv run browser-checks
+uv run test
 ```
 
 Browser checks use Streamlit's AppTest and are not a substitute for opening the
