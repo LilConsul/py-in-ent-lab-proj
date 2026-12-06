@@ -2,8 +2,33 @@
 name = "room-sensor-dashboard"
 version = "0.1.0"
 description = "Room sensor acquisition, analysis, and read-only dashboard"
-requires-python = ">=3.11"
+requires-python = ">=3.15,<3.16"
 dependencies = ["streamlit>=1.37,<2"]
 
-[tool.uv]
-package = false
+[project.scripts]
+test = "scripts:test"
+dashboard = "scripts:dashboard"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["scripts"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py315"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
