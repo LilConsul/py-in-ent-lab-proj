@@ -46,11 +46,10 @@ a Streamlit/browser test. The source also passed compilation and uses the offici
 fragment/line-chart APIs linked in CHANGES_VISUALISATION.md.
 
 Four optional **real AppTest** checks are included in `browser_checks/`; all four
-correctly skipped here because Streamlit was unavailable. After installing
-`requirements-dashboard.txt`, run:
+correctly skipped here because Streamlit was unavailable. After running `uv sync`, run:
 
 ```bash
-python -m unittest discover -s browser_checks -p "test_*.py" -v
+uv run python -m unittest discover -s browser_checks -p "test_*.py" -v
 ```
 
 AppTest itself is not a live browser. Follow the compact handouts for the final

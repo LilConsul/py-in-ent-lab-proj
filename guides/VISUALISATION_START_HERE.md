@@ -35,11 +35,11 @@ recording still works. A slope is not a prediction or a significance claim.
 
 ## 3. Open the browser
 
-Use a Python 3.11+ environment. From the project folder:
+Use uv with Python 3.11 or newer. From the project folder:
 
 ```bash
-python -m pip install -r requirements-dashboard.txt
-python -m streamlit run dashboard.py --server.address=127.0.0.1
+uv sync
+uv run streamlit run dashboard.py --server.address=127.0.0.1
 ```
 
 Open the local address printed in the terminal. The default source is an
@@ -49,7 +49,7 @@ identifies an unfinished V3/V4 instead of showing a long traceback.
 Now start collection in a second terminal:
 
 ```bash
-python run.py config/dashboard_live.json
+uv run python run.py config/dashboard_live.json
 ```
 
 Click **Rescan session folders** and select the new session's `latest.json`.
@@ -74,13 +74,13 @@ in the collector config and restart it; browser checkboxes only hide/show curves
 ## 5. Check your work
 
 ```bash
-python -m unittest discover -s checks -p "test_visualisation.py" -v
+uv run python -m unittest discover -s checks -p "test_visualisation.py" -v
 ```
 
 Append `-k V3` to focus on one task. **Skipped means unfinished**, not passed.
 Aim for zero skips after V1–V4. Run all checks with `-p "*.py"`.
 
-To view finite file results, run `python run.py` and select
+To view finite file results, run `uv run python run.py` and select
 `output/summary.latest.json`. For a finished recording, run its printed offline
 command and paste the resulting snapshot path. The live window and whole-file
 summary can differ because they describe different samples.

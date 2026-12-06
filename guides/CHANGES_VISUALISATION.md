@@ -12,7 +12,7 @@ bodies, task labels, and the README/version-specific validation notes.
 - `trend_analysis.py`: pure moving average and irregular-time least-squares trend.
 - `visualisation_config.py`: two optional validated settings and a derived file path.
 - Compact working/solution handouts, test commands, new tests, synthetic demo JSON,
-  an optional dashboard requirements file, and `config/dashboard_live.json`.
+  uv project metadata, and `config/dashboard_live.json`.
 
 ## Small edits to the existing application
 

@@ -1,7 +1,7 @@
 """Optional real Streamlit AppTest checks. These do not replace a browser test.
 
-Install requirements-dashboard.txt first. Run from the project folder with:
-python -m unittest discover -s browser_checks -p 'test_*.py' -v
+Run `uv sync` first, then from the project folder:
+uv run python -m unittest discover -s browser_checks -p 'test_*.py' -v
 """
 import importlib.util
 from pathlib import Path

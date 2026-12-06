@@ -20,18 +20,16 @@ sensors → raw archive → select/calibrate → bounded window → statistics/t
 short guides for the same meeting. Earlier guides are retained as optional
 reference; they describe their original stages.
 
-This is still a folder, not an installable package: no pyproject.toml, manifest,
-Git setup, database, JavaScript, API server or background worker framework.
+The project uses `pyproject.toml` and `uv.lock` to manage its environment. It
+remains a folder of ordinary Python modules, not an installable Python package.
 
 ## 1. Try the offline example
 
-Use a **Python 3.11+ environment** for the dashboard. The collector has no new
-third-party dependencies. Check which interpreter your terminal uses:
+Use **uv** and Python 3.11 or newer. From the project folder:
 
 ```bash
-python --version
-python -m pip install -r requirements-dashboard.txt
-python -m streamlit run dashboard.py --server.address=127.0.0.1
+uv sync
+uv run streamlit run dashboard.py --server.address=127.0.0.1
 ```
 
 Open the local URL printed by Streamlit (normally http://127.0.0.1:8501).
@@ -43,7 +41,7 @@ No sensor process is needed to inspect it.
 In another terminal, inside the same project folder:
 
 ```bash
-python run.py config/dashboard_live.json
+uv run python run.py config/dashboard_live.json
 ```
 
 The selected temperature channel samples once per second; other channels retain
@@ -54,13 +52,13 @@ complete dashboard command with an explicit path. Stop collection with Ctrl+C.
 The existing five-second example remains unchanged:
 
 ```bash
-python run.py config/simulation_10_readings.json
+uv run python run.py config/simulation_10_readings.json
 ```
 
 ## 3. View the finite file workflow
 
 ```bash
-python run.py
+uv run python run.py
 ```
 
 Select `output/summary.latest.json` after rescanning. The CSV and full summary are
