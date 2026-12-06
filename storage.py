@@ -3,6 +3,7 @@
 All writers replace their target. Only operational logging uses append mode.
 The entry point/configuration must ensure that output never targets an input file.
 """
+
 import csv
 import json
 from pathlib import Path
@@ -35,8 +36,9 @@ def save_jsonl(path: Path, readings: list[dict]) -> None:
     """SOLUTION W2: replace a snapshot containing one complete JSON object per line."""
     # This assignment is finite. Preparing the text first detects invalid JSON
     # values before opening an existing output in replacement mode.
-    text = "".join(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n"
-                   for record in readings)
+    text = "".join(
+        json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n" for record in readings
+    )
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")  # Empty input writes an empty file.

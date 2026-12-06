@@ -1,4 +1,5 @@
 """Two optional settings, kept separate from the previous configuration exercise."""
+
 from copy import deepcopy
 
 DEFAULTS = {"moving_average_samples": 5, "file_window_size": 300}
@@ -7,9 +8,9 @@ DEFAULTS = {"moving_average_samples": 5, "file_window_size": 300}
 def extract_visualisation(raw: dict) -> tuple[dict, dict]:
     """WORKED: remove our optional section before validating the old schemas.
 
-Old configuration files still work. Partial overrides are allowed; spelling
-mistakes and impractically large display settings are rejected before I/O.
-"""
+    Old configuration files still work. Partial overrides are allowed; spelling
+    mistakes and impractically large display settings are rejected before I/O.
+    """
     legacy = deepcopy(raw)
     supplied = legacy.pop("visualisation", {})
     if not isinstance(supplied, dict) or set(supplied) - set(DEFAULTS):

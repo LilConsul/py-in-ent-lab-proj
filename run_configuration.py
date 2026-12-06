@@ -4,12 +4,13 @@ The old schema (no mode field) still means files. The original configuration.py
 is unchanged. New checks below concern only streaming settings, not a framework.
 Paths are ALWAYS resolved beside the configuration file that contains them.
 """
-from copy import deepcopy
+
 import json
+from copy import deepcopy
 from math import isfinite
 from pathlib import Path
 
-from configuration import validate_config, resolve_paths
+from configuration import resolve_paths, validate_config
 from records import UNITS
 from visualisation_config import extract_visualisation, file_snapshot_path
 
@@ -28,8 +29,7 @@ def number(value, label: str, minimum=None, strict=False) -> None:
         valid = isfinite(value)
     except OverflowError:
         valid = False
-    if not valid or (minimum is not None and
-                     (value <= minimum if strict else value < minimum)):
+    if not valid or (minimum is not None and (value <= minimum if strict else value < minimum)):
         raise ValueError(f"{label} is outside its permitted finite range.")
 
 
@@ -41,8 +41,11 @@ def nonempty_text(value, label: str) -> None:
 
 def validate_simulation(config: dict) -> None:
     """WORKED INFRASTRUCTURE: validate before any logs/recordings are created."""
-    exact_keys(config, {"mode", "simulation", "recording", "stream", "selection",
-                        "calibration", "logging"}, "config")
+    exact_keys(
+        config,
+        {"mode", "simulation", "recording", "stream", "selection", "calibration", "logging"},
+        "config",
+    )
     if config["mode"] != "simulation":
         raise ValueError("mode must be simulation here.")
     exact_keys(config["simulation"], {"sensors", "max_readings"}, "simulation")
@@ -54,12 +57,15 @@ def validate_simulation(config: dict) -> None:
 
     # Reuse the old schema checks for selection, calibration and logging. The
     # placeholder finite paths are only validation input; they are never opened.
-    validate_config({
-        "input": {"path": "unused.csv", "format": "csv"},
-        "selection": config["selection"], "calibration": config["calibration"],
-        "output": {"readings_path": "unused-output.csv", "summary_path": "unused.json"},
-        "logging": config["logging"],
-    })
+    validate_config(
+        {
+            "input": {"path": "unused.csv", "format": "csv"},
+            "selection": config["selection"],
+            "calibration": config["calibration"],
+            "output": {"readings_path": "unused-output.csv", "summary_path": "unused.json"},
+            "logging": config["logging"],
+        }
+    )
     for value, label, nullable in (
         (config["simulation"]["max_readings"], "simulation.max_readings", True),
         (config["stream"]["window_size"], "stream.window_size", False),
@@ -67,7 +73,9 @@ def validate_simulation(config: dict) -> None:
         if nullable and value is None:
             continue
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
-            raise ValueError(f"{label} must be a positive integer" + (" or null." if nullable else "."))
+            raise ValueError(
+                f"{label} must be a positive integer" + (" or null." if nullable else ".")
+            )
     nonempty_text(config["recording"]["directory"], "recording.directory")
     if not isinstance(config["recording"]["fsync"], bool):
         raise ValueError("recording.fsync must be true or false.")
@@ -78,8 +86,11 @@ def validate_simulation(config: dict) -> None:
     identities = set()
     for index, sensor in enumerate(sensors):
         label = f"simulation.sensors[{index}]"
-        exact_keys(sensor, {"room", "sensor_id", "metric", "interval_seconds",
-                            "mean", "noise_std", "seed"}, label)
+        exact_keys(
+            sensor,
+            {"room", "sensor_id", "metric", "interval_seconds", "mean", "noise_std", "seed"},
+            label,
+        )
         for key in ("room", "sensor_id", "metric"):
             nonempty_text(sensor[key], f"{label}.{key}")
             if sensor[key] != sensor[key].strip():
@@ -120,8 +131,11 @@ def load_run_config(path: Path) -> dict:
         legacy = {key: value for key, value in raw.items() if key != "mode"}
         validate_config(legacy)
         result = resolve_paths(legacy, path.parent)
-        targets = [result["output"]["readings_path"], result["output"]["summary_path"],
-                   result["logging"]["path"]]
+        targets = [
+            result["output"]["readings_path"],
+            result["output"]["summary_path"],
+            result["logging"]["path"],
+        ]
     elif mode == "simulation":
         validate_simulation(raw)
         result = deepcopy(raw)

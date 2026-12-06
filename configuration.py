@@ -3,8 +3,9 @@
 Validation is pure. Path resolution creates no files. load_config owns the one
 configuration-file read; numerical functions receive their settings as arguments.
 """
-from copy import deepcopy
+
 import json
+from copy import deepcopy
 from math import isfinite
 from pathlib import Path
 
@@ -28,8 +29,10 @@ def _check_keys(value: dict, expected: set, label: str) -> None:
     missing = expected - value.keys()
     unknown = value.keys() - expected
     if missing or unknown:
-        raise ValueError(f"{label}: missing keys {sorted(missing, key=str)}; "
-                         f"unknown keys {sorted(unknown, key=str)}.")
+        raise ValueError(
+            f"{label}: missing keys {sorted(missing, key=str)}; "
+            f"unknown keys {sorted(unknown, key=str)}."
+        )
 
 
 def _require_text(value, label: str) -> None:
@@ -45,15 +48,21 @@ def validate_config(config: dict) -> None:
         _check_keys(config[section], keys, section)
 
     # General text fields keep the spelling the user supplied, including spaces.
-    for section, key in (("input", "path"), ("selection", "room"),
-                         ("selection", "sensor_id"), ("output", "readings_path"),
-                         ("output", "summary_path")):
+    for section, key in (
+        ("input", "path"),
+        ("selection", "room"),
+        ("selection", "sensor_id"),
+        ("output", "readings_path"),
+        ("output", "summary_path"),
+    ):
         _require_text(config[section][key], f"{section}.{key}")
 
     # Choice fields deliberately require an exact match, not fuzzy correction.
-    for section, key, choices in (("input", "format", {"csv", "json", "jsonl"}),
-                                   ("selection", "metric", set(UNITS)),
-                                   ("logging", "level", LEVELS)):
+    for section, key, choices in (
+        ("input", "format", {"csv", "json", "jsonl"}),
+        ("selection", "metric", set(UNITS)),
+        ("logging", "level", LEVELS),
+    ):
         value = config[section][key]
         if not isinstance(value, str) or value not in choices:
             raise ValueError(f"{section}.{key} must be one of {sorted(choices)}.")
@@ -82,8 +91,12 @@ def resolve_paths(config: dict, base_dir: Path) -> dict:
     result = deepcopy(config)  # A top-level copy would still share nested sections.
     base_dir = Path(base_dir).resolve()
     seen = {}
-    for section, key in (("input", "path"), ("output", "readings_path"),
-                         ("output", "summary_path"), ("logging", "path")):
+    for section, key in (
+        ("input", "path"),
+        ("output", "readings_path"),
+        ("output", "summary_path"),
+        ("logging", "path"),
+    ):
         value = config[section][key]
         if value is None:  # Only logging.path may be null after validation.
             continue
@@ -108,8 +121,11 @@ def load_config(path: Path) -> dict:
             raise ValueError(f"{path}: JSON line {error.lineno}: {error.msg}") from error
     validate_config(config)
     result = resolve_paths(config, path.parent)
-    targets = [result["output"]["readings_path"], result["output"]["summary_path"],
-               result["logging"]["path"]]
+    targets = [
+        result["output"]["readings_path"],
+        result["output"]["summary_path"],
+        result["logging"]["path"],
+    ]
     if path in targets:
         raise ValueError("An output/log path must not overwrite the configuration file.")
     return result

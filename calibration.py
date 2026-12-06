@@ -3,6 +3,7 @@
 No function here opens a file, reads configuration, prints, or configures logging.
 The coefficients correct values within one unit; this is not unit conversion.
 """
+
 from math import isfinite
 
 

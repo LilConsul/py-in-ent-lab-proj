@@ -3,6 +3,7 @@
 You do not need to change this file for your first tasks. Read DATA_CONTRACT.md
 before writing a new reader. Keep file opening and logging out of this function.
 """
+
 from datetime import datetime, timezone
 from math import isfinite
 

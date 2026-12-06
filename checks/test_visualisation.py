@@ -3,14 +3,15 @@
 A skip means a student placeholder was reached. All previous exercises remain
 solved in this iteration. No browser or Streamlit installation is required here.
 """
+
+import io
+import json
+import tempfile
+import unittest
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from functools import wraps
-import io
-import json
 from pathlib import Path
-import tempfile
-import unittest
 from unittest.mock import patch
 
 from analysis import extended_summary
@@ -27,17 +28,22 @@ T0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 def points():
     """An irregularly spaced straight line: 10 units at t=0; slope 2 units/min."""
-    return [{"time": (T0 + timedelta(seconds=s)).isoformat(), "value": y}
-            for s, y in [(0, 10.0), (60, 12.0), (180, 16.0)]]
+    return [
+        {"time": (T0 + timedelta(seconds=s)).isoformat(), "value": y}
+        for s, y in [(0, 10.0), (60, 12.0), (180, 16.0)]
+    ]
 
 
 def snapshot():
     """A small valid document, independent of the new numerical task functions."""
     return {
         "series": {"room": "lab", "sensor_id": "s1", "metric": "temperature", "unit": "C"},
-        "points": points(), "summary": extended_summary([10.0, 12.0, 16.0]),
-        "status": "running", "source_mode": "simulation",
-        "expected_interval_seconds": 5.0, "started_at": T0.isoformat(),
+        "points": points(),
+        "summary": extended_summary([10.0, 12.0, 16.0]),
+        "status": "running",
+        "source_mode": "simulation",
+        "expected_interval_seconds": 5.0,
+        "started_at": T0.isoformat(),
         "published_at": (T0 + timedelta(seconds=180)).isoformat(),
     }
 
@@ -49,6 +55,7 @@ def exercise(function):
             return function(self, *args, **kwargs)
         except NotImplementedError as error:
             self.skipTest(str(error))
+
     return checked
 
 
@@ -65,7 +72,8 @@ class VisualisationTasks(unittest.TestCase):
 
     @exercise
     def test_V1_does_not_modify_input(self):
-        values = [1, 4, 8]; before = values.copy()
+        values = [1, 4, 8]
+        before = values.copy()
         moving_average(values, 2)
         self.assertEqual(values, before)
 
@@ -101,7 +109,8 @@ class VisualisationTasks(unittest.TestCase):
 
     @exercise
     def test_V2_timezone_offsets_and_nonmutation(self):
-        data = points(); data[0]["time"] = "2026-01-01T01:00:00+01:00"
+        data = points()
+        data[0]["time"] = "2026-01-01T01:00:00+01:00"
         before = deepcopy(data)
         self.assertAlmostEqual(linear_trend(data)["slope_per_minute"], 2)
         self.assertEqual(data, before)
@@ -118,7 +127,8 @@ class VisualisationTasks(unittest.TestCase):
     def test_V3_reads_without_changing_source(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "latest.json"
-            text = json.dumps(snapshot()); path.write_text(text, encoding="utf-8")
+            text = json.dumps(snapshot())
+            path.write_text(text, encoding="utf-8")
             self.assertEqual(read_snapshot(path), snapshot())
             self.assertEqual(path.read_text(encoding="utf-8"), text)
 
@@ -126,8 +136,10 @@ class VisualisationTasks(unittest.TestCase):
     def test_V3_reopens_file_instead_of_caching_previous_json(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "latest.json"
-            write_snapshot(path, snapshot()); first = read_snapshot(path)
-            second = snapshot(); second["status"] = "completed"
+            write_snapshot(path, snapshot())
+            first = read_snapshot(path)
+            second = snapshot()
+            second["status"] = "completed"
             write_snapshot(path, second)
             self.assertEqual(read_snapshot(path)["status"], "completed")
             self.assertEqual(first["status"], "running")
@@ -139,21 +151,27 @@ class VisualisationTasks(unittest.TestCase):
             path.write_text(json.dumps(snapshot()), encoding="utf-8")
             read_snapshot(path)
             path.unlink()
-            with self.assertRaises(OSError): read_snapshot(path)
+            with self.assertRaises(OSError):
+                read_snapshot(path)
             path.write_text("{invalid", encoding="utf-8")
-            with self.assertRaises(ValueError): read_snapshot(path)
+            with self.assertRaises(ValueError):
+                read_snapshot(path)
             path.write_text(json.dumps(snapshot()), encoding="utf-8")
             with patch("dashboard_support.MAX_SNAPSHOT_BYTES", 4):
-                with self.assertRaisesRegex(ValueError, "too large"): read_snapshot(path)
+                with self.assertRaisesRegex(ValueError, "too large"):
+                    read_snapshot(path)
 
     @exercise
     def test_V3_calls_schema_validation(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "latest.json"
-            path.write_text(json.dumps(snapshot()), encoding="utf-8"); read_snapshot(path)
-            bad = snapshot(); bad["summary"]["count"] = 999
+            path.write_text(json.dumps(snapshot()), encoding="utf-8")
+            read_snapshot(path)
+            bad = snapshot()
+            bad["summary"]["count"] = 999
             path.write_text(json.dumps(bad), encoding="utf-8")
-            with self.assertRaises(ValueError): read_snapshot(path)
+            with self.assertRaises(ValueError):
+                read_snapshot(path)
 
     @exercise
     def test_V4_raw_columns_have_real_datetimes(self):
@@ -166,8 +184,7 @@ class VisualisationTasks(unittest.TestCase):
     @exercise
     def test_V4_copies_published_curves_without_recalculating(self):
         data = snapshot()
-        data["analysis"] = {"moving_average": [1, 2, 3],
-                            "trend": {"fitted_values": [4, 5, 6]}}
+        data["analysis"] = {"moving_average": [1, 2, 3], "trend": {"fitted_values": [4, 5, 6]}}
         before = deepcopy(data)
         result = chart_columns(data)
         self.assertEqual(result["Moving average"], [1, 2, 3])
@@ -176,35 +193,49 @@ class VisualisationTasks(unittest.TestCase):
 
     @exercise
     def test_V4_empty_input_produces_empty_columns(self):
-        data = snapshot(); data["points"] = []
+        data = snapshot()
+        data["points"] = []
         self.assertEqual(chart_columns(data), {"Time (UTC)": [], "Measurement": []})
 
 
 class BoundaryChecks(unittest.TestCase):
     def test_valid_snapshot_and_empty_warmup(self):
         self.assertEqual(validate_snapshot(snapshot()), snapshot())
-        empty = snapshot(); empty.update(points=[], summary=extended_summary([]))
+        empty = snapshot()
+        empty.update(points=[], summary=extended_summary([]))
         validate_snapshot(empty)
 
     def test_bad_json_shapes_and_counts_are_rejected(self):
-        for bad in ([], {}, None, {**snapshot(), "points": {}},
-                    {**snapshot(), "summary": {"count": True}},
-                    {**snapshot(), "status": "invented"}):
-            with self.subTest(bad=bad), self.assertRaises(ValueError): validate_snapshot(bad)
+        for bad in (
+            [],
+            {},
+            None,
+            {**snapshot(), "points": {}},
+            {**snapshot(), "summary": {"count": True}},
+            {**snapshot(), "status": "invented"},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate_snapshot(bad)
 
     def test_unsorted_points_and_nonfinite_values_are_rejected(self):
         for data in (snapshot(), snapshot()):
             data["points"] = list(reversed(data["points"]))
-            with self.assertRaises(ValueError): validate_snapshot(data)
-        bad = snapshot(); bad["points"][0]["value"] = float("nan")
-        with self.assertRaises(ValueError): validate_snapshot(bad)
+            with self.assertRaises(ValueError):
+                validate_snapshot(data)
+        bad = snapshot()
+        bad["points"][0]["value"] = float("nan")
+        with self.assertRaises(ValueError):
+            validate_snapshot(bad)
 
     def test_wrong_curve_length_is_rejected(self):
         data = snapshot()
-        data["analysis"] = {"moving_average_samples": 2, "moving_average": [10],
-                            "trend": {"fitted_values": [10, 12, 16],
-                                      "slope_per_minute": 2, "value_at_start": 10}}
-        with self.assertRaisesRegex(ValueError, "align"): validate_snapshot(data)
+        data["analysis"] = {
+            "moving_average_samples": 2,
+            "moving_average": [10],
+            "trend": {"fitted_values": [10, 12, 16], "slope_per_minute": 2, "value_at_start": 10},
+        }
+        with self.assertRaisesRegex(ValueError, "align"):
+            validate_snapshot(data)
 
     def test_fresh_stale_and_clock_skew(self):
         self.assertEqual(freshness(snapshot(), T0 + timedelta(seconds=181))[0], "success")
@@ -212,14 +243,21 @@ class BoundaryChecks(unittest.TestCase):
         self.assertIn("future", freshness(snapshot(), T0)[1])
 
     def test_offline_and_finished_runs_are_not_live_outages(self):
-        for mode, status in (("files", "completed"), ("simulation", "interrupted"), ("demo", "completed")):
-            data = snapshot(); data.update(source_mode=mode, status=status)
+        for mode, status in (
+            ("files", "completed"),
+            ("simulation", "interrupted"),
+            ("demo", "completed"),
+        ):
+            data = snapshot()
+            data.update(source_mode=mode, status=status)
             self.assertEqual(freshness(data, T0 + timedelta(days=100))[0], "info")
-        failed = snapshot(); failed["status"] = "failed"
+        failed = snapshot()
+        failed["status"] = "failed"
         self.assertEqual(freshness(failed, T0)[0], "error")
 
     def test_empty_live_window_can_be_waiting_or_stale(self):
-        data = snapshot(); data.update(points=[], summary=extended_summary([]))
+        data = snapshot()
+        data.update(points=[], summary=extended_summary([]))
         self.assertIn("Waiting", freshness(data, T0 + timedelta(seconds=2))[1])
         self.assertIn("Stale", freshness(data, T0 + timedelta(seconds=20))[1])
 
@@ -232,7 +270,8 @@ class BoundaryChecks(unittest.TestCase):
 
     def test_real_numerical_errors_are_not_hidden(self):
         with patch("trend_analysis.moving_average", side_effect=ValueError("bad data")):
-            with self.assertRaisesRegex(ValueError, "bad data"): add_trends(snapshot(), 5)
+            with self.assertRaisesRegex(ValueError, "bad data"):
+                add_trends(snapshot(), 5)
 
     def test_config_defaults_partial_override_and_nonmutation(self):
         raw = {"mode": "files", "visualisation": {"moving_average_samples": 3}}
@@ -243,8 +282,14 @@ class BoundaryChecks(unittest.TestCase):
         self.assertEqual(raw, before)
 
     def test_config_rejects_misspellings_and_bad_sizes(self):
-        for supplied in (None, [], {"average": 3}, {"file_window_size": True},
-                         {"moving_average_samples": 0}, {"file_window_size": 10001}):
+        for supplied in (
+            None,
+            [],
+            {"average": 3},
+            {"file_window_size": True},
+            {"moving_average_samples": 0},
+            {"file_window_size": 10001},
+        ):
             with self.subTest(supplied=supplied), self.assertRaises(ValueError):
                 extract_visualisation({"visualisation": supplied})
 
@@ -257,7 +302,8 @@ class BoundaryChecks(unittest.TestCase):
             for name in ("summary.latest.json", "summary.latest.json.tmp"):
                 config["input"]["path"] = name
                 path.write_text(json.dumps(config), encoding="utf-8")
-                with self.assertRaisesRegex(ValueError, "collision"): load_run_config(path)
+                with self.assertRaisesRegex(ValueError, "collision"):
+                    load_run_config(path)
                 self.assertEqual(list(Path(directory).iterdir()), [path])
 
     def test_finite_snapshot_is_sorted_bounded_and_matches_its_points(self):
@@ -270,14 +316,17 @@ class BoundaryChecks(unittest.TestCase):
             config["visualisation"] = {"file_window_size": 3}
             path.write_text(json.dumps(config), encoding="utf-8")
             loaded = load_run_config(path)
-            with patch("sys.stdout", new_callable=io.StringIO): run_files(loaded)
+            with patch("sys.stdout", new_callable=io.StringIO):
+                run_files(loaded)
             view = validate_snapshot(json.loads(file_snapshot_path(loaded).read_text()))
             report = json.loads((path.parent / "summary.json").read_text())
             self.assertEqual(report["summary"]["count"], 6)
             self.assertEqual(view["summary"]["count"], 3)
             self.assertEqual(view["selected_records"], 6)
             self.assertEqual(view["source_mode"], "files")
-            self.assertEqual(view["summary"], extended_summary([p["value"] for p in view["points"]]))
+            self.assertEqual(
+                view["summary"], extended_summary([p["value"] for p in view["points"]])
+            )
 
 
 if __name__ == "__main__":

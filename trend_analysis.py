@@ -3,6 +3,7 @@
 V1 and V2 are the new numerical exercises. They receive already calibrated data.
 You can test them without a sensor, a browser, or Streamlit.
 """
+
 from collections import deque
 from datetime import datetime, timezone
 from math import fsum, isfinite
@@ -30,9 +31,9 @@ def finite_number(value) -> bool:
 def moving_average(values: list[float], samples: int) -> list[float]:
     """SOLUTION V1: one trailing mean per input, using partial windows at the start.
 
-For [10, 20, 30, 40] and samples=3, return [10, 15, 20, 30]. Do not change
-values. The input is the finite DISPLAY window, not the unlimited raw stream.
-"""
+    For [10, 20, 30, 40] and samples=3, return [10, 15, 20, 30]. Do not change
+    values. The input is the finite DISPLAY window, not the unlimited raw stream.
+    """
     if isinstance(samples, bool) or not isinstance(samples, int) or samples < 1:
         raise ValueError("Moving-average samples must be a positive integer.")
     recent = deque(maxlen=samples)
@@ -48,12 +49,15 @@ values. The input is the finite DISPLAY window, not the unlimited raw stream.
 def linear_trend(points: list[dict]) -> dict:
     """SOLUTION V2: ordinary least-squares slope in measurement units per minute.
 
-Use actual elapsed time, NOT the point index. The fitted values correspond to
-the input points. With fewer than two distinct times the slope is undefined:
-return None and an equally long list of None, not a fabricated zero slope.
-"""
-    undefined = {"slope_per_minute": None, "value_at_start": None,
-                 "fitted_values": [None] * len(points)}
+    Use actual elapsed time, NOT the point index. The fitted values correspond to
+    the input points. With fewer than two distinct times the slope is undefined:
+    return None and an equally long list of None, not a fabricated zero slope.
+    """
+    undefined = {
+        "slope_per_minute": None,
+        "value_at_start": None,
+        "fitted_values": [None] * len(points),
+    }
     if not points:
         return undefined
     times = [instant(point["time"]) for point in points]
@@ -65,22 +69,20 @@ return None and an equally long list of None, not a fabricated zero slope.
     denominator = fsum((x - x_mean) ** 2 for x in minutes)
     if denominator == 0:
         return undefined
-    slope = fsum((x - x_mean) * (y - y_mean)
-                 for x, y in zip(minutes, values)) / denominator
+    slope = fsum((x - x_mean) * (y - y_mean) for x, y in zip(minutes, values)) / denominator
     intercept = y_mean - slope * x_mean
     fitted = [intercept + slope * x for x in minutes]
     if not all(isfinite(value) for value in [slope, intercept] + fitted):
         raise ValueError("Trend calculation exceeded the finite numerical range.")
-    return {"slope_per_minute": slope, "value_at_start": intercept,
-            "fitted_values": fitted}
+    return {"slope_per_minute": slope, "value_at_start": intercept, "fitted_values": fitted}
 
 
 def add_trends(snapshot: dict, samples: int) -> dict:
     """WORKED: attach calculations to the SAME points used for window statistics.
 
-The only caught exception denotes an explicit student placeholder. Numerical
-errors still fail the collector. Nothing is silently replaced by invented data.
-"""
+    The only caught exception denotes an explicit student placeholder. Numerical
+    errors still fail the collector. Nothing is silently replaced by invented data.
+    """
     result = snapshot.copy()
     try:
         average = moving_average([p["value"] for p in snapshot["points"]], samples)
@@ -88,6 +90,9 @@ errors still fail the collector. Nothing is silently replaced by invented data.
     except NotImplementedError as error:
         result.update(analysis=None, analysis_note=str(error))
     else:
-        result["analysis"] = {"moving_average_samples": samples,
-                              "moving_average": average, "trend": trend}
+        result["analysis"] = {
+            "moving_average_samples": samples,
+            "moving_average": average,
+            "trend": trend,
+        }
     return result

@@ -3,17 +3,18 @@
 No files are opened here and nothing is logged. Keep each room/sensor/metric
 separate: taking a mean across temperatures, humidities and pressures is invalid.
 """
+
 from collections.abc import Iterable
 from datetime import datetime
 from statistics import fmean, median, stdev
 
 
-def select_series(readings: Iterable[dict], room: str, sensor_id: str,
-                  metric: str) -> list[dict]:
+def select_series(readings: Iterable[dict], room: str, sensor_id: str, metric: str) -> list[dict]:
     """Select exactly one series, consuming the input iterable once."""
     # The list is new; its dictionaries are shared and must be treated as read-only.
-    return [r for r in readings
-            if (r["room"], r["sensor_id"], r["metric"]) == (room, sensor_id, metric)]
+    return [
+        r for r in readings if (r["room"], r["sensor_id"], r["metric"]) == (room, sensor_id, metric)
+    ]
 
 
 def basic_summary(values: list[float]) -> dict:
@@ -21,8 +22,12 @@ def basic_summary(values: list[float]) -> dict:
     if not values:
         # None means unavailable, not a measurement whose numerical value is zero.
         return {"count": 0, "mean": None, "minimum": None, "maximum": None}
-    return {"count": len(values), "mean": fmean(values),
-            "minimum": min(values), "maximum": max(values)}
+    return {
+        "count": len(values),
+        "mean": fmean(values),
+        "minimum": min(values),
+        "maximum": max(values),
+    }
 
 
 def _group_by_series(readings: list[dict]) -> dict:
@@ -45,8 +50,15 @@ def explore_data(readings: list[dict]) -> dict:
     series = []
     for room, sensor_id, metric in sorted(groups):
         group = groups[(room, sensor_id, metric)]
-        series.append({"room": room, "sensor_id": sensor_id, "metric": metric,
-                       "unit": group[0]["unit"], "count": len(group)})
+        series.append(
+            {
+                "room": room,
+                "sensor_id": sensor_id,
+                "metric": metric,
+                "unit": group[0]["unit"],
+                "count": len(group),
+            }
+        )
 
     # Compare actual instants, not the input order or the alphabetical order of text.
     time_start = None
@@ -57,11 +69,15 @@ def explore_data(readings: list[dict]) -> dict:
         time_start = earliest["time"]
         time_end = latest["time"]
 
-    return {"record_count": len(readings),
-            "rooms": sorted({r["room"] for r in readings}),
-            "sensor_ids": sorted({r["sensor_id"] for r in readings}),
-            "metrics": sorted({r["metric"] for r in readings}),
-            "time_start": time_start, "time_end": time_end, "series": series}
+    return {
+        "record_count": len(readings),
+        "rooms": sorted({r["room"] for r in readings}),
+        "sensor_ids": sorted({r["sensor_id"] for r in readings}),
+        "metrics": sorted({r["metric"] for r in readings}),
+        "time_start": time_start,
+        "time_end": time_end,
+        "series": series,
+    }
 
 
 def extended_summary(values: list[float]) -> dict:
@@ -80,7 +96,14 @@ def summarise_by_series(readings: list[dict]) -> list[dict]:
     for room, sensor_id, metric in sorted(groups):
         group = groups[(room, sensor_id, metric)]
         values = [reading["value"] for reading in group]
-        results.append({"room": room, "sensor_id": sensor_id, "metric": metric,
-                        "unit": group[0]["unit"], "summary": extended_summary(values)})
+        results.append(
+            {
+                "room": room,
+                "sensor_id": sensor_id,
+                "metric": metric,
+                "unit": group[0]["unit"],
+                "summary": extended_summary(values),
+            }
+        )
     # With empty input the loop never runs and the answer is an empty list.
     return results

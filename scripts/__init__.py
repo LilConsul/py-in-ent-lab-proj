@@ -1,8 +1,7 @@
 """Development commands for the room sensor project."""
 
-from pathlib import Path
 import runpy
-
+from pathlib import Path
 
 _COMMANDS = Path(__file__).with_name("dev-utils.py")
 

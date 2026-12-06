@@ -4,9 +4,10 @@ A new session directory prevents one run replacing another. raw.jsonl contains
 ALL acquired readings BEFORE selection/calibration. latest.json is replaceable
 state, not an archive. Only one process should write a session.
 """
-from datetime import datetime, timezone
+
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import TextIO
 from uuid import uuid4
@@ -15,10 +16,10 @@ from uuid import uuid4
 def append_reading(stream: TextIO, reading: dict, fsync: bool = False) -> None:
     """SOLUTION G6: write one complete JSON line, then flush Python's buffer.
 
-Serialise before writing, so an invalid number does not write a partial object.
-With fsync=True, also request filesystem synchronisation. Propagate write errors;
-continuing silently would make a monitor appear healthy while losing its archive.
-"""
+    Serialise before writing, so an invalid number does not write a partial object.
+    With fsync=True, also request filesystem synchronisation. Propagate write errors;
+    continuing silently would make a monitor appear healthy while losing its archive.
+    """
     line = json.dumps(reading, ensure_ascii=False, allow_nan=False) + "\n"
     stream.write(line)
     stream.flush()
@@ -29,9 +30,9 @@ continuing silently would make a monitor appear healthy while losing its archive
 def write_snapshot(path: Path, document: dict) -> None:
     """Replace JSON state via a neighbouring temporary file, not a partial rewrite.
 
-This supports a later reader of latest.json. It is not a database transaction or
-power-failure guarantee. The session has one writer; the temp name is private.
-"""
+    This supports a later reader of latest.json. It is not a database transaction or
+    power-failure guarantee. The session has one writer; the temp name is private.
+    """
     text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     temporary = path.with_name(path.name + ".tmp")
     try:
@@ -51,11 +52,14 @@ def create_session(config: dict) -> Path:
     session.mkdir()  # Never reuse a previous recording directory.
     # Relative paths below are interpreted beside this newly written config file.
     offline = {
-        "mode": "files", "input": {"path": "raw.jsonl", "format": "jsonl"},
+        "mode": "files",
+        "input": {"path": "raw.jsonl", "format": "jsonl"},
         "selection": config["selection"].copy(),
         "calibration": config["calibration"].copy(),
-        "output": {"readings_path": "offline/calibrated.csv",
-                   "summary_path": "offline/summary.json"},
+        "output": {
+            "readings_path": "offline/calibrated.csv",
+            "summary_path": "offline/summary.json",
+        },
         "logging": {"level": "INFO", "path": "offline/analysis.log"},
     }
     if "visualisation" in config:
@@ -66,8 +70,11 @@ def create_session(config: dict) -> Path:
 
 def serialisable_config(config: dict) -> dict:
     """Copy settings for metadata; convert only the resolved Path objects to text."""
-    result = {**config, "recording": config["recording"].copy(),
-              "logging": config["logging"].copy()}
+    result = {
+        **config,
+        "recording": config["recording"].copy(),
+        "logging": config["logging"].copy(),
+    }
     result["recording"]["directory"] = str(config["recording"]["directory"])
     if config["logging"]["path"] is not None:
         result["logging"]["path"] = str(config["logging"]["path"])

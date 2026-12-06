@@ -3,9 +3,10 @@
 Never import or call simulate_sensors here: UI reruns must not own acquisition.
 The only retained data is one bounded, last-good snapshot per browser session.
 """
+
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
-import sys
 
 import streamlit as st
 
@@ -14,7 +15,9 @@ from dashboard_support import chart_columns, freshness, read_snapshot
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="Room sensors", layout="wide")
 st.title("Room sensor monitor")
-st.caption("Read-only dashboard · one selected measurement series · calculations supplied by the collector")
+st.caption(
+    "Read-only dashboard · one selected measurement series · calculations supplied by the collector"
+)
 
 # A new session appears after a full rerun. Do not silently switch the chosen run.
 with st.sidebar:
@@ -24,8 +27,12 @@ with st.sidebar:
     candidates += sorted((ROOT / "output" / "sessions").glob("*/latest.json"), reverse=True)
     candidates += sorted((ROOT / "output").glob("*.latest.json"))
     supplied_path = sys.argv[1] if len(sys.argv) == 2 else ""
-    choice = st.selectbox("Snapshot source", ["Custom path"] + [str(p.relative_to(ROOT)) for p in candidates],
-                          index=0 if supplied_path else 1, key="snapshot_choice")
+    choice = st.selectbox(
+        "Snapshot source",
+        ["Custom path"] + [str(p.relative_to(ROOT)) for p in candidates],
+        index=0 if supplied_path else 1,
+        key="snapshot_choice",
+    )
     if choice == "Custom path":
         text = st.text_input("Snapshot path", value=supplied_path, key="snapshot_path")
         path = (ROOT / Path(text).expanduser()).resolve() if text.strip() else None
@@ -72,15 +79,19 @@ def display_snapshot():
 
     snapshot = st.session_state.last_good
     if paused:
-        st.info("Display paused. The collector continues independently. Use 'Read once now' for a single refresh.")
+        st.info(
+            "Display paused. The collector continues independently. Use 'Read once now' for a single refresh."
+        )
     if st.session_state.read_problem:
-        st.warning("Snapshot unavailable; keeping the last valid view. " + st.session_state.read_problem)
+        st.warning(
+            "Snapshot unavailable; keeping the last valid view. " + st.session_state.read_problem
+        )
     if snapshot is None:
         st.info("No snapshot loaded yet. Start the collector, or select the offline demo.")
         return
 
     series = snapshot["series"]
-    st.subheader(f'{series["room"]} / {series["sensor_id"]} / {series["metric"]}')
+    st.subheader(f"{series['room']} / {series['sensor_id']} / {series['metric']}")
     level, message = freshness(snapshot, datetime.now(timezone.utc))
     getattr(st, level)(message)
     st.caption(f"Source: {path}")
@@ -110,18 +121,32 @@ def display_snapshot():
         curves.append("Moving average")
     if show_trend and "Linear trend" in columns:
         curves.append("Linear trend")
-    st.line_chart(columns, x="Time (UTC)", y=curves,
-                  x_label="Recorded time", y_label=f'{series["metric"]} [{unit}]', height=370)
-    st.caption("Recorded timestamps determine spacing. Hover for exact values; chart timezone display can depend on your browser.")
-    st.write(f'Median: {number_text(summary["median"])} {unit} · '
-             f'Min–max: {number_text(summary["minimum"])}–{number_text(summary["maximum"])} {unit} · '
-             f'Sample SD: {number_text(summary["sample_sd"])} {unit}')
-    st.caption(f'Last measurement: {snapshot["points"][-1]["time"]} | '
-               f'Raw records at publication: {snapshot.get("records_saved", "unknown")} | '
-               f'Selected records: {snapshot.get("selected_records", "unknown")}')
+    st.line_chart(
+        columns,
+        x="Time (UTC)",
+        y=curves,
+        x_label="Recorded time",
+        y_label=f"{series['metric']} [{unit}]",
+        height=370,
+    )
+    st.caption(
+        "Recorded timestamps determine spacing. Hover for exact values; chart timezone display can depend on your browser."
+    )
+    st.write(
+        f"Median: {number_text(summary['median'])} {unit} · "
+        f"Min–max: {number_text(summary['minimum'])}–{number_text(summary['maximum'])} {unit} · "
+        f"Sample SD: {number_text(summary['sample_sd'])} {unit}"
+    )
+    st.caption(
+        f"Last measurement: {snapshot['points'][-1]['time']} | "
+        f"Raw records at publication: {snapshot.get('records_saved', 'unknown')} | "
+        f"Selected records: {snapshot.get('selected_records', 'unknown')}"
+    )
     with st.expander("Window data and snapshot metadata"):
         st.dataframe(columns)
-        st.json({key: value for key, value in snapshot.items() if key not in {"points", "analysis"}})
+        st.json(
+            {key: value for key, value in snapshot.items() if key not in {"points", "analysis"}}
+        )
 
 
 display_snapshot()

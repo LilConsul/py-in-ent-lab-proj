@@ -3,24 +3,29 @@
 Run `uv sync` first, then from the project folder:
 uv run python -m unittest discover -s browser_checks -p 'test_*.py' -v
 """
+
 import importlib.util
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HAS_STREAMLIT = importlib.util.find_spec("streamlit") is not None
 
 
-@unittest.skipUnless(HAS_STREAMLIT, "Streamlit is not installed; dashboard-runtime checks were not run.")
+@unittest.skipUnless(
+    HAS_STREAMLIT, "Streamlit is not installed; dashboard-runtime checks were not run."
+)
 class DashboardAppTests(unittest.TestCase):
     def setUp(self):
         from dashboard_support import chart_columns, read_snapshot
+
         try:
             chart_columns(read_snapshot(ROOT / "data/dashboard_demo.json"))
         except NotImplementedError as error:
             self.skipTest(str(error))
         from streamlit.testing.v1 import AppTest
+
         self.app = AppTest.from_file(str(ROOT / "dashboard.py"), default_timeout=15)
 
     def test_demo_draws_metrics_without_an_exception(self):

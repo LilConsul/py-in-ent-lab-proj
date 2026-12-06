@@ -3,8 +3,9 @@
 This module has no Streamlit dependency and NEVER starts sensor acquisition.
 V3 and V4 are the small reader/presentation exercises. Other helpers are supplied.
 """
-from datetime import datetime, timezone
+
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from records import UNITS
@@ -16,13 +17,15 @@ MAX_SNAPSHOT_BYTES = 8 * 1024 * 1024
 def validate_snapshot(document: dict) -> dict:
     """WORKED: check the fields used by the page; allow additional metadata.
 
-Reject inconsistent counts or curve lengths rather than drawing a misleading
-plot. This checks the interface, not whether the publisher's arithmetic is right.
-"""
+    Reject inconsistent counts or curve lengths rather than drawing a misleading
+    plot. This checks the interface, not whether the publisher's arithmetic is right.
+    """
     try:
         series, points, summary = (document[k] for k in ("series", "points", "summary"))
-        if not all(isinstance(series[k], str) and series[k].strip()
-                   for k in ("room", "sensor_id", "metric", "unit")):
+        if not all(
+            isinstance(series[k], str) and series[k].strip()
+            for k in ("room", "sensor_id", "metric", "unit")
+        ):
             raise ValueError("The series identity must contain non-empty text.")
         if UNITS.get(series["metric"]) != series["unit"]:
             raise ValueError("Unsupported metric/unit pair.")
@@ -67,17 +70,19 @@ plot. This checks the interface, not whether the publisher's arithmetic is right
                 if v is not None and not finite_number(v):
                     raise ValueError("Invalid linear-trend result.")
     except (KeyError, TypeError, AttributeError) as error:
-        raise ValueError("Not a dashboard snapshot: required fields are missing or malformed.") from error
+        raise ValueError(
+            "Not a dashboard snapshot: required fields are missing or malformed."
+        ) from error
     return document
 
 
 def read_snapshot(path: Path) -> dict:
     """SOLUTION V3: read ONE JSON document, then validate it. Do not cache the file.
 
-Read at most MAX_SNAPSHOT_BYTES + 1 bytes; reject an oversized file. The caller
-handles missing/invalid files and retains the last good view. Do not return {} on
-failure: that would hide an error. Do not modify or write the source file.
-"""
+    Read at most MAX_SNAPSHOT_BYTES + 1 bytes; reject an oversized file. The caller
+    handles missing/invalid files and retains the last good view. Do not return {} on
+    failure: that would hide an error. Do not modify or write the source file.
+    """
     with Path(path).open("rb") as stream:
         content = stream.read(MAX_SNAPSHOT_BYTES + 1)
     if len(content) > MAX_SNAPSHOT_BYTES:
@@ -88,13 +93,15 @@ failure: that would hide an error. Do not modify or write the source file.
 def chart_columns(snapshot: dict) -> dict:
     """SOLUTION V4: arrange existing results into equal-length plotting columns.
 
-Convert timestamp strings to aware UTC datetimes. Always include the measured
-values. Add moving-average and fitted-trend columns only when analysis exists.
-Do not calculate statistics again, change the snapshot, or invent timestamps.
-"""
+    Convert timestamp strings to aware UTC datetimes. Always include the measured
+    values. Add moving-average and fitted-trend columns only when analysis exists.
+    Do not calculate statistics again, change the snapshot, or invent timestamps.
+    """
     points = snapshot["points"]
-    columns = {"Time (UTC)": [instant(p["time"]) for p in points],
-               "Measurement": [p["value"] for p in points]}
+    columns = {
+        "Time (UTC)": [instant(p["time"]) for p in points],
+        "Measurement": [p["value"] for p in points],
+    }
     analysis = snapshot.get("analysis")
     if analysis is not None:
         columns["Moving average"] = list(analysis["moving_average"])
@@ -105,9 +112,9 @@ Do not calculate statistics again, change the snapshot, or invent timestamps.
 def freshness(snapshot: dict, now: datetime) -> tuple[str, str]:
     """WORKED: describe measurement age, not an invented collector heartbeat.
 
-Completed file results are historical, not broken live feeds. A saved 'running'
-status alone is never proof that the collector is still alive.
-"""
+    Completed file results are historical, not broken live feeds. A saved 'running'
+    status alone is never proof that the collector is still alive.
+    """
     status = snapshot["status"]
     if status == "failed":
         return "error", "Collector reported a failure. These are the last saved results."
@@ -116,7 +123,9 @@ status alone is never proof that the collector is still alive.
     if status != "running":
         return "info", f"Acquisition {status}. This is the final saved window."
     points = snapshot["points"]
-    stamp = points[-1]["time"] if points else snapshot.get("started_at", snapshot.get("published_at"))
+    stamp = (
+        points[-1]["time"] if points else snapshot.get("started_at", snapshot.get("published_at"))
+    )
     if stamp is None:
         return "warning", "Running is the last saved status; data age is unavailable."
     age = (now.astimezone(timezone.utc) - instant(stamp)).total_seconds()
@@ -124,7 +133,10 @@ status alone is never proof that the collector is still alive.
         return "warning", "Timestamp is in the future. Check the computer clocks."
     threshold = max(5.0, 3.0 * (snapshot.get("expected_interval_seconds") or 5.0))
     if age > threshold:
-        return "warning", f"Stale data: no selected measurement for {age:.1f} s (limit {threshold:g} s)."
+        return (
+            "warning",
+            f"Stale data: no selected measurement for {age:.1f} s (limit {threshold:g} s).",
+        )
     if not points:
         return "info", "Waiting for the first selected measurement."
     return "success", f"Recent measurement: {max(age, 0):.1f} s old. Saved status: running."
