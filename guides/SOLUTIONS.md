@@ -165,7 +165,7 @@ from readers import read_csv, read_jsonl
 csv_rows = read_csv(Path("output/finite/calibrated.csv"))
 jsonl_rows = read_jsonl(Path("output/finite/calibrated.jsonl"))
 print(csv_rows == jsonl_rows)  # True
-print(len(csv_rows))          # 6, also after running the script again
+print(len(csv_rows))  # 6, also after running the script again
 ```
 
 Keep raw inputs in `data/` and processed products in `output/`. The writers do not

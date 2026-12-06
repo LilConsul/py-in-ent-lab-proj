@@ -31,8 +31,7 @@ first time and divide elapsed seconds by 60. Centre those minutes and values:
 ```python
 x_mean, y_mean = fmean(minutes), fmean(values)
 denominator = fsum((x - x_mean) ** 2 for x in minutes)
-slope = fsum((x - x_mean) * (y - y_mean)
-             for x, y in zip(minutes, values)) / denominator
+slope = fsum((x - x_mean) * (y - y_mean) for x, y in zip(minutes, values)) / denominator
 intercept = y_mean - slope * x_mean
 ```
 

@@ -11,7 +11,7 @@ the pipeline based on mode. Existing `run_finite.py` remains unchanged.
 New source modules: `simulation.py`, `streaming.py`, `recording.py`,
 `run_configuration.py`, `run_stream.py`, and the extracted `file_workflow.py`.
 New config examples: files, quick simulation, ten five-second observations, and
-continuous multi-channel simulation. 
+continuous multi-channel simulation.
 
 The previous README, validation report, and generator planning note are retained.
 

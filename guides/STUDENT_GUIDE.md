@@ -62,8 +62,8 @@ from readers import read_csv, read_json
 
 csv_records = read_csv(Path("data/readings.csv"))
 json_records = read_json(Path("data/readings.json"))
-print(len(json_records))                 # Expect 36.
-print(csv_records == json_records)       # Expect True.
+print(len(json_records))  # Expect 36.
+print(csv_records == json_records)  # Expect True.
 ```
 
 **You are done when:** the two files produce equal lists, `[]` produces an empty

@@ -19,9 +19,9 @@ from calibration import calibrate_value
 
 values = [20.0, 21.0, 22.0]
 corrected = (calibrate_value(value, 1.02, -0.4) for value in values)
-print(next(corrected))   # One corrected value is requested now.
-print(list(corrected))   # Consume only the remaining two values.
-print(list(corrected))   # The iterator has been exhausted: [].
+print(next(corrected))  # One corrected value is requested now.
+print(list(corrected))  # Consume only the remaining two values.
+print(list(corrected))  # The iterator has been exhausted: [].
 ```
 
 A generator expression does not eagerly build a complete result list. An iterator
