@@ -1,6 +1,6 @@
 # Geralt of Rivia, the Ficus: design
 
-Date: 2026-12-06 · Status: draft for approval
+Date: 2026-12-06 · Status: approved; work split revised 2026-12-07 (§9)
 
 ## 1. Intent
 
@@ -65,7 +65,9 @@ Charts receive the analysis results as arguments and never compute them.
 
 ```text
  ┌────────────── collector process (python -m geralt.sim)──────────┐
- │ plant model ◀── events.py (random weather, pests)              │
+ │ collector loop (core): clock, files, command reader            │
+ │   └─▶ plant model (issue 1) ◀── events.py (random, issue 1)    │
+ │          └─▶ health.assess() (issue 2): mood/health + notices  │
  │     │  ▲                                                       │
  │     │  └── reads new lines of commands.jsonl ◀─────────────┐    │
  │     ▼                                                      │    │
@@ -89,12 +91,13 @@ subpackage per area of ownership, and exactly two commands.
 
 ```text
 src/geralt/
-  core/       contract.py, commands.py, demo.json, make_demo.py   Denys
-  persona/    mood.py, card.py, assets/ (images, lines.json)      Denys
-  app/        dashboard.py (Streamlit)                            Denys
-  sim/        model.py, __main__.py (collector)                   Valerii
-  analysis/   events.py, stats.py                                 Michał
-  charts/     figures.py (Plotly)                                 Viktoria
+  core/       contract.py, commands.py, sandbox.py, demo.json      Denys
+  persona/    mood.py, card.py, medallion.py, runes.py, assets/    Denys
+  sim/        __main__.py (collector loop)                         Denys
+  sim/        model.py, events.py                                  Valerii
+  analysis/   health.py, stats.py                                  Michał
+  charts/     figures.py (Plotly)                                  Viktoria
+  app/        dashboard.py (Streamlit): first version Denys, then  Viktoria
 src/tests/<area>/test_*.py  tests mirror src/geralt/<area>/      each owner
 src/tests/test_commands.py  project-level tests (the two commands)
 src/scripts/                the two commands: uv run test, uv run app
@@ -190,7 +193,31 @@ Core commits these signatures as stubs with docstrings before opening the
 issues, so all three issues integrate the same way.
 
 ```python
-# geralt/analysis/events.py (issue 2), called by the plant model (issue 1) every tick
+# geralt/sim/model.py (issue 1), driven by the collector loop (core) every tick
+class PlantModel:
+    def __init__(self, seed: int, sim_start: datetime): ...
+
+    sim_time: datetime  # the simulated clock
+    toggles: dict  # {"auto_water": bool, "auto_window": bool, "grow_lamp": bool}
+
+    def apply(self, command: dict) -> list[dict]:
+        """Apply one valid §5.2 command; return the contract events it caused (source "user")."""
+
+    def tick(self, sim_dt_seconds: float) -> list[dict]:
+        """Advance the clock; return new events (automation and random)."""
+
+    def point(self) -> dict:
+        """The current measurement, shaped like a §5.1 point."""
+
+    def state(self) -> dict:
+        """The §5.1 "state" object (mood, health, toxicity, alive, window_open, weather, pests)."""
+
+
+# The collector owns everything else: session folder, raw.jsonl, latest.json (window of
+# points and events, status, timestamps, last_command_id), reading commands.jsonl.
+
+
+# geralt/sim/events.py (issue 1; the stub moves here from analysis/), called by the model
 def roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]:
     """Return new contract events. Never mutates `state`.
     Each event may carry an "effect" dict that the plant model applies:
@@ -198,6 +225,19 @@ def roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[
       pests_appeared  -> {"pests": "spider_mite"}
       anomaly         -> {"metric": "air_temperature", "delta": -4.0, "duration_s": 600}
     """
+
+
+# geralt/analysis/health.py (issue 2), called by the model every tick and by the page
+def assess(conditions: dict) -> dict:
+    """conditions = {"soil_moisture", "light", "air_temperature", "air_humidity",
+                     "toxicity", "pests", "daytime": bool}
+    Return {
+      "mood_target": float,                 # 0..100; the model moves mood towards it
+      "health_per_hour": float,             # > 0 recovers, < 0 declines (per simulated hour)
+      "notices": [{"metric": str, "value": float | None, "ideal": str,
+                   "severity": "ok" | "warn" | "bad", "text": str}]
+    }  # e.g. {"metric": "soil_moisture", "value": 22.0, "ideal": "40-70 %",
+       #       "severity": "bad", "text": "Soil is 22%; a ficus wants 40-70%. Water him."}"""
 
 
 # geralt/analysis/stats.py (issue 2), called by the dashboard
@@ -290,6 +330,8 @@ A missing or invalid `lines.json` falls back to one built-in line per state.
 ## 8. Dashboard page `src/geralt/app/dashboard.py`
 
 `uv run app` starts it, together with the collector once issue 1 exists.
+Denys built the first version; from issue 3 on, Viktoria owns this file and
+improves the layout (see §9).
 
 ```text
 ┌ Sidebar ───────────────┐ ┌ Main ─────────────────────────────────────────┐
@@ -336,61 +378,85 @@ A missing or invalid `lines.json` falls back to one built-in line per state.
 
 ## 9. Work split
 
-### Core: owner + Claude (this design's first implementation)
+*(Revised 2026-12-07. Changes from the first version: the collector loop moved
+from issue 1 to core; random events moved from issue 2 to issue 1; health rules
+and notices moved from issue 1 to issue 2; dashboard integration moved from core
+to issue 3.)*
 
-The first implementation plan covers **only the core**. Issues 1–3 get
-stubs (section 5.3) and issue text. They are built later by their owners.
+### Core: Denys + Claude
 
-1. `geralt/core/contract.py` and `geralt/core/commands.py`: constants (units, comfort ranges, states, actions),
-   snapshot v2 validation, `append_command()`, `read_new_commands(path, offset)`.
-2. `geralt/core/demo.json` plus its generator `geralt/core/make_demo.py`.
-3. `geralt/persona/mood.py` and `geralt/persona/card.py`: `mood_state()`, `visual_style(health, alive)`,
-   `detect_situations(snapshot)`, `pick_line(...)`, and the lines loader.
-4. `geralt/persona/assets/`: placeholder images for the 6 states (the owner replaces
-   them with AI-edited photos of the real ficus) and `lines.json` (~100 lines).
-5. `geralt/app/dashboard.py`: card, bars, controls, debug sliders, journal table,
-   and the empty areas for charts and analysis.
-6. Pytest tests for the contract, commands, persona and page in `src/tests/<area>/`.
-7. The text of the three issues below, written after the core works.
+Done:
+1. `geralt/core/contract.py`, `commands.py`: the v2 contract, validation, the
+   command channel and its reader.
+2. `geralt/core/demo.json`, `make_demo.py`: the demo day; `sandbox.py`: care
+   controls that work on the demo.
+3. `geralt/persona/`: moods, lines, images, the card, the rune medallion.
+4. `geralt/app/dashboard.py`: the first version of the page (card, controls,
+   debug, journal, empty areas for charts and analysis).
+5. Pytest tests in `src/tests/<area>/`.
 
-### Issue 1: plant model / producer (Valerii)
-Stateful simulation with a simulated clock (`time_scale`), daily light cycle,
-soil drying, air temperature and humidity, window effects, mood, health and
-toxicity. It applies commands from `commands.jsonl` (using the core reader),
-runs automations when toggles are on, writes `raw.jsonl` and a `latest.json`
-that passes validation. The collector is `geralt/sim/__main__.py`, so `uv run app`
-starts it automatically. Model code lives in `geralt/sim/model.py`. It calls
-`events.roll_events()` from issue 2.
-Targets: mood reacts within about 10–20 real seconds. With all care off,
-death comes in about 3–5 real minutes at the default `time_scale`. Runs are
-reproducible with a seed.
+Still to do:
+6. `geralt/sim/__main__.py`, the collector loop, like the baseline lab: a new
+   session folder per run, the simulated clock (`time_scale`), reading new
+   commands with an offset, calling the model, archiving every tick to
+   `raw.jsonl`, writing a bounded `latest.json` atomically, setting
+   `last_command_id`, `status` and timestamps. Until issue 1 lands it drives a
+   stub model, so the page runs live from day one.
+7. Stubs and docstrings for every §5.3 interface, then the text of the three issues.
+8. Reviewing pull requests; changes to `core/` (for example new comfort ranges
+   from issue 2) go through Denys.
 
-### Issue 2: randomness + analytics (Michał)
-- `geralt/analysis/events.py`: `roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]`
-  produces weather changes, pest arrivals and occasional anomalies (for
-  example a draft spike), returned as contract events plus the state changes
-  they cause.
-- `geralt/analysis/stats.py`, pure functions over `points`/`events`, with tests:
-  soil-moisture forecast (linear fit, hours until 25 %), event effects (mean
-  before and after, per event kind), anomalies (z-score), correlation matrix,
-  and the share of time inside the comfort ranges.
+### Issue 1: the simulator (Valerii)
+`geralt/sim/model.py`, the `PlantModel` from §5.3: the room's physics over the
+simulated clock. Daily light cycle (sun plus the grow lamp), soil drying faster
+when warm, air temperature and humidity, the window (open when auto-window is
+on and the air is stuffy or hot). It applies every §5.2 command and runs the
+automations when their toggles are on (auto-water below 25 %, auto-window,
+grow lamp in the daytime). Each tick it asks `health.assess()` (issue 2) for
+`mood_target` and `health_per_hour`, moves mood and health with them, and
+handles death at health 0 and revive. `geralt/sim/events.py`:
+`roll_events()` for weather changes, pests and anomalies (a cold draft).
+Targets: mood reacts within about 10–20 real seconds. With all care off, death
+comes in about 3–5 real minutes at the default `time_scale`. Runs are
+reproducible with a seed. Until issue 2 lands, a simple built-in comfort check
+stands in for `assess()`.
 
-### Issue 3: charts (Viktoria)
-`geralt/charts/figures.py`: independent `fig_*(snapshot, analysis=None) -> plotly.graph_objects.Figure`
-functions, each developed against the demo snapshot:
-mood and health timeline with state-coloured background and event markers;
-comfort map (temperature × humidity scatter with a comfort rectangle and a
-fading trail); needs radar (water / light / air / temperature / nutrients);
-daily light area with night shading; soil moisture with a forecast line;
-event-effect bars; correlation heatmap. Adds `plotly` as a dependency. Each
-figure is useful on its own, so partial delivery still ships.
+### Issue 2: health and statistics (Michał)
+- A short research on *Ficus benjamina*: ideal soil moisture, light,
+  temperature and humidity, and what harms it (drought, cold drafts, low light,
+  over-fertilising, pests). Sources listed in the module docstring. Proposed
+  comfort ranges go into `contract.COMFORT` through a pull request.
+- `geralt/analysis/health.py`: `assess(conditions)` from §5.3. It turns the
+  current conditions into `mood_target`, `health_per_hour` and plain-language
+  notices that explain why Geralt feels as he does.
+- `geralt/analysis/stats.py`: `analyze(snapshot)` from §5.3, pure functions
+  with tests: soil-moisture forecast (linear fit, hours until 25 %), event
+  effects (mean before and after, per event kind), anomalies (z-score),
+  correlation matrix, and the share of time inside the comfort ranges.
 
-Integration into `geralt/app/dashboard.py` stays with the core owner, so no two
-people edit the same file.
+### Issue 3: charts and the dashboard (Viktoria)
+- `geralt/charts/figures.py`: independent
+  `fig_*(snapshot, analysis=None) -> plotly.graph_objects.Figure` functions,
+  each developed against the demo snapshot. She picks the charts that tell the
+  story best. Ideas: mood and health timeline with state colours and event
+  markers; temperature × humidity comfort map; daily light with night shading;
+  soil moisture with the forecast line; event-effect bars; correlation heatmap.
+  Adds `plotly` as a dependency.
+- `geralt/app/dashboard.py`: she owns the page from now on. She puts in the
+  charts, Michał's notices (`assess()` on the latest point) and statistics
+  (`analyze()`), and improves the layout and UI. She keeps the existing
+  behaviour working: the card, care controls, debug, the demo sandbox, and the
+  rule that a failing chart or analysis never takes the page down. Persona
+  code stays in `geralt/persona/`; she calls it rather than copying it.
+  The page tests in `src/tests/app/` move with the file.
+
+To avoid editing conflicts, only the owner of a file changes it; anyone else
+asks or opens a pull request for the owner to review.
 
 ## 10. Left to the builder
-- The exact model equations and constants (issue 1), within the targets above.
-- The probabilities of random events (issue 2).
-- Chart styling (issue 3), as long as the comfort ranges and state colours
-  come from the shared constants.
-- The exact line format of `raw.jsonl` (issue 1), as long as every tick is archived.
+- The exact physics equations and constants (issue 1), within the targets above.
+- The probabilities of random events (issue 1).
+- The exact health rules and notice wording (issue 2), based on the research.
+- Chart choice and styling, and the page layout (issue 3), as long as the comfort
+  ranges and state colours come from the shared constants.
+- The exact line format of `raw.jsonl` (core), as long as every tick is archived.

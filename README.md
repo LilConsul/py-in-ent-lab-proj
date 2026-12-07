@@ -33,11 +33,11 @@ sidebar and move the Health slider. The wolf medallion trembles when something i
 ```text
 src/geralt/
   core/       data contract and commands between the processes   Denys
-  persona/    Geralt's moods, lines, images                      Denys
-  app/        Streamlit dashboard                                Denys
-  sim/        plant model and collector                          Valerii
-  analysis/   random events and statistics                       Michał
+  persona/    Geralt's moods, lines, images, medallion           Denys
+  sim/        collector loop (Denys); model and random events    Valerii
+  analysis/   health rules, notices and statistics               Michał
   charts/     Plotly figures                                     Viktoria
+  app/        Streamlit dashboard (first version by Denys)       Viktoria
 src/tests/<area>/  tests, same layout as src/geralt/
 src/scripts/       the two commands (test, app)
 ```
