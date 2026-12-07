@@ -53,13 +53,28 @@ def create_session(parent: Path) -> Path:
     return session
 
 
+REPLACE_ATTEMPTS = 40
+REPLACE_PAUSE_S = 0.025
+
+
 def write_snapshot(path: Path, document: dict) -> None:
-    """Replace a JSON file through a neighbouring temporary file, never in place."""
+    """Replace a JSON file through a neighbouring temporary file, never in place.
+
+    On Windows the replace fails while the dashboard happens to be reading the
+    file, so it retries for up to about a second before giving up.
+    """
     text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     temporary = path.with_name(path.name + ".tmp")
     try:
         temporary.write_text(text, encoding="utf-8")
-        temporary.replace(path)
+        for attempt in range(REPLACE_ATTEMPTS):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == REPLACE_ATTEMPTS - 1:
+                    raise
+                time.sleep(REPLACE_PAUSE_S)
     finally:
         temporary.unlink(missing_ok=True)
 

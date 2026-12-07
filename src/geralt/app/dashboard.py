@@ -5,6 +5,7 @@ appends commands to `commands.jsonl` next to the selected snapshot. On the demo,
 commands go to the sandbox file instead and the sandbox shows their effect.
 """
 
+import json
 import random
 import time
 from copy import deepcopy
@@ -44,6 +45,18 @@ ACTION_BUTTONS = [
     ("revive", "ᚲ Quen · Revive", ":material/shield:"),
 ]
 
+
+def _default_source(sessions: list[Path]) -> int:
+    """Open the newest running session (what `uv run app` just started), else the demo."""
+    for number, latest in enumerate(sessions, start=1):
+        try:
+            if json.loads(latest.read_text(encoding="utf-8")).get("status") == "running":
+                return number
+        except OSError, ValueError:
+            continue
+    return 0
+
+
 st.set_page_config(page_title="Geralt the Ficus", page_icon="🌿", layout="wide")
 st.title("ᚹ Geralt of Rivia, the Ficus")
 st.markdown(
@@ -57,6 +70,7 @@ with st.sidebar:
     choice = st.selectbox(
         "Source",
         ["Demo", *[str(p) for p in sessions], "Custom path"],
+        index=_default_source(sessions),
         key="geralt_source",
     )
     if choice == "Demo":

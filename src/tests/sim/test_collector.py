@@ -138,3 +138,33 @@ def test_invalid_snapshot_fails_and_keeps_the_last_good_file(tmp_path, monkeypat
 
 def test_default_output_is_the_sessions_folder():
     assert collector_module.SESSIONS_DIR.name == "sessions"
+
+
+def test_write_snapshot_retries_while_a_reader_holds_the_file(tmp_path, monkeypatch):
+    """Windows refuses to replace a file another process is reading at that moment."""
+    from pathlib import Path
+
+    original = Path.replace
+    failures = {"left": 3}
+
+    def busy_replace(self, target):
+        if failures["left"]:
+            failures["left"] -= 1
+            raise PermissionError(5, "Access is denied")
+        return original(self, target)
+
+    monkeypatch.setattr(Path, "replace", busy_replace)
+    write_snapshot(tmp_path / "latest.json", {"a": 1})
+    assert _json(tmp_path / "latest.json") == {"a": 1}
+
+
+def test_write_snapshot_gives_up_when_the_file_stays_locked(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    def locked(self, target):
+        raise PermissionError(5, "Access is denied")
+
+    monkeypatch.setattr(Path, "replace", locked)
+    with pytest.raises(PermissionError):
+        write_snapshot(tmp_path / "latest.json", {"a": 1})
+    assert not (tmp_path / "latest.json.tmp").exists()

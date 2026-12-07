@@ -20,9 +20,14 @@ uv run app    # collector + dashboard on http://127.0.0.1:8501 (Ctrl+C stops bot
 uv run test   # all pytest tests, in parallel (extra args pass through)
 ```
 
-## Demo sandbox
+## Live and demo
 
-Until the collector exists, pick **Demo** in the sidebar. The care controls work
+`uv run app` starts a new live session (`output/sessions/<id>/`) and the dashboard
+opens it: Geralt is simulated in real time (1 s = 2 simulated minutes), and the care
+controls send commands to the simulator. With everything switched off he dies in
+about five minutes; **Quen · Revive** brings him back.
+
+For a fixed story without the simulator, pick **Demo** in the sidebar. The care controls work
 there: each click is written to `output/demo/commands.jsonl` (the same format the
 collector will read) and its effect shows at once. **Reset the demo** forgets
 the clicks. To see every mood picture, turn on **Debug → Override Geralt** in the

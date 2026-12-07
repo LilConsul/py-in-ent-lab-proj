@@ -62,8 +62,9 @@ def app() -> None:
     """Run the collector in the background and the dashboard in the foreground.
 
     It first checks that every dependency from pyproject.toml is installed.
-    Ctrl+C stops both. Until issue 1 adds geralt/sim/__main__.py, only the
-    dashboard starts and shows the demo snapshot. Extra CLI options go to Streamlit.
+    The collector (`python -m geralt.sim`) starts a new session in
+    output/sessions/ and the dashboard opens it. Ctrl+C stops both. Extra CLI
+    options go to Streamlit.
     """
     problems = missing_dependencies()
     if problems:

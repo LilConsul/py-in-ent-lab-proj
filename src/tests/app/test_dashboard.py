@@ -6,7 +6,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import geralt.app
-from geralt.core import sandbox
+from geralt.core import contract, sandbox
 from geralt.persona.card import MIME, image_for_state
 
 DASHBOARD = str(geralt.app.__path__[0]) + "/dashboard.py"
@@ -21,8 +21,37 @@ def demo_commands(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def app(demo_commands):
+def sessions_dir(tmp_path, monkeypatch):
+    """No real output/sessions in tests: a running `uv run app` must not leak in."""
+    path = tmp_path / "sessions"
+    path.mkdir()
+    monkeypatch.setattr(contract, "SESSIONS_DIR", path)
+    return path
+
+
+@pytest.fixture
+def app(demo_commands, sessions_dir):
     return AppTest.from_file(DASHBOARD, default_timeout=30)
+
+
+def _session(sessions_dir, name, snapshot):
+    folder = sessions_dir / name
+    folder.mkdir()
+    (folder / "latest.json").write_text(json.dumps(snapshot), encoding="utf-8")
+    return folder / "latest.json"
+
+
+def test_running_session_is_the_default_source(app, sessions_dir, make_snapshot):
+    running = _session(sessions_dir, "20261206T100000_aaaa", make_snapshot())
+    _session(sessions_dir, "20261206T110000_bbbb", make_snapshot(status="completed"))
+    app.run()
+    assert app.selectbox(key="geralt_source").value == str(running)
+
+
+def test_demo_is_the_default_without_a_running_session(app, sessions_dir, make_snapshot):
+    _session(sessions_dir, "20261206T110000_bbbb", make_snapshot(status="completed"))
+    app.run()
+    assert app.selectbox(key="geralt_source").value == "Demo"
 
 
 def _markdown(app) -> str:
