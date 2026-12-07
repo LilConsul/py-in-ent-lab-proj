@@ -41,3 +41,16 @@ def test_html_marks_level_and_has_runes(level):
 def test_html_names_the_reasons_in_words():
     html = medallion_html("trembling", ["toxic", "near_death"])
     assert "toxicity" in html.lower() and "death" in html.lower()
+
+
+def test_ripple_only_when_the_medallion_senses_something():
+    assert 'class="gm-ripple"' not in medallion_html("calm", [])
+    assert 'class="gm-ripple"' in medallion_html("humming", ["dark"])
+    assert 'class="gm-ripple"' in medallion_html("trembling", ["toxic", "pests"])
+
+
+def test_trembling_comes_in_bursts_not_endless_jitter():
+    html = medallion_html("trembling", ["toxic", "pests"])
+    assert "@keyframes gm-burst" in html
+    assert "linear infinite" not in html  # no constant 0.12 s jitter
+    assert "steps(" not in html  # runes glow smoothly instead of blinking

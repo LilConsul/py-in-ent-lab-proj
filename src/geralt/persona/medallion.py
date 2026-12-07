@@ -54,7 +54,8 @@ def medallion_html(level: str, reasons: list[str]) -> str:
     caption = CAPTIONS[level]
     if reasons:
         caption += ": " + ", ".join(REASON_TEXT.get(r, r) for r in reasons) + "."
-    lit = "" if level == "calm" else f"color: {glow}; text-shadow: 0 0 6px {glow};"
+    lit = "" if level == "calm" else f"color: {glow};"
+    ripple = "" if level == "calm" else '<div class="gm-ripple"></div>'
     return f"""{runes.font_css()}
 <style>
 .gm-box {{ display: flex; align-items: center; gap: 18px; margin: 4px 0 12px; }}
@@ -71,21 +72,37 @@ def medallion_html(level: str, reasons: list[str]) -> str:
   margin: -7px 0 0 -7px; text-align: center; font-size: 12px; line-height: 14px;
   color: #3a4045; text-shadow: 0 1px 0 rgba(255,255,255,.45); {lit} }}
 .gm-caption {{ font-size: 15px; }}
-.gm-box[data-level="humming"] .gm-medallion {{ animation: gm-hum 0.6s ease-in-out infinite; }}
-.gm-box[data-level="humming"] .gm-rune {{ animation: gm-flicker 1.4s ease-in-out infinite; }}
-.gm-box[data-level="trembling"] .gm-medallion {{ animation: gm-shake 0.12s linear infinite; }}
-.gm-box[data-level="trembling"] .gm-rune {{ animation: gm-flicker 0.5s steps(2) infinite; }}
-@keyframes gm-hum {{ 50% {{ transform: rotate(1.2deg); }} }}
-@keyframes gm-shake {{
-  25% {{ transform: translate(-2px, 1px) rotate(-3deg); }}
-  75% {{ transform: translate(2px, -1px) rotate(3deg); }} }}
-@keyframes gm-flicker {{ 50% {{ opacity: 0.35; }} }}
+.gm-ripple {{ position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  border: 2px solid {glow}; opacity: 0; }}
+/* humming: a slow pulse; trembling: short bursts of vibration with a pause between */
+.gm-box[data-level="humming"] .gm-medallion {{ animation: gm-hum 3.2s ease-in-out infinite; }}
+.gm-box[data-level="humming"] .gm-rune {{ animation: gm-glow 3.2s ease-in-out infinite; }}
+.gm-box[data-level="humming"] .gm-ripple {{ animation: gm-ripple 3.2s ease-out infinite; }}
+.gm-box[data-level="trembling"] .gm-medallion {{ animation: gm-burst 1.8s ease-in-out infinite; }}
+.gm-box[data-level="trembling"] .gm-rune {{ animation: gm-glow 1.8s ease-in-out infinite; }}
+.gm-box[data-level="trembling"] .gm-ripple {{ animation: gm-ripple 1.8s ease-out infinite; }}
+@keyframes gm-hum {{ 0%, 100% {{ transform: rotate(0); }} 50% {{ transform: rotate(0.8deg); }} }}
+@keyframes gm-burst {{
+  0% {{ transform: translate(0, 0) rotate(0); }}
+  4% {{ transform: translate(-1.5px, 0) rotate(-1.2deg); }}
+  8% {{ transform: translate(1.5px, 0.5px) rotate(1.2deg); }}
+  12% {{ transform: translate(-1px, -0.5px) rotate(-0.8deg); }}
+  16% {{ transform: translate(1px, 0) rotate(0.8deg); }}
+  20% {{ transform: translate(-0.5px, 0) rotate(-0.3deg); }}
+  24%, 100% {{ transform: translate(0, 0) rotate(0); }} }}
+@keyframes gm-glow {{
+  0%, 100% {{ opacity: 0.55; text-shadow: 0 0 2px {glow}; }}
+  20% {{ opacity: 1; text-shadow: 0 0 9px {glow}; }} }}
+@keyframes gm-ripple {{
+  0% {{ transform: scale(1); opacity: 0.7; }}
+  60%, 100% {{ transform: scale(1.4); opacity: 0; }} }}
 @media (prefers-reduced-motion: reduce) {{
-  .gm-medallion, .gm-rune {{ animation: none !important; }} }}
+  .gm-medallion, .gm-rune {{ animation: none !important; }}
+  .gm-ripple {{ display: none; }} }}
 </style>
 <div class="gm-box" data-level="{level}">
   <div class="gm-medallion" role="img" aria-label="{html.escape(caption)}">
-    <div class="gm-runes">{ring}</div>
+    {ripple}<div class="gm-runes">{ring}</div>
     <div class="gm-face">{wolf}</div>
   </div>
   <div class="gm-caption">{html.escape(caption)}</div>
