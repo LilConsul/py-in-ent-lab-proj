@@ -93,7 +93,7 @@ subpackage per area of ownership, and exactly two commands.
 src/geralt/
   core/       contract.py, commands.py, sandbox.py, demo.json      Denys
   persona/    mood.py, card.py, medallion.py, runes.py, assets/    Denys
-  sim/        __main__.py (collector loop)                         Denys
+  sim/        collector.py, __main__.py (collector loop)           Denys
   sim/        model.py, events.py                                  Valerii
   analysis/   health.py, stats.py                                  Michał
   charts/     figures.py (Plotly)                                  Viktoria

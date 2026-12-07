@@ -48,4 +48,4 @@ src/scripts/       the two commands (test, app)
 ```
 
 Design: [docs/superpowers/specs/2026-12-06-geralt-design.md](docs/superpowers/specs/2026-12-06-geralt-design.md) ·
-Project summary: [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md)
+Project summary: [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md) · Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
