@@ -30,6 +30,7 @@ packages = [
 
 [tool.setuptools.package-data]
 "geralt.persona" = ["assets/*"]
+"geralt.core" = ["demo.json"]
 
 [dependency-groups]
 dev = [

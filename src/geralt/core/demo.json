@@ -1,0 +1,7318 @@
+{
+  "schema_version": 2,
+  "kind": "geralt",
+  "status": "completed",
+  "source_mode": "demo",
+  "started_at": "2026-12-06T16:00:00+00:00",
+  "published_at": "2026-12-06T16:12:00+00:00",
+  "time_scale": 120,
+  "sim_time": "2026-12-06T23:58:00+00:00",
+  "units": {
+    "soil_moisture": "%",
+    "light": "lux",
+    "air_temperature": "C",
+    "air_humidity": "%",
+    "mood": "pt",
+    "health": "pt",
+    "toxicity": "pt"
+  },
+  "points": [
+    {
+      "time": "2026-12-06T00:00:00+00:00",
+      "soil_moisture": 31.93,
+      "light": 0.0,
+      "air_temperature": 18.96,
+      "air_humidity": 56.39,
+      "mood": 69.17,
+      "health": 95.09,
+      "toxicity": 4.92
+    },
+    {
+      "time": "2026-12-06T00:02:00+00:00",
+      "soil_moisture": 31.87,
+      "light": 0.0,
+      "air_temperature": 18.97,
+      "air_humidity": 55.89,
+      "mood": 68.54,
+      "health": 95.18,
+      "toxicity": 4.83
+    },
+    {
+      "time": "2026-12-06T00:04:00+00:00",
+      "soil_moisture": 31.8,
+      "light": 0.0,
+      "air_temperature": 18.86,
+      "air_humidity": 56.18,
+      "mood": 68.07,
+      "health": 95.27,
+      "toxicity": 4.75
+    },
+    {
+      "time": "2026-12-06T00:06:00+00:00",
+      "soil_moisture": 31.73,
+      "light": 0.0,
+      "air_temperature": 19.17,
+      "air_humidity": 55.89,
+      "mood": 67.72,
+      "health": 95.36,
+      "toxicity": 4.67
+    },
+    {
+      "time": "2026-12-06T00:08:00+00:00",
+      "soil_moisture": 31.67,
+      "light": 0.0,
+      "air_temperature": 19.16,
+      "air_humidity": 55.81,
+      "mood": 67.46,
+      "health": 95.44,
+      "toxicity": 4.58
+    },
+    {
+      "time": "2026-12-06T00:10:00+00:00",
+      "soil_moisture": 31.6,
+      "light": 0.0,
+      "air_temperature": 19.06,
+      "air_humidity": 55.98,
+      "mood": 67.26,
+      "health": 95.52,
+      "toxicity": 4.5
+    },
+    {
+      "time": "2026-12-06T00:12:00+00:00",
+      "soil_moisture": 31.53,
+      "light": 0.0,
+      "air_temperature": 18.75,
+      "air_humidity": 57.06,
+      "mood": 67.11,
+      "health": 95.6,
+      "toxicity": 4.42
+    },
+    {
+      "time": "2026-12-06T00:14:00+00:00",
+      "soil_moisture": 31.47,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 56.13,
+      "mood": 67.0,
+      "health": 95.68,
+      "toxicity": 4.33
+    },
+    {
+      "time": "2026-12-06T00:16:00+00:00",
+      "soil_moisture": 31.4,
+      "light": 0.0,
+      "air_temperature": 18.75,
+      "air_humidity": 55.51,
+      "mood": 66.92,
+      "health": 95.76,
+      "toxicity": 4.25
+    },
+    {
+      "time": "2026-12-06T00:18:00+00:00",
+      "soil_moisture": 31.33,
+      "light": 0.0,
+      "air_temperature": 18.87,
+      "air_humidity": 56.01,
+      "mood": 66.85,
+      "health": 95.84,
+      "toxicity": 4.17
+    },
+    {
+      "time": "2026-12-06T00:20:00+00:00",
+      "soil_moisture": 31.27,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 55.87,
+      "mood": 66.81,
+      "health": 95.92,
+      "toxicity": 4.08
+    },
+    {
+      "time": "2026-12-06T00:22:00+00:00",
+      "soil_moisture": 31.2,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 55.44,
+      "mood": 66.77,
+      "health": 96.0,
+      "toxicity": 4.0
+    },
+    {
+      "time": "2026-12-06T00:24:00+00:00",
+      "soil_moisture": 31.13,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 56.13,
+      "mood": 66.75,
+      "health": 96.08,
+      "toxicity": 3.92
+    },
+    {
+      "time": "2026-12-06T00:26:00+00:00",
+      "soil_moisture": 31.07,
+      "light": 0.0,
+      "air_temperature": 18.9,
+      "air_humidity": 57.25,
+      "mood": 66.73,
+      "health": 96.15,
+      "toxicity": 3.83
+    },
+    {
+      "time": "2026-12-06T00:28:00+00:00",
+      "soil_moisture": 31.0,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 56.53,
+      "mood": 66.71,
+      "health": 96.23,
+      "toxicity": 3.75
+    },
+    {
+      "time": "2026-12-06T00:30:00+00:00",
+      "soil_moisture": 30.93,
+      "light": 0.0,
+      "air_temperature": 18.91,
+      "air_humidity": 55.76,
+      "mood": 66.7,
+      "health": 96.31,
+      "toxicity": 3.67
+    },
+    {
+      "time": "2026-12-06T00:32:00+00:00",
+      "soil_moisture": 30.87,
+      "light": 0.0,
+      "air_temperature": 18.95,
+      "air_humidity": 56.05,
+      "mood": 66.69,
+      "health": 96.39,
+      "toxicity": 3.58
+    },
+    {
+      "time": "2026-12-06T00:34:00+00:00",
+      "soil_moisture": 30.8,
+      "light": 0.0,
+      "air_temperature": 19.09,
+      "air_humidity": 55.94,
+      "mood": 66.69,
+      "health": 96.47,
+      "toxicity": 3.5
+    },
+    {
+      "time": "2026-12-06T00:36:00+00:00",
+      "soil_moisture": 30.73,
+      "light": 0.0,
+      "air_temperature": 18.93,
+      "air_humidity": 55.57,
+      "mood": 66.68,
+      "health": 96.54,
+      "toxicity": 3.42
+    },
+    {
+      "time": "2026-12-06T00:38:00+00:00",
+      "soil_moisture": 30.67,
+      "light": 0.0,
+      "air_temperature": 18.92,
+      "air_humidity": 56.9,
+      "mood": 66.68,
+      "health": 96.62,
+      "toxicity": 3.33
+    },
+    {
+      "time": "2026-12-06T00:40:00+00:00",
+      "soil_moisture": 30.6,
+      "light": 0.0,
+      "air_temperature": 18.88,
+      "air_humidity": 56.41,
+      "mood": 66.67,
+      "health": 96.7,
+      "toxicity": 3.25
+    },
+    {
+      "time": "2026-12-06T00:42:00+00:00",
+      "soil_moisture": 30.53,
+      "light": 0.0,
+      "air_temperature": 19.06,
+      "air_humidity": 54.97,
+      "mood": 66.67,
+      "health": 96.78,
+      "toxicity": 3.17
+    },
+    {
+      "time": "2026-12-06T00:44:00+00:00",
+      "soil_moisture": 30.47,
+      "light": 0.0,
+      "air_temperature": 19.01,
+      "air_humidity": 56.77,
+      "mood": 66.67,
+      "health": 96.86,
+      "toxicity": 3.08
+    },
+    {
+      "time": "2026-12-06T00:46:00+00:00",
+      "soil_moisture": 30.4,
+      "light": 0.0,
+      "air_temperature": 18.7,
+      "air_humidity": 56.47,
+      "mood": 66.67,
+      "health": 96.93,
+      "toxicity": 3.0
+    },
+    {
+      "time": "2026-12-06T00:48:00+00:00",
+      "soil_moisture": 30.33,
+      "light": 0.0,
+      "air_temperature": 18.98,
+      "air_humidity": 55.54,
+      "mood": 66.67,
+      "health": 97.01,
+      "toxicity": 2.92
+    },
+    {
+      "time": "2026-12-06T00:50:00+00:00",
+      "soil_moisture": 30.27,
+      "light": 0.0,
+      "air_temperature": 19.07,
+      "air_humidity": 55.8,
+      "mood": 66.67,
+      "health": 97.09,
+      "toxicity": 2.83
+    },
+    {
+      "time": "2026-12-06T00:52:00+00:00",
+      "soil_moisture": 30.2,
+      "light": 0.0,
+      "air_temperature": 18.78,
+      "air_humidity": 56.98,
+      "mood": 66.67,
+      "health": 97.17,
+      "toxicity": 2.75
+    },
+    {
+      "time": "2026-12-06T00:54:00+00:00",
+      "soil_moisture": 30.13,
+      "light": 0.0,
+      "air_temperature": 19.1,
+      "air_humidity": 56.35,
+      "mood": 66.67,
+      "health": 97.24,
+      "toxicity": 2.67
+    },
+    {
+      "time": "2026-12-06T00:56:00+00:00",
+      "soil_moisture": 30.07,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 55.74,
+      "mood": 66.67,
+      "health": 97.32,
+      "toxicity": 2.58
+    },
+    {
+      "time": "2026-12-06T00:58:00+00:00",
+      "soil_moisture": 30.0,
+      "light": 0.0,
+      "air_temperature": 19.02,
+      "air_humidity": 55.18,
+      "mood": 66.67,
+      "health": 97.4,
+      "toxicity": 2.5
+    },
+    {
+      "time": "2026-12-06T01:00:00+00:00",
+      "soil_moisture": 29.93,
+      "light": 0.0,
+      "air_temperature": 19.09,
+      "air_humidity": 55.43,
+      "mood": 66.67,
+      "health": 97.48,
+      "toxicity": 2.42
+    },
+    {
+      "time": "2026-12-06T01:02:00+00:00",
+      "soil_moisture": 29.87,
+      "light": 0.0,
+      "air_temperature": 18.93,
+      "air_humidity": 55.39,
+      "mood": 66.67,
+      "health": 97.56,
+      "toxicity": 2.33
+    },
+    {
+      "time": "2026-12-06T01:04:00+00:00",
+      "soil_moisture": 29.8,
+      "light": 0.0,
+      "air_temperature": 18.85,
+      "air_humidity": 56.0,
+      "mood": 66.67,
+      "health": 97.63,
+      "toxicity": 2.25
+    },
+    {
+      "time": "2026-12-06T01:06:00+00:00",
+      "soil_moisture": 29.73,
+      "light": 0.0,
+      "air_temperature": 19.19,
+      "air_humidity": 54.36,
+      "mood": 66.67,
+      "health": 97.71,
+      "toxicity": 2.17
+    },
+    {
+      "time": "2026-12-06T01:08:00+00:00",
+      "soil_moisture": 29.67,
+      "light": 0.0,
+      "air_temperature": 18.78,
+      "air_humidity": 56.62,
+      "mood": 66.67,
+      "health": 97.79,
+      "toxicity": 2.08
+    },
+    {
+      "time": "2026-12-06T01:10:00+00:00",
+      "soil_moisture": 29.6,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 55.87,
+      "mood": 66.67,
+      "health": 97.87,
+      "toxicity": 2.0
+    },
+    {
+      "time": "2026-12-06T01:12:00+00:00",
+      "soil_moisture": 29.53,
+      "light": 0.0,
+      "air_temperature": 18.72,
+      "air_humidity": 55.12,
+      "mood": 66.67,
+      "health": 97.94,
+      "toxicity": 1.92
+    },
+    {
+      "time": "2026-12-06T01:14:00+00:00",
+      "soil_moisture": 29.47,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 55.44,
+      "mood": 66.67,
+      "health": 98.02,
+      "toxicity": 1.83
+    },
+    {
+      "time": "2026-12-06T01:16:00+00:00",
+      "soil_moisture": 29.4,
+      "light": 0.0,
+      "air_temperature": 18.83,
+      "air_humidity": 56.96,
+      "mood": 66.67,
+      "health": 98.1,
+      "toxicity": 1.75
+    },
+    {
+      "time": "2026-12-06T01:18:00+00:00",
+      "soil_moisture": 29.33,
+      "light": 0.0,
+      "air_temperature": 19.17,
+      "air_humidity": 55.73,
+      "mood": 66.67,
+      "health": 98.18,
+      "toxicity": 1.67
+    },
+    {
+      "time": "2026-12-06T01:20:00+00:00",
+      "soil_moisture": 29.27,
+      "light": 0.0,
+      "air_temperature": 19.04,
+      "air_humidity": 56.18,
+      "mood": 66.67,
+      "health": 98.26,
+      "toxicity": 1.58
+    },
+    {
+      "time": "2026-12-06T01:22:00+00:00",
+      "soil_moisture": 29.2,
+      "light": 0.0,
+      "air_temperature": 19.24,
+      "air_humidity": 55.85,
+      "mood": 66.67,
+      "health": 98.33,
+      "toxicity": 1.5
+    },
+    {
+      "time": "2026-12-06T01:24:00+00:00",
+      "soil_moisture": 29.13,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 56.16,
+      "mood": 66.67,
+      "health": 98.41,
+      "toxicity": 1.42
+    },
+    {
+      "time": "2026-12-06T01:26:00+00:00",
+      "soil_moisture": 29.07,
+      "light": 0.0,
+      "air_temperature": 18.76,
+      "air_humidity": 57.29,
+      "mood": 66.67,
+      "health": 98.49,
+      "toxicity": 1.33
+    },
+    {
+      "time": "2026-12-06T01:28:00+00:00",
+      "soil_moisture": 29.0,
+      "light": 0.0,
+      "air_temperature": 19.14,
+      "air_humidity": 56.0,
+      "mood": 66.67,
+      "health": 98.57,
+      "toxicity": 1.25
+    },
+    {
+      "time": "2026-12-06T01:30:00+00:00",
+      "soil_moisture": 28.93,
+      "light": 0.0,
+      "air_temperature": 18.7,
+      "air_humidity": 56.27,
+      "mood": 66.67,
+      "health": 98.64,
+      "toxicity": 1.17
+    },
+    {
+      "time": "2026-12-06T01:32:00+00:00",
+      "soil_moisture": 28.87,
+      "light": 0.0,
+      "air_temperature": 19.13,
+      "air_humidity": 54.64,
+      "mood": 66.67,
+      "health": 98.72,
+      "toxicity": 1.08
+    },
+    {
+      "time": "2026-12-06T01:34:00+00:00",
+      "soil_moisture": 28.8,
+      "light": 0.0,
+      "air_temperature": 18.97,
+      "air_humidity": 56.67,
+      "mood": 66.67,
+      "health": 98.8,
+      "toxicity": 1.0
+    },
+    {
+      "time": "2026-12-06T01:36:00+00:00",
+      "soil_moisture": 28.73,
+      "light": 0.0,
+      "air_temperature": 18.8,
+      "air_humidity": 57.4,
+      "mood": 66.67,
+      "health": 98.88,
+      "toxicity": 0.92
+    },
+    {
+      "time": "2026-12-06T01:38:00+00:00",
+      "soil_moisture": 28.67,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 55.73,
+      "mood": 66.67,
+      "health": 98.96,
+      "toxicity": 0.83
+    },
+    {
+      "time": "2026-12-06T01:40:00+00:00",
+      "soil_moisture": 28.6,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 56.28,
+      "mood": 66.67,
+      "health": 99.03,
+      "toxicity": 0.75
+    },
+    {
+      "time": "2026-12-06T01:42:00+00:00",
+      "soil_moisture": 28.53,
+      "light": 0.0,
+      "air_temperature": 19.02,
+      "air_humidity": 56.65,
+      "mood": 66.67,
+      "health": 99.11,
+      "toxicity": 0.67
+    },
+    {
+      "time": "2026-12-06T01:44:00+00:00",
+      "soil_moisture": 28.47,
+      "light": 0.0,
+      "air_temperature": 18.9,
+      "air_humidity": 55.97,
+      "mood": 66.67,
+      "health": 99.19,
+      "toxicity": 0.58
+    },
+    {
+      "time": "2026-12-06T01:46:00+00:00",
+      "soil_moisture": 28.4,
+      "light": 0.0,
+      "air_temperature": 19.16,
+      "air_humidity": 55.67,
+      "mood": 66.67,
+      "health": 99.27,
+      "toxicity": 0.5
+    },
+    {
+      "time": "2026-12-06T01:48:00+00:00",
+      "soil_moisture": 28.33,
+      "light": 0.0,
+      "air_temperature": 18.87,
+      "air_humidity": 56.86,
+      "mood": 66.67,
+      "health": 99.34,
+      "toxicity": 0.42
+    },
+    {
+      "time": "2026-12-06T01:50:00+00:00",
+      "soil_moisture": 28.27,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 55.25,
+      "mood": 66.67,
+      "health": 99.42,
+      "toxicity": 0.33
+    },
+    {
+      "time": "2026-12-06T01:52:00+00:00",
+      "soil_moisture": 28.2,
+      "light": 0.0,
+      "air_temperature": 18.79,
+      "air_humidity": 56.37,
+      "mood": 66.67,
+      "health": 99.5,
+      "toxicity": 0.25
+    },
+    {
+      "time": "2026-12-06T01:54:00+00:00",
+      "soil_moisture": 28.13,
+      "light": 0.0,
+      "air_temperature": 18.98,
+      "air_humidity": 55.87,
+      "mood": 66.67,
+      "health": 99.58,
+      "toxicity": 0.17
+    },
+    {
+      "time": "2026-12-06T01:56:00+00:00",
+      "soil_moisture": 28.07,
+      "light": 0.0,
+      "air_temperature": 19.21,
+      "air_humidity": 54.92,
+      "mood": 66.67,
+      "health": 99.66,
+      "toxicity": 0.08
+    },
+    {
+      "time": "2026-12-06T01:58:00+00:00",
+      "soil_moisture": 28.0,
+      "light": 0.0,
+      "air_temperature": 19.19,
+      "air_humidity": 54.82,
+      "mood": 66.67,
+      "health": 99.73,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:00:00+00:00",
+      "soil_moisture": 27.93,
+      "light": 0.0,
+      "air_temperature": 18.88,
+      "air_humidity": 56.64,
+      "mood": 66.67,
+      "health": 99.81,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:02:00+00:00",
+      "soil_moisture": 27.87,
+      "light": 0.0,
+      "air_temperature": 19.17,
+      "air_humidity": 56.14,
+      "mood": 66.67,
+      "health": 99.89,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:04:00+00:00",
+      "soil_moisture": 27.8,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 55.97,
+      "mood": 66.67,
+      "health": 99.97,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:06:00+00:00",
+      "soil_moisture": 27.73,
+      "light": 0.0,
+      "air_temperature": 19.02,
+      "air_humidity": 56.29,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:08:00+00:00",
+      "soil_moisture": 27.67,
+      "light": 0.0,
+      "air_temperature": 18.97,
+      "air_humidity": 56.22,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:10:00+00:00",
+      "soil_moisture": 27.6,
+      "light": 0.0,
+      "air_temperature": 19.09,
+      "air_humidity": 55.81,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:12:00+00:00",
+      "soil_moisture": 27.53,
+      "light": 0.0,
+      "air_temperature": 19.11,
+      "air_humidity": 56.09,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:14:00+00:00",
+      "soil_moisture": 27.47,
+      "light": 0.0,
+      "air_temperature": 19.3,
+      "air_humidity": 55.53,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:16:00+00:00",
+      "soil_moisture": 27.4,
+      "light": 0.0,
+      "air_temperature": 18.94,
+      "air_humidity": 55.92,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:18:00+00:00",
+      "soil_moisture": 27.33,
+      "light": 0.0,
+      "air_temperature": 19.0,
+      "air_humidity": 56.56,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:20:00+00:00",
+      "soil_moisture": 27.27,
+      "light": 0.0,
+      "air_temperature": 18.95,
+      "air_humidity": 56.34,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:22:00+00:00",
+      "soil_moisture": 27.2,
+      "light": 0.0,
+      "air_temperature": 19.28,
+      "air_humidity": 53.85,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:24:00+00:00",
+      "soil_moisture": 27.13,
+      "light": 0.0,
+      "air_temperature": 18.83,
+      "air_humidity": 56.52,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:26:00+00:00",
+      "soil_moisture": 27.07,
+      "light": 0.0,
+      "air_temperature": 19.06,
+      "air_humidity": 56.01,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:28:00+00:00",
+      "soil_moisture": 27.0,
+      "light": 0.0,
+      "air_temperature": 18.94,
+      "air_humidity": 56.54,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:30:00+00:00",
+      "soil_moisture": 26.93,
+      "light": 0.0,
+      "air_temperature": 19.04,
+      "air_humidity": 55.59,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:32:00+00:00",
+      "soil_moisture": 26.87,
+      "light": 0.0,
+      "air_temperature": 19.36,
+      "air_humidity": 55.41,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:34:00+00:00",
+      "soil_moisture": 26.8,
+      "light": 0.0,
+      "air_temperature": 18.92,
+      "air_humidity": 56.12,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:36:00+00:00",
+      "soil_moisture": 26.73,
+      "light": 0.0,
+      "air_temperature": 18.97,
+      "air_humidity": 56.04,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:38:00+00:00",
+      "soil_moisture": 26.67,
+      "light": 0.0,
+      "air_temperature": 18.59,
+      "air_humidity": 56.61,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:40:00+00:00",
+      "soil_moisture": 26.6,
+      "light": 0.0,
+      "air_temperature": 19.15,
+      "air_humidity": 54.97,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:42:00+00:00",
+      "soil_moisture": 26.53,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 56.59,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:44:00+00:00",
+      "soil_moisture": 26.47,
+      "light": 0.0,
+      "air_temperature": 19.13,
+      "air_humidity": 56.61,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:46:00+00:00",
+      "soil_moisture": 26.4,
+      "light": 0.0,
+      "air_temperature": 18.74,
+      "air_humidity": 56.35,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:48:00+00:00",
+      "soil_moisture": 26.33,
+      "light": 0.0,
+      "air_temperature": 18.95,
+      "air_humidity": 56.49,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:50:00+00:00",
+      "soil_moisture": 26.27,
+      "light": 0.0,
+      "air_temperature": 19.16,
+      "air_humidity": 54.03,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:52:00+00:00",
+      "soil_moisture": 26.2,
+      "light": 0.0,
+      "air_temperature": 19.16,
+      "air_humidity": 54.77,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:54:00+00:00",
+      "soil_moisture": 26.13,
+      "light": 0.0,
+      "air_temperature": 19.1,
+      "air_humidity": 54.88,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:56:00+00:00",
+      "soil_moisture": 26.07,
+      "light": 0.0,
+      "air_temperature": 19.03,
+      "air_humidity": 56.66,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T02:58:00+00:00",
+      "soil_moisture": 26.0,
+      "light": 0.0,
+      "air_temperature": 18.98,
+      "air_humidity": 56.16,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:00:00+00:00",
+      "soil_moisture": 25.93,
+      "light": 0.0,
+      "air_temperature": 19.12,
+      "air_humidity": 55.82,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:02:00+00:00",
+      "soil_moisture": 25.87,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 56.95,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:04:00+00:00",
+      "soil_moisture": 25.8,
+      "light": 0.0,
+      "air_temperature": 19.16,
+      "air_humidity": 55.48,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:06:00+00:00",
+      "soil_moisture": 25.73,
+      "light": 0.0,
+      "air_temperature": 19.41,
+      "air_humidity": 54.41,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:08:00+00:00",
+      "soil_moisture": 25.67,
+      "light": 0.0,
+      "air_temperature": 19.14,
+      "air_humidity": 55.54,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:10:00+00:00",
+      "soil_moisture": 25.6,
+      "light": 0.0,
+      "air_temperature": 19.02,
+      "air_humidity": 56.38,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:12:00+00:00",
+      "soil_moisture": 25.53,
+      "light": 0.0,
+      "air_temperature": 19.03,
+      "air_humidity": 56.31,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:14:00+00:00",
+      "soil_moisture": 25.47,
+      "light": 0.0,
+      "air_temperature": 18.77,
+      "air_humidity": 55.6,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:16:00+00:00",
+      "soil_moisture": 25.4,
+      "light": 0.0,
+      "air_temperature": 19.09,
+      "air_humidity": 55.22,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:18:00+00:00",
+      "soil_moisture": 25.33,
+      "light": 0.0,
+      "air_temperature": 18.85,
+      "air_humidity": 55.46,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:20:00+00:00",
+      "soil_moisture": 25.27,
+      "light": 0.0,
+      "air_temperature": 19.19,
+      "air_humidity": 56.03,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:22:00+00:00",
+      "soil_moisture": 25.2,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 54.95,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:24:00+00:00",
+      "soil_moisture": 25.13,
+      "light": 0.0,
+      "air_temperature": 19.0,
+      "air_humidity": 55.32,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:26:00+00:00",
+      "soil_moisture": 25.07,
+      "light": 0.0,
+      "air_temperature": 19.11,
+      "air_humidity": 56.7,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:28:00+00:00",
+      "soil_moisture": 25.0,
+      "light": 0.0,
+      "air_temperature": 18.87,
+      "air_humidity": 57.23,
+      "mood": 66.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:30:00+00:00",
+      "soil_moisture": 24.93,
+      "light": 0.0,
+      "air_temperature": 19.15,
+      "air_humidity": 55.57,
+      "mood": 60.42,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:32:00+00:00",
+      "soil_moisture": 24.87,
+      "light": 0.0,
+      "air_temperature": 18.7,
+      "air_humidity": 57.49,
+      "mood": 55.73,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:34:00+00:00",
+      "soil_moisture": 24.8,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 55.67,
+      "mood": 52.21,
+      "health": 99.98,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:36:00+00:00",
+      "soil_moisture": 24.73,
+      "light": 0.0,
+      "air_temperature": 19.06,
+      "air_humidity": 56.11,
+      "mood": 49.58,
+      "health": 99.95,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:38:00+00:00",
+      "soil_moisture": 24.67,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 54.89,
+      "mood": 47.6,
+      "health": 99.9,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:40:00+00:00",
+      "soil_moisture": 24.6,
+      "light": 0.0,
+      "air_temperature": 19.17,
+      "air_humidity": 56.52,
+      "mood": 46.12,
+      "health": 99.84,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:42:00+00:00",
+      "soil_moisture": 24.53,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 55.41,
+      "mood": 45.0,
+      "health": 99.77,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:44:00+00:00",
+      "soil_moisture": 24.47,
+      "light": 0.0,
+      "air_temperature": 18.89,
+      "air_humidity": 56.86,
+      "mood": 44.17,
+      "health": 99.7,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:46:00+00:00",
+      "soil_moisture": 24.4,
+      "light": 0.0,
+      "air_temperature": 19.02,
+      "air_humidity": 56.04,
+      "mood": 43.54,
+      "health": 99.62,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:48:00+00:00",
+      "soil_moisture": 24.33,
+      "light": 0.0,
+      "air_temperature": 19.21,
+      "air_humidity": 55.37,
+      "mood": 43.07,
+      "health": 99.54,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:50:00+00:00",
+      "soil_moisture": 24.27,
+      "light": 0.0,
+      "air_temperature": 18.66,
+      "air_humidity": 56.53,
+      "mood": 42.72,
+      "health": 99.46,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:52:00+00:00",
+      "soil_moisture": 24.2,
+      "light": 0.0,
+      "air_temperature": 18.72,
+      "air_humidity": 57.1,
+      "mood": 42.46,
+      "health": 99.38,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:54:00+00:00",
+      "soil_moisture": 24.13,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 55.53,
+      "mood": 42.26,
+      "health": 99.29,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:56:00+00:00",
+      "soil_moisture": 24.07,
+      "light": 0.0,
+      "air_temperature": 19.0,
+      "air_humidity": 56.5,
+      "mood": 42.11,
+      "health": 99.21,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T03:58:00+00:00",
+      "soil_moisture": 24.0,
+      "light": 0.0,
+      "air_temperature": 19.01,
+      "air_humidity": 56.77,
+      "mood": 42.0,
+      "health": 99.12,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:00:00+00:00",
+      "soil_moisture": 23.93,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 56.64,
+      "mood": 41.92,
+      "health": 99.03,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:02:00+00:00",
+      "soil_moisture": 23.87,
+      "light": 0.0,
+      "air_temperature": 19.22,
+      "air_humidity": 56.47,
+      "mood": 41.85,
+      "health": 98.94,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:04:00+00:00",
+      "soil_moisture": 23.8,
+      "light": 0.0,
+      "air_temperature": 18.9,
+      "air_humidity": 56.75,
+      "mood": 41.81,
+      "health": 98.86,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:06:00+00:00",
+      "soil_moisture": 23.73,
+      "light": 0.0,
+      "air_temperature": 18.72,
+      "air_humidity": 55.97,
+      "mood": 41.77,
+      "health": 98.77,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:08:00+00:00",
+      "soil_moisture": 23.67,
+      "light": 0.0,
+      "air_temperature": 18.71,
+      "air_humidity": 57.29,
+      "mood": 41.75,
+      "health": 98.68,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:10:00+00:00",
+      "soil_moisture": 23.6,
+      "light": 0.0,
+      "air_temperature": 18.82,
+      "air_humidity": 56.4,
+      "mood": 41.73,
+      "health": 98.59,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:12:00+00:00",
+      "soil_moisture": 23.53,
+      "light": 0.0,
+      "air_temperature": 18.97,
+      "air_humidity": 56.05,
+      "mood": 41.71,
+      "health": 98.5,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:14:00+00:00",
+      "soil_moisture": 23.47,
+      "light": 0.0,
+      "air_temperature": 18.91,
+      "air_humidity": 56.34,
+      "mood": 41.7,
+      "health": 98.41,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:16:00+00:00",
+      "soil_moisture": 23.4,
+      "light": 0.0,
+      "air_temperature": 19.27,
+      "air_humidity": 55.44,
+      "mood": 41.69,
+      "health": 98.33,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:18:00+00:00",
+      "soil_moisture": 23.33,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 56.43,
+      "mood": 41.69,
+      "health": 98.24,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:20:00+00:00",
+      "soil_moisture": 23.27,
+      "light": 0.0,
+      "air_temperature": 18.97,
+      "air_humidity": 55.31,
+      "mood": 41.68,
+      "health": 98.15,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:22:00+00:00",
+      "soil_moisture": 23.2,
+      "light": 0.0,
+      "air_temperature": 18.92,
+      "air_humidity": 56.83,
+      "mood": 41.68,
+      "health": 98.06,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:24:00+00:00",
+      "soil_moisture": 23.13,
+      "light": 0.0,
+      "air_temperature": 18.75,
+      "air_humidity": 56.18,
+      "mood": 41.67,
+      "health": 97.97,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:26:00+00:00",
+      "soil_moisture": 23.07,
+      "light": 0.0,
+      "air_temperature": 19.15,
+      "air_humidity": 56.14,
+      "mood": 41.67,
+      "health": 97.88,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:28:00+00:00",
+      "soil_moisture": 23.0,
+      "light": 0.0,
+      "air_temperature": 19.0,
+      "air_humidity": 56.48,
+      "mood": 41.67,
+      "health": 97.79,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:30:00+00:00",
+      "soil_moisture": 22.93,
+      "light": 0.0,
+      "air_temperature": 19.02,
+      "air_humidity": 55.24,
+      "mood": 41.67,
+      "health": 97.7,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:32:00+00:00",
+      "soil_moisture": 22.87,
+      "light": 0.0,
+      "air_temperature": 18.77,
+      "air_humidity": 56.13,
+      "mood": 41.67,
+      "health": 97.61,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:34:00+00:00",
+      "soil_moisture": 22.8,
+      "light": 0.0,
+      "air_temperature": 19.14,
+      "air_humidity": 55.36,
+      "mood": 41.67,
+      "health": 97.53,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:36:00+00:00",
+      "soil_moisture": 22.73,
+      "light": 0.0,
+      "air_temperature": 18.86,
+      "air_humidity": 55.84,
+      "mood": 41.67,
+      "health": 97.44,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:38:00+00:00",
+      "soil_moisture": 22.67,
+      "light": 0.0,
+      "air_temperature": 18.77,
+      "air_humidity": 56.44,
+      "mood": 41.67,
+      "health": 97.35,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:40:00+00:00",
+      "soil_moisture": 22.6,
+      "light": 0.0,
+      "air_temperature": 18.82,
+      "air_humidity": 56.61,
+      "mood": 41.67,
+      "health": 97.26,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:42:00+00:00",
+      "soil_moisture": 22.53,
+      "light": 0.0,
+      "air_temperature": 18.65,
+      "air_humidity": 56.98,
+      "mood": 41.67,
+      "health": 97.17,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:44:00+00:00",
+      "soil_moisture": 22.47,
+      "light": 0.0,
+      "air_temperature": 18.9,
+      "air_humidity": 55.05,
+      "mood": 41.67,
+      "health": 97.08,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:46:00+00:00",
+      "soil_moisture": 22.4,
+      "light": 0.0,
+      "air_temperature": 19.11,
+      "air_humidity": 55.6,
+      "mood": 41.67,
+      "health": 96.99,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:48:00+00:00",
+      "soil_moisture": 22.33,
+      "light": 0.0,
+      "air_temperature": 18.67,
+      "air_humidity": 56.21,
+      "mood": 41.67,
+      "health": 96.9,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:50:00+00:00",
+      "soil_moisture": 22.27,
+      "light": 0.0,
+      "air_temperature": 19.04,
+      "air_humidity": 55.63,
+      "mood": 41.67,
+      "health": 96.81,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:52:00+00:00",
+      "soil_moisture": 22.2,
+      "light": 0.0,
+      "air_temperature": 19.12,
+      "air_humidity": 56.19,
+      "mood": 41.67,
+      "health": 96.73,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:54:00+00:00",
+      "soil_moisture": 22.13,
+      "light": 0.0,
+      "air_temperature": 19.1,
+      "air_humidity": 55.98,
+      "mood": 41.67,
+      "health": 96.64,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:56:00+00:00",
+      "soil_moisture": 22.07,
+      "light": 0.0,
+      "air_temperature": 19.2,
+      "air_humidity": 55.96,
+      "mood": 41.67,
+      "health": 96.55,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T04:58:00+00:00",
+      "soil_moisture": 22.0,
+      "light": 0.0,
+      "air_temperature": 19.07,
+      "air_humidity": 54.6,
+      "mood": 41.67,
+      "health": 96.46,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:00:00+00:00",
+      "soil_moisture": 59.93,
+      "light": 0.0,
+      "air_temperature": 19.13,
+      "air_humidity": 56.49,
+      "mood": 56.25,
+      "health": 96.47,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:02:00+00:00",
+      "soil_moisture": 59.87,
+      "light": 0.0,
+      "air_temperature": 18.96,
+      "air_humidity": 55.82,
+      "mood": 67.19,
+      "health": 96.55,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:04:00+00:00",
+      "soil_moisture": 59.8,
+      "light": 0.0,
+      "air_temperature": 19.29,
+      "air_humidity": 54.3,
+      "mood": 75.39,
+      "health": 96.68,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:06:00+00:00",
+      "soil_moisture": 59.73,
+      "light": 0.0,
+      "air_temperature": 19.07,
+      "air_humidity": 57.3,
+      "mood": 81.54,
+      "health": 96.86,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:08:00+00:00",
+      "soil_moisture": 59.67,
+      "light": 0.0,
+      "air_temperature": 18.86,
+      "air_humidity": 56.72,
+      "mood": 86.16,
+      "health": 97.07,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:10:00+00:00",
+      "soil_moisture": 59.6,
+      "light": 0.0,
+      "air_temperature": 19.28,
+      "air_humidity": 55.31,
+      "mood": 89.62,
+      "health": 97.3,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:12:00+00:00",
+      "soil_moisture": 59.53,
+      "light": 0.0,
+      "air_temperature": 19.08,
+      "air_humidity": 56.36,
+      "mood": 92.21,
+      "health": 97.55,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:14:00+00:00",
+      "soil_moisture": 59.47,
+      "light": 0.0,
+      "air_temperature": 18.86,
+      "air_humidity": 56.25,
+      "mood": 94.16,
+      "health": 97.81,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:16:00+00:00",
+      "soil_moisture": 59.4,
+      "light": 0.0,
+      "air_temperature": 19.04,
+      "air_humidity": 56.4,
+      "mood": 95.62,
+      "health": 98.08,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:18:00+00:00",
+      "soil_moisture": 59.33,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 55.89,
+      "mood": 96.72,
+      "health": 98.36,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:20:00+00:00",
+      "soil_moisture": 59.27,
+      "light": 0.0,
+      "air_temperature": 18.85,
+      "air_humidity": 56.12,
+      "mood": 97.54,
+      "health": 98.64,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:22:00+00:00",
+      "soil_moisture": 59.2,
+      "light": 0.0,
+      "air_temperature": 19.13,
+      "air_humidity": 55.77,
+      "mood": 98.15,
+      "health": 98.93,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:24:00+00:00",
+      "soil_moisture": 59.13,
+      "light": 0.0,
+      "air_temperature": 18.87,
+      "air_humidity": 55.78,
+      "mood": 98.61,
+      "health": 99.22,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:26:00+00:00",
+      "soil_moisture": 59.07,
+      "light": 0.0,
+      "air_temperature": 19.4,
+      "air_humidity": 55.8,
+      "mood": 98.96,
+      "health": 99.51,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:28:00+00:00",
+      "soil_moisture": 59.0,
+      "light": 0.0,
+      "air_temperature": 19.1,
+      "air_humidity": 54.23,
+      "mood": 99.22,
+      "health": 99.81,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:30:00+00:00",
+      "soil_moisture": 58.93,
+      "light": 0.0,
+      "air_temperature": 19.09,
+      "air_humidity": 56.08,
+      "mood": 99.42,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:32:00+00:00",
+      "soil_moisture": 58.87,
+      "light": 0.0,
+      "air_temperature": 19.25,
+      "air_humidity": 55.7,
+      "mood": 99.56,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:34:00+00:00",
+      "soil_moisture": 58.8,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 56.34,
+      "mood": 99.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:36:00+00:00",
+      "soil_moisture": 58.73,
+      "light": 0.0,
+      "air_temperature": 18.71,
+      "air_humidity": 57.26,
+      "mood": 99.75,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:38:00+00:00",
+      "soil_moisture": 58.67,
+      "light": 0.0,
+      "air_temperature": 19.05,
+      "air_humidity": 55.47,
+      "mood": 99.82,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:40:00+00:00",
+      "soil_moisture": 58.6,
+      "light": 0.0,
+      "air_temperature": 19.2,
+      "air_humidity": 56.65,
+      "mood": 99.86,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:42:00+00:00",
+      "soil_moisture": 58.53,
+      "light": 0.0,
+      "air_temperature": 18.79,
+      "air_humidity": 56.06,
+      "mood": 99.9,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:44:00+00:00",
+      "soil_moisture": 58.47,
+      "light": 0.0,
+      "air_temperature": 19.04,
+      "air_humidity": 56.01,
+      "mood": 99.92,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:46:00+00:00",
+      "soil_moisture": 58.4,
+      "light": 0.0,
+      "air_temperature": 18.94,
+      "air_humidity": 55.55,
+      "mood": 99.94,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:48:00+00:00",
+      "soil_moisture": 58.33,
+      "light": 0.0,
+      "air_temperature": 19.32,
+      "air_humidity": 55.92,
+      "mood": 99.96,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:50:00+00:00",
+      "soil_moisture": 58.27,
+      "light": 0.0,
+      "air_temperature": 18.82,
+      "air_humidity": 55.59,
+      "mood": 99.97,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:52:00+00:00",
+      "soil_moisture": 58.2,
+      "light": 0.0,
+      "air_temperature": 19.26,
+      "air_humidity": 56.03,
+      "mood": 99.98,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:54:00+00:00",
+      "soil_moisture": 58.13,
+      "light": 0.0,
+      "air_temperature": 19.27,
+      "air_humidity": 55.89,
+      "mood": 99.98,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:56:00+00:00",
+      "soil_moisture": 58.07,
+      "light": 0.0,
+      "air_temperature": 18.87,
+      "air_humidity": 56.44,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T05:58:00+00:00",
+      "soil_moisture": 58.0,
+      "light": 0.0,
+      "air_temperature": 18.68,
+      "air_humidity": 56.26,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:00:00+00:00",
+      "soil_moisture": 57.93,
+      "light": 0.0,
+      "air_temperature": 18.99,
+      "air_humidity": 56.33,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:02:00+00:00",
+      "soil_moisture": 57.87,
+      "light": 2.5,
+      "air_temperature": 19.01,
+      "air_humidity": 56.25,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:04:00+00:00",
+      "soil_moisture": 57.8,
+      "light": 224.7,
+      "air_temperature": 19.16,
+      "air_humidity": 55.78,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:06:00+00:00",
+      "soil_moisture": 57.73,
+      "light": 230.4,
+      "air_temperature": 19.21,
+      "air_humidity": 55.57,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:08:00+00:00",
+      "soil_moisture": 57.67,
+      "light": 259.9,
+      "air_temperature": 19.03,
+      "air_humidity": 55.94,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:10:00+00:00",
+      "soil_moisture": 57.6,
+      "light": 435.5,
+      "air_temperature": 19.17,
+      "air_humidity": 55.62,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:12:00+00:00",
+      "soil_moisture": 57.53,
+      "light": 559.5,
+      "air_temperature": 19.16,
+      "air_humidity": 54.89,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:14:00+00:00",
+      "soil_moisture": 57.47,
+      "light": 678.6,
+      "air_temperature": 19.37,
+      "air_humidity": 55.45,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:16:00+00:00",
+      "soil_moisture": 57.4,
+      "light": 694.9,
+      "air_temperature": 19.31,
+      "air_humidity": 54.75,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:18:00+00:00",
+      "soil_moisture": 57.33,
+      "light": 579.7,
+      "air_temperature": 19.28,
+      "air_humidity": 54.83,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:20:00+00:00",
+      "soil_moisture": 57.27,
+      "light": 985.5,
+      "air_temperature": 19.14,
+      "air_humidity": 54.12,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:22:00+00:00",
+      "soil_moisture": 57.2,
+      "light": 861.5,
+      "air_temperature": 19.57,
+      "air_humidity": 54.53,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:24:00+00:00",
+      "soil_moisture": 57.13,
+      "light": 911.3,
+      "air_temperature": 19.24,
+      "air_humidity": 55.78,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:26:00+00:00",
+      "soil_moisture": 57.07,
+      "light": 1224.7,
+      "air_temperature": 19.41,
+      "air_humidity": 55.98,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:28:00+00:00",
+      "soil_moisture": 57.0,
+      "light": 1339.1,
+      "air_temperature": 19.41,
+      "air_humidity": 55.45,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:30:00+00:00",
+      "soil_moisture": 56.93,
+      "light": 1542.1,
+      "air_temperature": 19.59,
+      "air_humidity": 55.31,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:32:00+00:00",
+      "soil_moisture": 56.87,
+      "light": 1302.8,
+      "air_temperature": 19.46,
+      "air_humidity": 55.44,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:34:00+00:00",
+      "soil_moisture": 56.8,
+      "light": 1486.2,
+      "air_temperature": 19.67,
+      "air_humidity": 54.89,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:36:00+00:00",
+      "soil_moisture": 56.73,
+      "light": 1719.8,
+      "air_temperature": 19.51,
+      "air_humidity": 56.42,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:38:00+00:00",
+      "soil_moisture": 56.67,
+      "light": 1848.5,
+      "air_temperature": 19.53,
+      "air_humidity": 54.88,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:40:00+00:00",
+      "soil_moisture": 56.6,
+      "light": 2099.9,
+      "air_temperature": 19.54,
+      "air_humidity": 55.33,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:42:00+00:00",
+      "soil_moisture": 56.53,
+      "light": 1994.9,
+      "air_temperature": 19.63,
+      "air_humidity": 53.92,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:44:00+00:00",
+      "soil_moisture": 56.47,
+      "light": 1988.3,
+      "air_temperature": 19.71,
+      "air_humidity": 55.12,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:46:00+00:00",
+      "soil_moisture": 56.4,
+      "light": 2148.3,
+      "air_temperature": 19.69,
+      "air_humidity": 55.0,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:48:00+00:00",
+      "soil_moisture": 56.33,
+      "light": 2207.5,
+      "air_temperature": 19.75,
+      "air_humidity": 54.39,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:50:00+00:00",
+      "soil_moisture": 56.27,
+      "light": 2201.7,
+      "air_temperature": 19.85,
+      "air_humidity": 53.51,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:52:00+00:00",
+      "soil_moisture": 56.2,
+      "light": 2243.6,
+      "air_temperature": 19.77,
+      "air_humidity": 53.42,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:54:00+00:00",
+      "soil_moisture": 56.13,
+      "light": 2354.8,
+      "air_temperature": 19.5,
+      "air_humidity": 54.49,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:56:00+00:00",
+      "soil_moisture": 56.07,
+      "light": 2563.2,
+      "air_temperature": 19.92,
+      "air_humidity": 53.95,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T06:58:00+00:00",
+      "soil_moisture": 56.0,
+      "light": 2554.8,
+      "air_temperature": 19.65,
+      "air_humidity": 55.67,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:00:00+00:00",
+      "soil_moisture": 55.93,
+      "light": 4232.2,
+      "air_temperature": 20.05,
+      "air_humidity": 53.15,
+      "mood": 93.75,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:02:00+00:00",
+      "soil_moisture": 55.87,
+      "light": 4235.5,
+      "air_temperature": 19.65,
+      "air_humidity": 55.05,
+      "mood": 89.06,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:04:00+00:00",
+      "soil_moisture": 55.8,
+      "light": 4457.2,
+      "air_temperature": 19.66,
+      "air_humidity": 54.51,
+      "mood": 85.55,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:06:00+00:00",
+      "soil_moisture": 55.73,
+      "light": 4507.7,
+      "air_temperature": 19.71,
+      "air_humidity": 53.34,
+      "mood": 82.91,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:08:00+00:00",
+      "soil_moisture": 55.67,
+      "light": 4391.2,
+      "air_temperature": 19.91,
+      "air_humidity": 53.15,
+      "mood": 80.93,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:10:00+00:00",
+      "soil_moisture": 55.6,
+      "light": 4609.6,
+      "air_temperature": 20.07,
+      "air_humidity": 54.02,
+      "mood": 79.45,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:12:00+00:00",
+      "soil_moisture": 55.53,
+      "light": 4776.7,
+      "air_temperature": 20.29,
+      "air_humidity": 53.86,
+      "mood": 78.34,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:14:00+00:00",
+      "soil_moisture": 55.47,
+      "light": 4621.5,
+      "air_temperature": 20.02,
+      "air_humidity": 53.13,
+      "mood": 77.5,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:16:00+00:00",
+      "soil_moisture": 55.4,
+      "light": 4735.9,
+      "air_temperature": 20.11,
+      "air_humidity": 53.56,
+      "mood": 76.88,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:18:00+00:00",
+      "soil_moisture": 55.33,
+      "light": 5010.0,
+      "air_temperature": 19.91,
+      "air_humidity": 53.25,
+      "mood": 82.66,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:20:00+00:00",
+      "soil_moisture": 55.27,
+      "light": 5034.3,
+      "air_temperature": 20.15,
+      "air_humidity": 53.29,
+      "mood": 86.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:22:00+00:00",
+      "soil_moisture": 55.2,
+      "light": 5115.1,
+      "air_temperature": 20.09,
+      "air_humidity": 54.01,
+      "mood": 90.25,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:24:00+00:00",
+      "soil_moisture": 55.13,
+      "light": 5250.7,
+      "air_temperature": 20.22,
+      "air_humidity": 52.91,
+      "mood": 92.68,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:26:00+00:00",
+      "soil_moisture": 55.07,
+      "light": 5272.6,
+      "air_temperature": 19.86,
+      "air_humidity": 53.53,
+      "mood": 94.51,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:28:00+00:00",
+      "soil_moisture": 55.0,
+      "light": 5383.0,
+      "air_temperature": 20.07,
+      "air_humidity": 53.77,
+      "mood": 95.88,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:30:00+00:00",
+      "soil_moisture": 54.93,
+      "light": 5481.0,
+      "air_temperature": 20.11,
+      "air_humidity": 53.4,
+      "mood": 96.91,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:32:00+00:00",
+      "soil_moisture": 54.87,
+      "light": 5510.3,
+      "air_temperature": 20.42,
+      "air_humidity": 53.25,
+      "mood": 97.69,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:34:00+00:00",
+      "soil_moisture": 54.8,
+      "light": 5628.0,
+      "air_temperature": 20.25,
+      "air_humidity": 53.16,
+      "mood": 98.26,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:36:00+00:00",
+      "soil_moisture": 54.73,
+      "light": 5708.6,
+      "air_temperature": 20.52,
+      "air_humidity": 52.84,
+      "mood": 98.7,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:38:00+00:00",
+      "soil_moisture": 54.67,
+      "light": 5713.7,
+      "air_temperature": 20.23,
+      "air_humidity": 53.07,
+      "mood": 99.02,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:40:00+00:00",
+      "soil_moisture": 54.6,
+      "light": 5795.2,
+      "air_temperature": 20.29,
+      "air_humidity": 53.08,
+      "mood": 99.27,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:42:00+00:00",
+      "soil_moisture": 54.53,
+      "light": 5908.6,
+      "air_temperature": 20.5,
+      "air_humidity": 53.0,
+      "mood": 99.45,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:44:00+00:00",
+      "soil_moisture": 54.47,
+      "light": 6001.1,
+      "air_temperature": 20.87,
+      "air_humidity": 51.7,
+      "mood": 99.59,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:46:00+00:00",
+      "soil_moisture": 54.4,
+      "light": 6265.8,
+      "air_temperature": 20.56,
+      "air_humidity": 53.23,
+      "mood": 99.69,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:48:00+00:00",
+      "soil_moisture": 54.33,
+      "light": 5931.2,
+      "air_temperature": 20.46,
+      "air_humidity": 52.94,
+      "mood": 99.77,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:50:00+00:00",
+      "soil_moisture": 54.27,
+      "light": 6371.0,
+      "air_temperature": 20.95,
+      "air_humidity": 51.9,
+      "mood": 99.83,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:52:00+00:00",
+      "soil_moisture": 54.2,
+      "light": 6534.4,
+      "air_temperature": 20.74,
+      "air_humidity": 52.74,
+      "mood": 99.87,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:54:00+00:00",
+      "soil_moisture": 54.13,
+      "light": 6523.9,
+      "air_temperature": 20.63,
+      "air_humidity": 52.72,
+      "mood": 99.9,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:56:00+00:00",
+      "soil_moisture": 54.07,
+      "light": 6414.9,
+      "air_temperature": 20.86,
+      "air_humidity": 51.3,
+      "mood": 99.93,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T07:58:00+00:00",
+      "soil_moisture": 54.0,
+      "light": 6655.5,
+      "air_temperature": 21.03,
+      "air_humidity": 51.41,
+      "mood": 99.95,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:00:00+00:00",
+      "soil_moisture": 53.93,
+      "light": 6708.9,
+      "air_temperature": 20.91,
+      "air_humidity": 51.81,
+      "mood": 99.96,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:02:00+00:00",
+      "soil_moisture": 53.87,
+      "light": 6690.4,
+      "air_temperature": 20.8,
+      "air_humidity": 52.39,
+      "mood": 99.97,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:04:00+00:00",
+      "soil_moisture": 53.8,
+      "light": 6953.0,
+      "air_temperature": 20.67,
+      "air_humidity": 53.37,
+      "mood": 99.98,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:06:00+00:00",
+      "soil_moisture": 53.73,
+      "light": 7147.9,
+      "air_temperature": 20.82,
+      "air_humidity": 52.16,
+      "mood": 99.98,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:08:00+00:00",
+      "soil_moisture": 53.67,
+      "light": 6976.3,
+      "air_temperature": 21.05,
+      "air_humidity": 51.06,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:10:00+00:00",
+      "soil_moisture": 53.6,
+      "light": 7188.1,
+      "air_temperature": 20.8,
+      "air_humidity": 51.63,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:12:00+00:00",
+      "soil_moisture": 53.53,
+      "light": 7272.7,
+      "air_temperature": 21.1,
+      "air_humidity": 51.38,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:14:00+00:00",
+      "soil_moisture": 53.46,
+      "light": 7184.0,
+      "air_temperature": 21.04,
+      "air_humidity": 51.47,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:16:00+00:00",
+      "soil_moisture": 53.4,
+      "light": 7381.1,
+      "air_temperature": 21.18,
+      "air_humidity": 51.89,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:18:00+00:00",
+      "soil_moisture": 53.33,
+      "light": 7359.7,
+      "air_temperature": 21.32,
+      "air_humidity": 50.91,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:20:00+00:00",
+      "soil_moisture": 53.26,
+      "light": 7594.3,
+      "air_temperature": 20.9,
+      "air_humidity": 51.79,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:22:00+00:00",
+      "soil_moisture": 53.19,
+      "light": 7367.6,
+      "air_temperature": 21.29,
+      "air_humidity": 51.77,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:24:00+00:00",
+      "soil_moisture": 53.12,
+      "light": 7509.0,
+      "air_temperature": 20.83,
+      "air_humidity": 51.01,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:26:00+00:00",
+      "soil_moisture": 53.06,
+      "light": 7872.8,
+      "air_temperature": 21.01,
+      "air_humidity": 51.55,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:28:00+00:00",
+      "soil_moisture": 52.99,
+      "light": 7770.7,
+      "air_temperature": 21.08,
+      "air_humidity": 50.76,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:30:00+00:00",
+      "soil_moisture": 52.92,
+      "light": 7887.3,
+      "air_temperature": 20.91,
+      "air_humidity": 51.75,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:32:00+00:00",
+      "soil_moisture": 52.86,
+      "light": 7997.3,
+      "air_temperature": 21.22,
+      "air_humidity": 50.97,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:34:00+00:00",
+      "soil_moisture": 52.79,
+      "light": 7927.2,
+      "air_temperature": 21.2,
+      "air_humidity": 50.86,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:36:00+00:00",
+      "soil_moisture": 52.72,
+      "light": 8298.7,
+      "air_temperature": 21.32,
+      "air_humidity": 50.83,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:38:00+00:00",
+      "soil_moisture": 52.65,
+      "light": 8129.0,
+      "air_temperature": 21.12,
+      "air_humidity": 50.77,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:40:00+00:00",
+      "soil_moisture": 52.58,
+      "light": 8217.5,
+      "air_temperature": 21.3,
+      "air_humidity": 51.25,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:42:00+00:00",
+      "soil_moisture": 52.51,
+      "light": 8402.1,
+      "air_temperature": 21.59,
+      "air_humidity": 49.87,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:44:00+00:00",
+      "soil_moisture": 52.44,
+      "light": 8409.0,
+      "air_temperature": 21.72,
+      "air_humidity": 48.89,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:46:00+00:00",
+      "soil_moisture": 52.37,
+      "light": 8418.0,
+      "air_temperature": 21.35,
+      "air_humidity": 50.92,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:48:00+00:00",
+      "soil_moisture": 52.3,
+      "light": 8602.4,
+      "air_temperature": 21.32,
+      "air_humidity": 51.13,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:50:00+00:00",
+      "soil_moisture": 52.23,
+      "light": 8632.2,
+      "air_temperature": 21.49,
+      "air_humidity": 49.38,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:52:00+00:00",
+      "soil_moisture": 52.16,
+      "light": 8591.7,
+      "air_temperature": 21.4,
+      "air_humidity": 50.1,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:54:00+00:00",
+      "soil_moisture": 52.09,
+      "light": 8644.1,
+      "air_temperature": 21.52,
+      "air_humidity": 50.07,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:56:00+00:00",
+      "soil_moisture": 52.01,
+      "light": 8916.9,
+      "air_temperature": 21.56,
+      "air_humidity": 50.55,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T08:58:00+00:00",
+      "soil_moisture": 51.94,
+      "light": 8972.5,
+      "air_temperature": 21.45,
+      "air_humidity": 49.75,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:00:00+00:00",
+      "soil_moisture": 51.87,
+      "light": 8978.3,
+      "air_temperature": 21.56,
+      "air_humidity": 50.05,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:02:00+00:00",
+      "soil_moisture": 51.8,
+      "light": 9039.9,
+      "air_temperature": 21.63,
+      "air_humidity": 49.69,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:04:00+00:00",
+      "soil_moisture": 51.73,
+      "light": 9198.2,
+      "air_temperature": 21.82,
+      "air_humidity": 49.46,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:06:00+00:00",
+      "soil_moisture": 51.66,
+      "light": 9208.1,
+      "air_temperature": 21.54,
+      "air_humidity": 51.33,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:08:00+00:00",
+      "soil_moisture": 51.58,
+      "light": 9297.2,
+      "air_temperature": 21.72,
+      "air_humidity": 49.6,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:10:00+00:00",
+      "soil_moisture": 51.51,
+      "light": 9325.5,
+      "air_temperature": 21.61,
+      "air_humidity": 49.2,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:12:00+00:00",
+      "soil_moisture": 51.44,
+      "light": 9568.2,
+      "air_temperature": 21.77,
+      "air_humidity": 48.86,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:14:00+00:00",
+      "soil_moisture": 51.37,
+      "light": 9552.0,
+      "air_temperature": 21.63,
+      "air_humidity": 50.47,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:16:00+00:00",
+      "soil_moisture": 51.3,
+      "light": 9573.5,
+      "air_temperature": 21.45,
+      "air_humidity": 50.48,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:18:00+00:00",
+      "soil_moisture": 51.22,
+      "light": 9775.2,
+      "air_temperature": 21.61,
+      "air_humidity": 49.64,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:20:00+00:00",
+      "soil_moisture": 51.15,
+      "light": 9498.9,
+      "air_temperature": 21.54,
+      "air_humidity": 50.62,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:22:00+00:00",
+      "soil_moisture": 51.08,
+      "light": 9930.8,
+      "air_temperature": 21.81,
+      "air_humidity": 49.97,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:24:00+00:00",
+      "soil_moisture": 51.01,
+      "light": 10060.8,
+      "air_temperature": 21.69,
+      "air_humidity": 49.69,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:26:00+00:00",
+      "soil_moisture": 50.93,
+      "light": 9920.8,
+      "air_temperature": 21.87,
+      "air_humidity": 49.08,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:28:00+00:00",
+      "soil_moisture": 50.86,
+      "light": 9781.2,
+      "air_temperature": 21.85,
+      "air_humidity": 49.88,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:30:00+00:00",
+      "soil_moisture": 50.79,
+      "light": 9828.5,
+      "air_temperature": 21.8,
+      "air_humidity": 49.52,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:32:00+00:00",
+      "soil_moisture": 50.71,
+      "light": 10103.7,
+      "air_temperature": 21.83,
+      "air_humidity": 49.72,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:34:00+00:00",
+      "soil_moisture": 50.64,
+      "light": 10068.8,
+      "air_temperature": 22.03,
+      "air_humidity": 50.17,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:36:00+00:00",
+      "soil_moisture": 50.56,
+      "light": 10129.5,
+      "air_temperature": 22.02,
+      "air_humidity": 48.91,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:38:00+00:00",
+      "soil_moisture": 50.49,
+      "light": 10244.0,
+      "air_temperature": 22.02,
+      "air_humidity": 50.26,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:40:00+00:00",
+      "soil_moisture": 50.41,
+      "light": 10250.7,
+      "air_temperature": 21.92,
+      "air_humidity": 49.69,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:42:00+00:00",
+      "soil_moisture": 50.34,
+      "light": 10177.7,
+      "air_temperature": 21.95,
+      "air_humidity": 49.09,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:44:00+00:00",
+      "soil_moisture": 50.27,
+      "light": 10462.3,
+      "air_temperature": 21.8,
+      "air_humidity": 48.65,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:46:00+00:00",
+      "soil_moisture": 50.19,
+      "light": 10482.1,
+      "air_temperature": 22.03,
+      "air_humidity": 49.0,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:48:00+00:00",
+      "soil_moisture": 50.12,
+      "light": 10643.5,
+      "air_temperature": 21.97,
+      "air_humidity": 49.1,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:50:00+00:00",
+      "soil_moisture": 50.04,
+      "light": 10653.0,
+      "air_temperature": 21.8,
+      "air_humidity": 49.44,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:52:00+00:00",
+      "soil_moisture": 49.97,
+      "light": 10651.5,
+      "air_temperature": 22.18,
+      "air_humidity": 48.91,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:54:00+00:00",
+      "soil_moisture": 49.89,
+      "light": 10748.8,
+      "air_temperature": 21.97,
+      "air_humidity": 49.64,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:56:00+00:00",
+      "soil_moisture": 49.82,
+      "light": 10968.6,
+      "air_temperature": 21.99,
+      "air_humidity": 50.85,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T09:58:00+00:00",
+      "soil_moisture": 49.74,
+      "light": 10748.5,
+      "air_temperature": 22.11,
+      "air_humidity": 49.26,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:00:00+00:00",
+      "soil_moisture": 49.67,
+      "light": 4906.6,
+      "air_temperature": 21.94,
+      "air_humidity": 48.27,
+      "mood": 93.75,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:02:00+00:00",
+      "soil_moisture": 49.59,
+      "light": 4875.9,
+      "air_temperature": 22.27,
+      "air_humidity": 49.19,
+      "mood": 89.06,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:04:00+00:00",
+      "soil_moisture": 49.51,
+      "light": 5138.2,
+      "air_temperature": 22.2,
+      "air_humidity": 49.12,
+      "mood": 91.8,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:06:00+00:00",
+      "soil_moisture": 49.43,
+      "light": 4953.1,
+      "air_temperature": 22.24,
+      "air_humidity": 49.88,
+      "mood": 87.6,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:08:00+00:00",
+      "soil_moisture": 49.36,
+      "light": 4712.0,
+      "air_temperature": 22.14,
+      "air_humidity": 47.02,
+      "mood": 84.45,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:10:00+00:00",
+      "soil_moisture": 49.28,
+      "light": 4976.8,
+      "air_temperature": 22.16,
+      "air_humidity": 49.6,
+      "mood": 82.09,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:12:00+00:00",
+      "soil_moisture": 49.21,
+      "light": 5156.4,
+      "air_temperature": 22.24,
+      "air_humidity": 48.73,
+      "mood": 86.56,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:14:00+00:00",
+      "soil_moisture": 49.13,
+      "light": 4856.3,
+      "air_temperature": 22.13,
+      "air_humidity": 48.74,
+      "mood": 83.67,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:16:00+00:00",
+      "soil_moisture": 49.05,
+      "light": 5011.1,
+      "air_temperature": 22.28,
+      "air_humidity": 48.83,
+      "mood": 87.76,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:18:00+00:00",
+      "soil_moisture": 48.97,
+      "light": 4931.6,
+      "air_temperature": 22.43,
+      "air_humidity": 48.76,
+      "mood": 84.57,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:20:00+00:00",
+      "soil_moisture": 48.89,
+      "light": 4953.2,
+      "air_temperature": 22.4,
+      "air_humidity": 48.42,
+      "mood": 82.17,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:22:00+00:00",
+      "soil_moisture": 48.82,
+      "light": 4849.5,
+      "air_temperature": 22.54,
+      "air_humidity": 48.49,
+      "mood": 80.38,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:24:00+00:00",
+      "soil_moisture": 48.74,
+      "light": 4890.3,
+      "air_temperature": 22.5,
+      "air_humidity": 48.51,
+      "mood": 79.04,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:26:00+00:00",
+      "soil_moisture": 48.66,
+      "light": 4834.7,
+      "air_temperature": 22.6,
+      "air_humidity": 48.29,
+      "mood": 78.03,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:28:00+00:00",
+      "soil_moisture": 48.58,
+      "light": 5146.4,
+      "air_temperature": 22.4,
+      "air_humidity": 48.43,
+      "mood": 83.52,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:30:00+00:00",
+      "soil_moisture": 48.5,
+      "light": 4870.5,
+      "air_temperature": 22.53,
+      "air_humidity": 48.25,
+      "mood": 81.39,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:32:00+00:00",
+      "soil_moisture": 48.42,
+      "light": 5038.5,
+      "air_temperature": 22.46,
+      "air_humidity": 48.45,
+      "mood": 86.04,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:34:00+00:00",
+      "soil_moisture": 48.34,
+      "light": 5170.3,
+      "air_temperature": 22.36,
+      "air_humidity": 48.58,
+      "mood": 89.53,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:36:00+00:00",
+      "soil_moisture": 48.26,
+      "light": 4848.8,
+      "air_temperature": 22.37,
+      "air_humidity": 48.99,
+      "mood": 85.9,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:38:00+00:00",
+      "soil_moisture": 48.19,
+      "light": 5281.9,
+      "air_temperature": 22.39,
+      "air_humidity": 48.46,
+      "mood": 89.42,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:40:00+00:00",
+      "soil_moisture": 48.11,
+      "light": 5327.3,
+      "air_temperature": 22.42,
+      "air_humidity": 48.93,
+      "mood": 92.07,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:42:00+00:00",
+      "soil_moisture": 48.03,
+      "light": 5354.3,
+      "air_temperature": 22.48,
+      "air_humidity": 49.07,
+      "mood": 94.05,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:44:00+00:00",
+      "soil_moisture": 47.95,
+      "light": 5083.1,
+      "air_temperature": 22.52,
+      "air_humidity": 48.2,
+      "mood": 95.54,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:46:00+00:00",
+      "soil_moisture": 47.87,
+      "light": 5197.3,
+      "air_temperature": 22.68,
+      "air_humidity": 49.34,
+      "mood": 96.65,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:48:00+00:00",
+      "soil_moisture": 47.79,
+      "light": 5118.6,
+      "air_temperature": 22.44,
+      "air_humidity": 48.74,
+      "mood": 97.49,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:50:00+00:00",
+      "soil_moisture": 47.71,
+      "light": 5086.7,
+      "air_temperature": 22.61,
+      "air_humidity": 48.4,
+      "mood": 98.12,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:52:00+00:00",
+      "soil_moisture": 47.63,
+      "light": 5194.6,
+      "air_temperature": 22.63,
+      "air_humidity": 47.08,
+      "mood": 98.59,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:54:00+00:00",
+      "soil_moisture": 47.55,
+      "light": 5333.4,
+      "air_temperature": 22.33,
+      "air_humidity": 48.25,
+      "mood": 98.94,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:56:00+00:00",
+      "soil_moisture": 47.47,
+      "light": 5189.6,
+      "air_temperature": 22.52,
+      "air_humidity": 48.78,
+      "mood": 99.21,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T10:58:00+00:00",
+      "soil_moisture": 47.39,
+      "light": 5280.1,
+      "air_temperature": 22.53,
+      "air_humidity": 48.56,
+      "mood": 99.4,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:00:00+00:00",
+      "soil_moisture": 47.31,
+      "light": 5473.8,
+      "air_temperature": 22.6,
+      "air_humidity": 48.29,
+      "mood": 99.55,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:02:00+00:00",
+      "soil_moisture": 47.23,
+      "light": 5446.4,
+      "air_temperature": 22.66,
+      "air_humidity": 47.18,
+      "mood": 99.66,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:04:00+00:00",
+      "soil_moisture": 47.15,
+      "light": 5609.7,
+      "air_temperature": 22.96,
+      "air_humidity": 46.1,
+      "mood": 99.75,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:06:00+00:00",
+      "soil_moisture": 47.07,
+      "light": 5319.3,
+      "air_temperature": 22.7,
+      "air_humidity": 48.43,
+      "mood": 99.81,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:08:00+00:00",
+      "soil_moisture": 46.99,
+      "light": 5417.2,
+      "air_temperature": 22.61,
+      "air_humidity": 47.42,
+      "mood": 99.86,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:10:00+00:00",
+      "soil_moisture": 46.91,
+      "light": 5361.9,
+      "air_temperature": 22.82,
+      "air_humidity": 46.94,
+      "mood": 99.89,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:12:00+00:00",
+      "soil_moisture": 46.83,
+      "light": 5238.8,
+      "air_temperature": 22.67,
+      "air_humidity": 46.75,
+      "mood": 99.92,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:14:00+00:00",
+      "soil_moisture": 46.75,
+      "light": 5343.0,
+      "air_temperature": 22.62,
+      "air_humidity": 48.3,
+      "mood": 99.94,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:16:00+00:00",
+      "soil_moisture": 46.67,
+      "light": 5302.1,
+      "air_temperature": 22.57,
+      "air_humidity": 47.91,
+      "mood": 99.96,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:18:00+00:00",
+      "soil_moisture": 46.59,
+      "light": 5392.1,
+      "air_temperature": 22.61,
+      "air_humidity": 48.06,
+      "mood": 99.97,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:20:00+00:00",
+      "soil_moisture": 46.5,
+      "light": 5499.7,
+      "air_temperature": 22.9,
+      "air_humidity": 48.44,
+      "mood": 99.97,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:22:00+00:00",
+      "soil_moisture": 46.42,
+      "light": 5327.0,
+      "air_temperature": 22.67,
+      "air_humidity": 46.43,
+      "mood": 99.98,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:24:00+00:00",
+      "soil_moisture": 46.34,
+      "light": 5660.1,
+      "air_temperature": 22.64,
+      "air_humidity": 47.98,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:26:00+00:00",
+      "soil_moisture": 46.26,
+      "light": 5505.8,
+      "air_temperature": 22.55,
+      "air_humidity": 48.46,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:28:00+00:00",
+      "soil_moisture": 46.18,
+      "light": 5450.7,
+      "air_temperature": 22.49,
+      "air_humidity": 48.49,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:30:00+00:00",
+      "soil_moisture": 46.1,
+      "light": 5607.7,
+      "air_temperature": 22.5,
+      "air_humidity": 48.79,
+      "mood": 99.99,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:32:00+00:00",
+      "soil_moisture": 46.02,
+      "light": 5499.7,
+      "air_temperature": 22.86,
+      "air_humidity": 47.78,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:34:00+00:00",
+      "soil_moisture": 45.94,
+      "light": 5641.1,
+      "air_temperature": 22.76,
+      "air_humidity": 48.25,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:36:00+00:00",
+      "soil_moisture": 45.86,
+      "light": 5445.2,
+      "air_temperature": 22.91,
+      "air_humidity": 46.9,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:38:00+00:00",
+      "soil_moisture": 45.77,
+      "light": 5491.0,
+      "air_temperature": 23.07,
+      "air_humidity": 47.31,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:40:00+00:00",
+      "soil_moisture": 45.69,
+      "light": 5494.4,
+      "air_temperature": 22.65,
+      "air_humidity": 47.49,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:42:00+00:00",
+      "soil_moisture": 45.61,
+      "light": 5545.8,
+      "air_temperature": 22.97,
+      "air_humidity": 47.52,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:44:00+00:00",
+      "soil_moisture": 45.53,
+      "light": 5594.4,
+      "air_temperature": 22.83,
+      "air_humidity": 48.38,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:46:00+00:00",
+      "soil_moisture": 45.45,
+      "light": 5493.3,
+      "air_temperature": 22.77,
+      "air_humidity": 48.25,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:48:00+00:00",
+      "soil_moisture": 45.37,
+      "light": 5556.3,
+      "air_temperature": 22.81,
+      "air_humidity": 47.26,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:50:00+00:00",
+      "soil_moisture": 45.28,
+      "light": 5526.1,
+      "air_temperature": 22.96,
+      "air_humidity": 47.51,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:52:00+00:00",
+      "soil_moisture": 45.2,
+      "light": 5419.8,
+      "air_temperature": 22.94,
+      "air_humidity": 47.45,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:54:00+00:00",
+      "soil_moisture": 45.12,
+      "light": 5452.7,
+      "air_temperature": 22.99,
+      "air_humidity": 47.04,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:56:00+00:00",
+      "soil_moisture": 45.03,
+      "light": 5540.0,
+      "air_temperature": 23.01,
+      "air_humidity": 47.98,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T11:58:00+00:00",
+      "soil_moisture": 44.95,
+      "light": 5505.0,
+      "air_temperature": 22.96,
+      "air_humidity": 46.77,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:00:00+00:00",
+      "soil_moisture": 44.87,
+      "light": 5872.4,
+      "air_temperature": 22.85,
+      "air_humidity": 48.26,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:02:00+00:00",
+      "soil_moisture": 44.78,
+      "light": 5523.9,
+      "air_temperature": 23.07,
+      "air_humidity": 48.38,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:04:00+00:00",
+      "soil_moisture": 44.7,
+      "light": 5303.3,
+      "air_temperature": 22.91,
+      "air_humidity": 47.7,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:06:00+00:00",
+      "soil_moisture": 44.62,
+      "light": 5603.5,
+      "air_temperature": 22.9,
+      "air_humidity": 48.71,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:08:00+00:00",
+      "soil_moisture": 44.54,
+      "light": 5630.4,
+      "air_temperature": 22.78,
+      "air_humidity": 48.2,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:10:00+00:00",
+      "soil_moisture": 44.45,
+      "light": 5420.2,
+      "air_temperature": 23.22,
+      "air_humidity": 46.36,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:12:00+00:00",
+      "soil_moisture": 44.37,
+      "light": 5649.9,
+      "air_temperature": 23.26,
+      "air_humidity": 46.69,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:14:00+00:00",
+      "soil_moisture": 44.28,
+      "light": 5471.1,
+      "air_temperature": 22.85,
+      "air_humidity": 48.25,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:16:00+00:00",
+      "soil_moisture": 44.2,
+      "light": 5732.1,
+      "air_temperature": 23.0,
+      "air_humidity": 47.71,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:18:00+00:00",
+      "soil_moisture": 44.12,
+      "light": 5707.9,
+      "air_temperature": 23.25,
+      "air_humidity": 45.3,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:20:00+00:00",
+      "soil_moisture": 44.03,
+      "light": 5616.8,
+      "air_temperature": 23.31,
+      "air_humidity": 46.96,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:22:00+00:00",
+      "soil_moisture": 43.95,
+      "light": 5763.4,
+      "air_temperature": 22.83,
+      "air_humidity": 47.67,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:24:00+00:00",
+      "soil_moisture": 43.86,
+      "light": 5721.1,
+      "air_temperature": 23.61,
+      "air_humidity": 45.29,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:26:00+00:00",
+      "soil_moisture": 43.77,
+      "light": 5626.6,
+      "air_temperature": 23.25,
+      "air_humidity": 47.17,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:28:00+00:00",
+      "soil_moisture": 43.69,
+      "light": 5616.8,
+      "air_temperature": 23.44,
+      "air_humidity": 45.75,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:30:00+00:00",
+      "soil_moisture": 43.6,
+      "light": 13456.6,
+      "air_temperature": 23.22,
+      "air_humidity": 46.82,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:32:00+00:00",
+      "soil_moisture": 43.52,
+      "light": 13351.4,
+      "air_temperature": 23.08,
+      "air_humidity": 47.68,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:34:00+00:00",
+      "soil_moisture": 43.43,
+      "light": 13479.7,
+      "air_temperature": 23.26,
+      "air_humidity": 46.75,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:36:00+00:00",
+      "soil_moisture": 43.35,
+      "light": 13570.5,
+      "air_temperature": 23.22,
+      "air_humidity": 46.66,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:38:00+00:00",
+      "soil_moisture": 43.26,
+      "light": 13524.1,
+      "air_temperature": 23.47,
+      "air_humidity": 45.97,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:40:00+00:00",
+      "soil_moisture": 43.17,
+      "light": 13213.6,
+      "air_temperature": 23.6,
+      "air_humidity": 46.09,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:42:00+00:00",
+      "soil_moisture": 43.09,
+      "light": 13474.4,
+      "air_temperature": 23.39,
+      "air_humidity": 46.5,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:44:00+00:00",
+      "soil_moisture": 43.0,
+      "light": 13427.4,
+      "air_temperature": 23.3,
+      "air_humidity": 46.1,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:46:00+00:00",
+      "soil_moisture": 42.91,
+      "light": 13411.9,
+      "air_temperature": 23.38,
+      "air_humidity": 45.66,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:48:00+00:00",
+      "soil_moisture": 42.83,
+      "light": 13564.3,
+      "air_temperature": 23.3,
+      "air_humidity": 46.94,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:50:00+00:00",
+      "soil_moisture": 42.74,
+      "light": 13369.8,
+      "air_temperature": 23.57,
+      "air_humidity": 46.77,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:52:00+00:00",
+      "soil_moisture": 42.65,
+      "light": 13519.0,
+      "air_temperature": 23.43,
+      "air_humidity": 46.29,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:54:00+00:00",
+      "soil_moisture": 42.57,
+      "light": 13514.8,
+      "air_temperature": 23.3,
+      "air_humidity": 46.18,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:56:00+00:00",
+      "soil_moisture": 42.48,
+      "light": 13518.2,
+      "air_temperature": 23.51,
+      "air_humidity": 46.13,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T12:58:00+00:00",
+      "soil_moisture": 42.39,
+      "light": 13587.7,
+      "air_temperature": 23.71,
+      "air_humidity": 46.17,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:00:00+00:00",
+      "soil_moisture": 42.3,
+      "light": 13570.6,
+      "air_temperature": 23.58,
+      "air_humidity": 45.92,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:02:00+00:00",
+      "soil_moisture": 42.21,
+      "light": 13467.1,
+      "air_temperature": 23.59,
+      "air_humidity": 45.79,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:04:00+00:00",
+      "soil_moisture": 42.12,
+      "light": 13291.7,
+      "air_temperature": 23.61,
+      "air_humidity": 45.84,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:06:00+00:00",
+      "soil_moisture": 42.04,
+      "light": 13380.1,
+      "air_temperature": 23.68,
+      "air_humidity": 46.02,
+      "mood": 100.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:08:00+00:00",
+      "soil_moisture": 41.94,
+      "light": 13474.9,
+      "air_temperature": 24.01,
+      "air_humidity": 43.41,
+      "mood": 93.75,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:10:00+00:00",
+      "soil_moisture": 41.86,
+      "light": 13466.8,
+      "air_temperature": 23.44,
+      "air_humidity": 46.81,
+      "mood": 95.31,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:12:00+00:00",
+      "soil_moisture": 41.77,
+      "light": 13806.4,
+      "air_temperature": 23.36,
+      "air_humidity": 46.48,
+      "mood": 96.48,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:14:00+00:00",
+      "soil_moisture": 41.68,
+      "light": 13545.8,
+      "air_temperature": 23.71,
+      "air_humidity": 45.97,
+      "mood": 97.36,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:16:00+00:00",
+      "soil_moisture": 41.59,
+      "light": 13209.4,
+      "air_temperature": 23.9,
+      "air_humidity": 45.44,
+      "mood": 98.02,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:18:00+00:00",
+      "soil_moisture": 41.5,
+      "light": 13475.6,
+      "air_temperature": 23.7,
+      "air_humidity": 46.04,
+      "mood": 98.52,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:20:00+00:00",
+      "soil_moisture": 41.41,
+      "light": 13408.2,
+      "air_temperature": 23.84,
+      "air_humidity": 45.04,
+      "mood": 98.89,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:22:00+00:00",
+      "soil_moisture": 41.32,
+      "light": 13189.8,
+      "air_temperature": 23.82,
+      "air_humidity": 45.51,
+      "mood": 99.17,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:24:00+00:00",
+      "soil_moisture": 41.23,
+      "light": 13542.2,
+      "air_temperature": 23.71,
+      "air_humidity": 45.61,
+      "mood": 99.37,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:26:00+00:00",
+      "soil_moisture": 41.14,
+      "light": 13517.4,
+      "air_temperature": 23.88,
+      "air_humidity": 46.0,
+      "mood": 99.53,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:28:00+00:00",
+      "soil_moisture": 41.05,
+      "light": 13673.3,
+      "air_temperature": 23.74,
+      "air_humidity": 44.42,
+      "mood": 99.65,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:30:00+00:00",
+      "soil_moisture": 40.96,
+      "light": 13527.3,
+      "air_temperature": 24.12,
+      "air_humidity": 45.28,
+      "mood": 93.49,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:32:00+00:00",
+      "soil_moisture": 40.87,
+      "light": 13511.8,
+      "air_temperature": 23.82,
+      "air_humidity": 44.97,
+      "mood": 95.11,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:34:00+00:00",
+      "soil_moisture": 40.78,
+      "light": 13509.7,
+      "air_temperature": 23.79,
+      "air_humidity": 44.37,
+      "mood": 96.34,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:36:00+00:00",
+      "soil_moisture": 40.68,
+      "light": 13271.7,
+      "air_temperature": 24.32,
+      "air_humidity": 45.46,
+      "mood": 91.0,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:38:00+00:00",
+      "soil_moisture": 40.59,
+      "light": 13296.6,
+      "air_temperature": 23.85,
+      "air_humidity": 45.47,
+      "mood": 93.25,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:40:00+00:00",
+      "soil_moisture": 40.5,
+      "light": 13276.0,
+      "air_temperature": 24.17,
+      "air_humidity": 44.57,
+      "mood": 88.69,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:42:00+00:00",
+      "soil_moisture": 40.41,
+      "light": 13221.9,
+      "air_temperature": 24.19,
+      "air_humidity": 44.24,
+      "mood": 85.27,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:44:00+00:00",
+      "soil_moisture": 40.32,
+      "light": 13364.4,
+      "air_temperature": 24.0,
+      "air_humidity": 44.8,
+      "mood": 82.7,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:46:00+00:00",
+      "soil_moisture": 40.22,
+      "light": 13361.8,
+      "air_temperature": 23.92,
+      "air_humidity": 44.08,
+      "mood": 87.02,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:48:00+00:00",
+      "soil_moisture": 40.13,
+      "light": 13042.2,
+      "air_temperature": 23.85,
+      "air_humidity": 44.88,
+      "mood": 90.27,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:50:00+00:00",
+      "soil_moisture": 40.04,
+      "light": 13288.0,
+      "air_temperature": 24.06,
+      "air_humidity": 45.2,
+      "mood": 86.45,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:52:00+00:00",
+      "soil_moisture": 39.95,
+      "light": 13288.2,
+      "air_temperature": 23.95,
+      "air_humidity": 44.69,
+      "mood": 83.59,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:54:00+00:00",
+      "soil_moisture": 39.86,
+      "light": 13001.8,
+      "air_temperature": 24.05,
+      "air_humidity": 45.17,
+      "mood": 75.19,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:56:00+00:00",
+      "soil_moisture": 39.77,
+      "light": 13301.3,
+      "air_temperature": 24.07,
+      "air_humidity": 44.73,
+      "mood": 68.89,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T13:58:00+00:00",
+      "soil_moisture": 39.67,
+      "light": 13331.1,
+      "air_temperature": 24.11,
+      "air_humidity": 45.2,
+      "mood": 64.17,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:00:00+00:00",
+      "soil_moisture": 39.58,
+      "light": 13269.0,
+      "air_temperature": 24.15,
+      "air_humidity": 45.45,
+      "mood": 56.13,
+      "health": 100.0,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:02:00+00:00",
+      "soil_moisture": 39.49,
+      "light": 13110.1,
+      "air_temperature": 24.08,
+      "air_humidity": 44.34,
+      "mood": 50.1,
+      "health": 99.97,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:04:00+00:00",
+      "soil_moisture": 39.39,
+      "light": 13062.2,
+      "air_temperature": 24.38,
+      "air_humidity": 45.22,
+      "mood": 45.57,
+      "health": 99.9,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:06:00+00:00",
+      "soil_moisture": 39.3,
+      "light": 13139.0,
+      "air_temperature": 24.24,
+      "air_humidity": 45.17,
+      "mood": 42.18,
+      "health": 99.82,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:08:00+00:00",
+      "soil_moisture": 39.21,
+      "light": 13210.9,
+      "air_temperature": 24.35,
+      "air_humidity": 43.47,
+      "mood": 39.63,
+      "health": 99.72,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:10:00+00:00",
+      "soil_moisture": 39.11,
+      "light": 13014.4,
+      "air_temperature": 24.25,
+      "air_humidity": 45.31,
+      "mood": 37.73,
+      "health": 99.6,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:12:00+00:00",
+      "soil_moisture": 39.02,
+      "light": 13080.0,
+      "air_temperature": 24.07,
+      "air_humidity": 44.64,
+      "mood": 36.29,
+      "health": 99.48,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:14:00+00:00",
+      "soil_moisture": 38.93,
+      "light": 12964.1,
+      "air_temperature": 24.08,
+      "air_humidity": 45.73,
+      "mood": 35.22,
+      "health": 99.34,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:16:00+00:00",
+      "soil_moisture": 38.83,
+      "light": 12943.4,
+      "air_temperature": 24.22,
+      "air_humidity": 45.81,
+      "mood": 34.42,
+      "health": 99.21,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:18:00+00:00",
+      "soil_moisture": 38.74,
+      "light": 13135.2,
+      "air_temperature": 24.28,
+      "air_humidity": 44.01,
+      "mood": 33.81,
+      "health": 99.07,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:20:00+00:00",
+      "soil_moisture": 38.64,
+      "light": 13016.1,
+      "air_temperature": 24.49,
+      "air_humidity": 44.31,
+      "mood": 33.36,
+      "health": 98.92,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:22:00+00:00",
+      "soil_moisture": 38.55,
+      "light": 13091.5,
+      "air_temperature": 24.27,
+      "air_humidity": 44.72,
+      "mood": 33.02,
+      "health": 98.78,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:24:00+00:00",
+      "soil_moisture": 38.46,
+      "light": 12888.6,
+      "air_temperature": 24.33,
+      "air_humidity": 45.06,
+      "mood": 32.76,
+      "health": 98.63,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:26:00+00:00",
+      "soil_moisture": 38.36,
+      "light": 12712.9,
+      "air_temperature": 24.27,
+      "air_humidity": 44.56,
+      "mood": 32.57,
+      "health": 98.48,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:28:00+00:00",
+      "soil_moisture": 38.27,
+      "light": 12787.4,
+      "air_temperature": 24.24,
+      "air_humidity": 44.95,
+      "mood": 32.43,
+      "health": 98.33,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:30:00+00:00",
+      "soil_moisture": 38.17,
+      "light": 13066.8,
+      "air_temperature": 24.39,
+      "air_humidity": 44.34,
+      "mood": 32.32,
+      "health": 98.18,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:32:00+00:00",
+      "soil_moisture": 38.08,
+      "light": 12610.5,
+      "air_temperature": 24.59,
+      "air_humidity": 43.74,
+      "mood": 32.24,
+      "health": 98.02,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:34:00+00:00",
+      "soil_moisture": 37.98,
+      "light": 12762.0,
+      "air_temperature": 24.15,
+      "air_humidity": 44.64,
+      "mood": 32.18,
+      "health": 97.87,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:36:00+00:00",
+      "soil_moisture": 37.89,
+      "light": 12603.3,
+      "air_temperature": 24.34,
+      "air_humidity": 44.54,
+      "mood": 32.14,
+      "health": 97.72,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:38:00+00:00",
+      "soil_moisture": 37.79,
+      "light": 12706.7,
+      "air_temperature": 24.38,
+      "air_humidity": 43.66,
+      "mood": 32.1,
+      "health": 97.57,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:40:00+00:00",
+      "soil_moisture": 37.7,
+      "light": 12842.1,
+      "air_temperature": 24.25,
+      "air_humidity": 43.37,
+      "mood": 32.08,
+      "health": 97.41,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:42:00+00:00",
+      "soil_moisture": 37.61,
+      "light": 12614.9,
+      "air_temperature": 24.24,
+      "air_humidity": 43.87,
+      "mood": 32.06,
+      "health": 97.26,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:44:00+00:00",
+      "soil_moisture": 37.51,
+      "light": 12561.1,
+      "air_temperature": 24.4,
+      "air_humidity": 43.4,
+      "mood": 32.04,
+      "health": 97.11,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:46:00+00:00",
+      "soil_moisture": 37.42,
+      "light": 12552.8,
+      "air_temperature": 24.58,
+      "air_humidity": 44.13,
+      "mood": 32.03,
+      "health": 96.96,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:48:00+00:00",
+      "soil_moisture": 37.32,
+      "light": 12516.1,
+      "air_temperature": 24.4,
+      "air_humidity": 44.05,
+      "mood": 32.02,
+      "health": 96.8,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:50:00+00:00",
+      "soil_moisture": 37.22,
+      "light": 12493.0,
+      "air_temperature": 24.5,
+      "air_humidity": 43.85,
+      "mood": 32.02,
+      "health": 96.65,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:52:00+00:00",
+      "soil_moisture": 37.13,
+      "light": 12174.0,
+      "air_temperature": 24.39,
+      "air_humidity": 43.61,
+      "mood": 32.01,
+      "health": 96.5,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:54:00+00:00",
+      "soil_moisture": 37.04,
+      "light": 12503.9,
+      "air_temperature": 24.31,
+      "air_humidity": 44.41,
+      "mood": 32.01,
+      "health": 96.34,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:56:00+00:00",
+      "soil_moisture": 36.94,
+      "light": 12649.6,
+      "air_temperature": 24.25,
+      "air_humidity": 43.77,
+      "mood": 32.01,
+      "health": 96.19,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T14:58:00+00:00",
+      "soil_moisture": 36.85,
+      "light": 12180.9,
+      "air_temperature": 24.06,
+      "air_humidity": 43.75,
+      "mood": 32.01,
+      "health": 96.04,
+      "toxicity": 0.0
+    },
+    {
+      "time": "2026-12-06T15:00:00+00:00",
+      "soil_moisture": 36.76,
+      "light": 12355.4,
+      "air_temperature": 24.33,
+      "air_humidity": 43.16,
+      "mood": 34.97,
+      "health": 95.9,
+      "toxicity": 22.92
+    },
+    {
+      "time": "2026-12-06T15:02:00+00:00",
+      "soil_moisture": 36.66,
+      "light": 12094.5,
+      "air_temperature": 24.52,
+      "air_humidity": 43.38,
+      "mood": 37.16,
+      "health": 95.78,
+      "toxicity": 22.83
+    },
+    {
+      "time": "2026-12-06T15:04:00+00:00",
+      "soil_moisture": 36.56,
+      "light": 12188.5,
+      "air_temperature": 24.49,
+      "air_humidity": 44.74,
+      "mood": 38.77,
+      "health": 95.68,
+      "toxicity": 22.75
+    },
+    {
+      "time": "2026-12-06T15:06:00+00:00",
+      "soil_moisture": 36.47,
+      "light": 12425.0,
+      "air_temperature": 24.6,
+      "air_humidity": 43.77,
+      "mood": 39.95,
+      "health": 95.57,
+      "toxicity": 22.67
+    },
+    {
+      "time": "2026-12-06T15:08:00+00:00",
+      "soil_moisture": 36.37,
+      "light": 12173.1,
+      "air_temperature": 24.72,
+      "air_humidity": 44.27,
+      "mood": 40.79,
+      "health": 95.48,
+      "toxicity": 22.58
+    },
+    {
+      "time": "2026-12-06T15:10:00+00:00",
+      "soil_moisture": 36.27,
+      "light": 12072.1,
+      "air_temperature": 24.53,
+      "air_humidity": 44.02,
+      "mood": 41.56,
+      "health": 95.39,
+      "toxicity": 45.5
+    },
+    {
+      "time": "2026-12-06T15:12:00+00:00",
+      "soil_moisture": 36.18,
+      "light": 12073.4,
+      "air_temperature": 24.39,
+      "air_humidity": 43.35,
+      "mood": 42.1,
+      "health": 95.3,
+      "toxicity": 45.42
+    },
+    {
+      "time": "2026-12-06T15:14:00+00:00",
+      "soil_moisture": 36.08,
+      "light": 11960.2,
+      "air_temperature": 24.24,
+      "air_humidity": 45.21,
+      "mood": 42.48,
+      "health": 95.22,
+      "toxicity": 45.33
+    },
+    {
+      "time": "2026-12-06T15:16:00+00:00",
+      "soil_moisture": 35.99,
+      "light": 12045.3,
+      "air_temperature": 24.29,
+      "air_humidity": 45.19,
+      "mood": 42.73,
+      "health": 95.14,
+      "toxicity": 45.25
+    },
+    {
+      "time": "2026-12-06T15:18:00+00:00",
+      "soil_moisture": 35.9,
+      "light": 12043.9,
+      "air_temperature": 24.19,
+      "air_humidity": 45.68,
+      "mood": 42.88,
+      "health": 95.06,
+      "toxicity": 45.17
+    },
+    {
+      "time": "2026-12-06T15:20:00+00:00",
+      "soil_moisture": 35.8,
+      "light": 11989.5,
+      "air_temperature": 24.79,
+      "air_humidity": 42.52,
+      "mood": 38.6,
+      "health": 94.95,
+      "toxicity": 68.08
+    },
+    {
+      "time": "2026-12-06T15:22:00+00:00",
+      "soil_moisture": 35.7,
+      "light": 11910.8,
+      "air_temperature": 24.55,
+      "air_humidity": 43.91,
+      "mood": 35.39,
+      "health": 94.82,
+      "toxicity": 68.0
+    },
+    {
+      "time": "2026-12-06T15:24:00+00:00",
+      "soil_moisture": 35.61,
+      "light": 11821.9,
+      "air_temperature": 24.65,
+      "air_humidity": 42.67,
+      "mood": 32.96,
+      "health": 94.67,
+      "toxicity": 67.92
+    },
+    {
+      "time": "2026-12-06T15:26:00+00:00",
+      "soil_moisture": 35.51,
+      "light": 11606.0,
+      "air_temperature": 24.29,
+      "air_humidity": 44.03,
+      "mood": 31.13,
+      "health": 94.51,
+      "toxicity": 67.83
+    },
+    {
+      "time": "2026-12-06T15:28:00+00:00",
+      "soil_moisture": 35.42,
+      "light": 11635.5,
+      "air_temperature": 24.56,
+      "air_humidity": 43.93,
+      "mood": 29.74,
+      "health": 94.34,
+      "toxicity": 67.75
+    },
+    {
+      "time": "2026-12-06T15:30:00+00:00",
+      "soil_moisture": 35.32,
+      "light": 11664.4,
+      "air_temperature": 24.41,
+      "air_humidity": 43.84,
+      "mood": 28.69,
+      "health": 94.17,
+      "toxicity": 67.67
+    },
+    {
+      "time": "2026-12-06T15:32:00+00:00",
+      "soil_moisture": 35.22,
+      "light": 11726.9,
+      "air_temperature": 24.63,
+      "air_humidity": 43.68,
+      "mood": 27.89,
+      "health": 93.99,
+      "toxicity": 67.58
+    },
+    {
+      "time": "2026-12-06T15:34:00+00:00",
+      "soil_moisture": 35.13,
+      "light": 11525.3,
+      "air_temperature": 24.75,
+      "air_humidity": 43.0,
+      "mood": 27.27,
+      "health": 93.8,
+      "toxicity": 67.5
+    },
+    {
+      "time": "2026-12-06T15:36:00+00:00",
+      "soil_moisture": 35.03,
+      "light": 11592.7,
+      "air_temperature": 24.69,
+      "air_humidity": 43.32,
+      "mood": 26.8,
+      "health": 93.61,
+      "toxicity": 67.42
+    },
+    {
+      "time": "2026-12-06T15:38:00+00:00",
+      "soil_moisture": 34.93,
+      "light": 11564.2,
+      "air_temperature": 24.35,
+      "air_humidity": 44.83,
+      "mood": 26.43,
+      "health": 93.42,
+      "toxicity": 67.33
+    },
+    {
+      "time": "2026-12-06T15:40:00+00:00",
+      "soil_moisture": 34.84,
+      "light": 11438.8,
+      "air_temperature": 24.29,
+      "air_humidity": 44.77,
+      "mood": 26.15,
+      "health": 93.23,
+      "toxicity": 67.25
+    },
+    {
+      "time": "2026-12-06T15:42:00+00:00",
+      "soil_moisture": 34.74,
+      "light": 11257.0,
+      "air_temperature": 24.72,
+      "air_humidity": 43.01,
+      "mood": 25.92,
+      "health": 93.04,
+      "toxicity": 67.17
+    },
+    {
+      "time": "2026-12-06T15:44:00+00:00",
+      "soil_moisture": 34.65,
+      "light": 11292.9,
+      "air_temperature": 24.57,
+      "air_humidity": 43.54,
+      "mood": 25.73,
+      "health": 92.84,
+      "toxicity": 67.08
+    },
+    {
+      "time": "2026-12-06T15:46:00+00:00",
+      "soil_moisture": 34.55,
+      "light": 11291.8,
+      "air_temperature": 24.45,
+      "air_humidity": 44.41,
+      "mood": 25.58,
+      "health": 92.65,
+      "toxicity": 67.0
+    },
+    {
+      "time": "2026-12-06T15:48:00+00:00",
+      "soil_moisture": 34.45,
+      "light": 11208.9,
+      "air_temperature": 24.57,
+      "air_humidity": 42.1,
+      "mood": 25.46,
+      "health": 92.45,
+      "toxicity": 66.92
+    },
+    {
+      "time": "2026-12-06T15:50:00+00:00",
+      "soil_moisture": 34.36,
+      "light": 11294.5,
+      "air_temperature": 24.54,
+      "air_humidity": 42.74,
+      "mood": 25.35,
+      "health": 92.25,
+      "toxicity": 66.83
+    },
+    {
+      "time": "2026-12-06T15:52:00+00:00",
+      "soil_moisture": 34.26,
+      "light": 11113.1,
+      "air_temperature": 24.61,
+      "air_humidity": 44.3,
+      "mood": 25.26,
+      "health": 92.05,
+      "toxicity": 66.75
+    },
+    {
+      "time": "2026-12-06T15:54:00+00:00",
+      "soil_moisture": 34.16,
+      "light": 10917.6,
+      "air_temperature": 24.77,
+      "air_humidity": 43.2,
+      "mood": 25.18,
+      "health": 91.86,
+      "toxicity": 66.67
+    },
+    {
+      "time": "2026-12-06T15:56:00+00:00",
+      "soil_moisture": 34.07,
+      "light": 11280.2,
+      "air_temperature": 24.52,
+      "air_humidity": 44.26,
+      "mood": 25.1,
+      "health": 91.66,
+      "toxicity": 66.58
+    },
+    {
+      "time": "2026-12-06T15:58:00+00:00",
+      "soil_moisture": 33.97,
+      "light": 10893.7,
+      "air_temperature": 24.38,
+      "air_humidity": 44.83,
+      "mood": 25.04,
+      "health": 91.46,
+      "toxicity": 66.5
+    },
+    {
+      "time": "2026-12-06T16:00:00+00:00",
+      "soil_moisture": 33.87,
+      "light": 10990.7,
+      "air_temperature": 24.78,
+      "air_humidity": 43.8,
+      "mood": 24.97,
+      "health": 91.26,
+      "toxicity": 66.42
+    },
+    {
+      "time": "2026-12-06T16:02:00+00:00",
+      "soil_moisture": 33.78,
+      "light": 10757.0,
+      "air_temperature": 24.3,
+      "air_humidity": 43.95,
+      "mood": 24.91,
+      "health": 91.06,
+      "toxicity": 66.33
+    },
+    {
+      "time": "2026-12-06T16:04:00+00:00",
+      "soil_moisture": 33.68,
+      "light": 10688.0,
+      "air_temperature": 24.43,
+      "air_humidity": 44.41,
+      "mood": 24.86,
+      "health": 90.85,
+      "toxicity": 66.25
+    },
+    {
+      "time": "2026-12-06T16:06:00+00:00",
+      "soil_moisture": 33.59,
+      "light": 10751.1,
+      "air_temperature": 24.51,
+      "air_humidity": 43.98,
+      "mood": 24.8,
+      "health": 90.65,
+      "toxicity": 66.17
+    },
+    {
+      "time": "2026-12-06T16:08:00+00:00",
+      "soil_moisture": 33.49,
+      "light": 10636.5,
+      "air_temperature": 24.58,
+      "air_humidity": 44.17,
+      "mood": 24.75,
+      "health": 90.45,
+      "toxicity": 66.08
+    },
+    {
+      "time": "2026-12-06T16:10:00+00:00",
+      "soil_moisture": 33.4,
+      "light": 10710.8,
+      "air_temperature": 24.45,
+      "air_humidity": 43.11,
+      "mood": 24.69,
+      "health": 90.25,
+      "toxicity": 66.0
+    },
+    {
+      "time": "2026-12-06T16:12:00+00:00",
+      "soil_moisture": 33.3,
+      "light": 10708.1,
+      "air_temperature": 24.57,
+      "air_humidity": 44.41,
+      "mood": 24.64,
+      "health": 90.05,
+      "toxicity": 65.92
+    },
+    {
+      "time": "2026-12-06T16:14:00+00:00",
+      "soil_moisture": 33.2,
+      "light": 10280.4,
+      "air_temperature": 24.5,
+      "air_humidity": 43.91,
+      "mood": 24.59,
+      "health": 89.84,
+      "toxicity": 65.83
+    },
+    {
+      "time": "2026-12-06T16:16:00+00:00",
+      "soil_moisture": 33.11,
+      "light": 10244.8,
+      "air_temperature": 24.48,
+      "air_humidity": 44.39,
+      "mood": 24.54,
+      "health": 89.64,
+      "toxicity": 65.75
+    },
+    {
+      "time": "2026-12-06T16:18:00+00:00",
+      "soil_moisture": 33.01,
+      "light": 10486.9,
+      "air_temperature": 24.79,
+      "air_humidity": 42.74,
+      "mood": 24.49,
+      "health": 89.44,
+      "toxicity": 65.67
+    },
+    {
+      "time": "2026-12-06T16:20:00+00:00",
+      "soil_moisture": 32.91,
+      "light": 10128.5,
+      "air_temperature": 24.63,
+      "air_humidity": 44.18,
+      "mood": 24.44,
+      "health": 89.23,
+      "toxicity": 65.58
+    },
+    {
+      "time": "2026-12-06T16:22:00+00:00",
+      "soil_moisture": 32.82,
+      "light": 10258.5,
+      "air_temperature": 24.36,
+      "air_humidity": 44.68,
+      "mood": 24.39,
+      "health": 89.03,
+      "toxicity": 65.5
+    },
+    {
+      "time": "2026-12-06T16:24:00+00:00",
+      "soil_moisture": 32.72,
+      "light": 10268.6,
+      "air_temperature": 24.63,
+      "air_humidity": 43.31,
+      "mood": 24.33,
+      "health": 88.83,
+      "toxicity": 65.42
+    },
+    {
+      "time": "2026-12-06T16:26:00+00:00",
+      "soil_moisture": 32.62,
+      "light": 10147.8,
+      "air_temperature": 24.67,
+      "air_humidity": 43.19,
+      "mood": 24.28,
+      "health": 88.62,
+      "toxicity": 65.33
+    },
+    {
+      "time": "2026-12-06T16:28:00+00:00",
+      "soil_moisture": 32.53,
+      "light": 9827.3,
+      "air_temperature": 24.6,
+      "air_humidity": 43.97,
+      "mood": 24.23,
+      "health": 88.42,
+      "toxicity": 65.25
+    },
+    {
+      "time": "2026-12-06T16:30:00+00:00",
+      "soil_moisture": 32.43,
+      "light": 9986.9,
+      "air_temperature": 24.68,
+      "air_humidity": 43.15,
+      "mood": 24.18,
+      "health": 88.21,
+      "toxicity": 65.17
+    },
+    {
+      "time": "2026-12-06T16:32:00+00:00",
+      "soil_moisture": 32.33,
+      "light": 9911.7,
+      "air_temperature": 24.5,
+      "air_humidity": 44.24,
+      "mood": 24.13,
+      "health": 88.0,
+      "toxicity": 65.08
+    },
+    {
+      "time": "2026-12-06T16:34:00+00:00",
+      "soil_moisture": 32.24,
+      "light": 10048.9,
+      "air_temperature": 24.51,
+      "air_humidity": 45.12,
+      "mood": 24.08,
+      "health": 87.8,
+      "toxicity": 65.0
+    },
+    {
+      "time": "2026-12-06T16:36:00+00:00",
+      "soil_moisture": 32.14,
+      "light": 9976.2,
+      "air_temperature": 24.66,
+      "air_humidity": 43.89,
+      "mood": 24.03,
+      "health": 87.59,
+      "toxicity": 64.92
+    },
+    {
+      "time": "2026-12-06T16:38:00+00:00",
+      "soil_moisture": 32.05,
+      "light": 9940.1,
+      "air_temperature": 24.52,
+      "air_humidity": 43.8,
+      "mood": 23.98,
+      "health": 87.39,
+      "toxicity": 64.83
+    },
+    {
+      "time": "2026-12-06T16:40:00+00:00",
+      "soil_moisture": 31.95,
+      "light": 9534.6,
+      "air_temperature": 24.61,
+      "air_humidity": 44.46,
+      "mood": 23.93,
+      "health": 87.18,
+      "toxicity": 64.75
+    },
+    {
+      "time": "2026-12-06T16:42:00+00:00",
+      "soil_moisture": 31.85,
+      "light": 9659.9,
+      "air_temperature": 24.6,
+      "air_humidity": 43.55,
+      "mood": 23.88,
+      "health": 86.97,
+      "toxicity": 64.67
+    },
+    {
+      "time": "2026-12-06T16:44:00+00:00",
+      "soil_moisture": 31.76,
+      "light": 9549.9,
+      "air_temperature": 24.32,
+      "air_humidity": 44.92,
+      "mood": 23.83,
+      "health": 86.76,
+      "toxicity": 64.58
+    },
+    {
+      "time": "2026-12-06T16:46:00+00:00",
+      "soil_moisture": 31.66,
+      "light": 9413.4,
+      "air_temperature": 24.37,
+      "air_humidity": 43.74,
+      "mood": 23.78,
+      "health": 86.55,
+      "toxicity": 64.5
+    },
+    {
+      "time": "2026-12-06T16:48:00+00:00",
+      "soil_moisture": 31.57,
+      "light": 9296.3,
+      "air_temperature": 24.66,
+      "air_humidity": 44.18,
+      "mood": 23.73,
+      "health": 86.35,
+      "toxicity": 64.42
+    },
+    {
+      "time": "2026-12-06T16:50:00+00:00",
+      "soil_moisture": 31.47,
+      "light": 9164.5,
+      "air_temperature": 24.67,
+      "air_humidity": 44.06,
+      "mood": 23.68,
+      "health": 86.14,
+      "toxicity": 64.33
+    },
+    {
+      "time": "2026-12-06T16:52:00+00:00",
+      "soil_moisture": 31.37,
+      "light": 9189.7,
+      "air_temperature": 24.3,
+      "air_humidity": 43.89,
+      "mood": 23.63,
+      "health": 85.93,
+      "toxicity": 64.25
+    },
+    {
+      "time": "2026-12-06T16:54:00+00:00",
+      "soil_moisture": 31.28,
+      "light": 9114.5,
+      "air_temperature": 24.57,
+      "air_humidity": 43.52,
+      "mood": 23.58,
+      "health": 85.72,
+      "toxicity": 64.17
+    },
+    {
+      "time": "2026-12-06T16:56:00+00:00",
+      "soil_moisture": 31.18,
+      "light": 8878.0,
+      "air_temperature": 24.56,
+      "air_humidity": 42.86,
+      "mood": 23.53,
+      "health": 85.51,
+      "toxicity": 64.08
+    },
+    {
+      "time": "2026-12-06T16:58:00+00:00",
+      "soil_moisture": 31.09,
+      "light": 9160.5,
+      "air_temperature": 24.34,
+      "air_humidity": 43.84,
+      "mood": 23.48,
+      "health": 85.3,
+      "toxicity": 64.0
+    },
+    {
+      "time": "2026-12-06T17:00:00+00:00",
+      "soil_moisture": 31.02,
+      "light": 8879.4,
+      "air_temperature": 20.43,
+      "air_humidity": 53.63,
+      "mood": 29.68,
+      "health": 85.13,
+      "toxicity": 63.92
+    },
+    {
+      "time": "2026-12-06T17:02:00+00:00",
+      "soil_moisture": 30.95,
+      "light": 9013.7,
+      "air_temperature": 20.6,
+      "air_humidity": 52.67,
+      "mood": 34.32,
+      "health": 84.99,
+      "toxicity": 63.83
+    },
+    {
+      "time": "2026-12-06T17:04:00+00:00",
+      "soil_moisture": 30.89,
+      "light": 8655.0,
+      "air_temperature": 20.43,
+      "air_humidity": 52.53,
+      "mood": 37.79,
+      "health": 84.88,
+      "toxicity": 63.75
+    },
+    {
+      "time": "2026-12-06T17:06:00+00:00",
+      "soil_moisture": 30.82,
+      "light": 8652.2,
+      "air_temperature": 20.58,
+      "air_humidity": 52.08,
+      "mood": 40.37,
+      "health": 84.78,
+      "toxicity": 63.67
+    },
+    {
+      "time": "2026-12-06T17:08:00+00:00",
+      "soil_moisture": 30.75,
+      "light": 8612.7,
+      "air_temperature": 20.34,
+      "air_humidity": 51.81,
+      "mood": 42.3,
+      "health": 84.7,
+      "toxicity": 63.58
+    },
+    {
+      "time": "2026-12-06T17:10:00+00:00",
+      "soil_moisture": 30.69,
+      "light": 8697.3,
+      "air_temperature": 20.69,
+      "air_humidity": 52.38,
+      "mood": 43.73,
+      "health": 84.62,
+      "toxicity": 63.5
+    },
+    {
+      "time": "2026-12-06T17:12:00+00:00",
+      "soil_moisture": 30.62,
+      "light": 8436.2,
+      "air_temperature": 20.09,
+      "air_humidity": 53.72,
+      "mood": 44.8,
+      "health": 84.55,
+      "toxicity": 63.42
+    },
+    {
+      "time": "2026-12-06T17:14:00+00:00",
+      "soil_moisture": 30.55,
+      "light": 8626.6,
+      "air_temperature": 20.53,
+      "air_humidity": 53.19,
+      "mood": 45.58,
+      "health": 84.49,
+      "toxicity": 63.33
+    },
+    {
+      "time": "2026-12-06T17:16:00+00:00",
+      "soil_moisture": 30.49,
+      "light": 8584.8,
+      "air_temperature": 20.65,
+      "air_humidity": 52.1,
+      "mood": 46.16,
+      "health": 84.43,
+      "toxicity": 63.25
+    },
+    {
+      "time": "2026-12-06T17:18:00+00:00",
+      "soil_moisture": 30.42,
+      "light": 8460.1,
+      "air_temperature": 20.59,
+      "air_humidity": 51.57,
+      "mood": 46.58,
+      "health": 84.37,
+      "toxicity": 63.17
+    },
+    {
+      "time": "2026-12-06T17:20:00+00:00",
+      "soil_moisture": 30.33,
+      "light": 8211.2,
+      "air_temperature": 24.26,
+      "air_humidity": 44.36,
+      "mood": 40.63,
+      "health": 84.28,
+      "toxicity": 63.08
+    },
+    {
+      "time": "2026-12-06T17:22:00+00:00",
+      "soil_moisture": 30.23,
+      "light": 8254.9,
+      "air_temperature": 24.31,
+      "air_humidity": 43.09,
+      "mood": 36.15,
+      "health": 84.15,
+      "toxicity": 63.0
+    },
+    {
+      "time": "2026-12-06T17:24:00+00:00",
+      "soil_moisture": 30.14,
+      "light": 8266.6,
+      "air_temperature": 24.52,
+      "air_humidity": 44.74,
+      "mood": 32.79,
+      "health": 84.0,
+      "toxicity": 62.92
+    },
+    {
+      "time": "2026-12-06T17:26:00+00:00",
+      "soil_moisture": 30.04,
+      "light": 7876.8,
+      "air_temperature": 24.62,
+      "air_humidity": 44.89,
+      "mood": 30.25,
+      "health": 83.84,
+      "toxicity": 62.83
+    },
+    {
+      "time": "2026-12-06T17:28:00+00:00",
+      "soil_moisture": 29.94,
+      "light": 8201.1,
+      "air_temperature": 24.42,
+      "air_humidity": 44.23,
+      "mood": 28.33,
+      "health": 83.66,
+      "toxicity": 62.75
+    },
+    {
+      "time": "2026-12-06T17:30:00+00:00",
+      "soil_moisture": 29.85,
+      "light": 7865.9,
+      "air_temperature": 24.6,
+      "air_humidity": 44.31,
+      "mood": 26.88,
+      "health": 83.47,
+      "toxicity": 62.67
+    },
+    {
+      "time": "2026-12-06T17:32:00+00:00",
+      "soil_moisture": 29.75,
+      "light": 7818.6,
+      "air_temperature": 24.24,
+      "air_humidity": 44.92,
+      "mood": 25.78,
+      "health": 83.28,
+      "toxicity": 62.58
+    },
+    {
+      "time": "2026-12-06T17:34:00+00:00",
+      "soil_moisture": 29.66,
+      "light": 7675.3,
+      "air_temperature": 24.53,
+      "air_humidity": 43.99,
+      "mood": 24.95,
+      "health": 83.08,
+      "toxicity": 62.5
+    },
+    {
+      "time": "2026-12-06T17:36:00+00:00",
+      "soil_moisture": 29.56,
+      "light": 7849.6,
+      "air_temperature": 24.6,
+      "air_humidity": 43.4,
+      "mood": 24.3,
+      "health": 82.87,
+      "toxicity": 62.42
+    },
+    {
+      "time": "2026-12-06T17:38:00+00:00",
+      "soil_moisture": 29.46,
+      "light": 7619.4,
+      "air_temperature": 24.69,
+      "air_humidity": 43.16,
+      "mood": 23.81,
+      "health": 82.67,
+      "toxicity": 62.33
+    },
+    {
+      "time": "2026-12-06T17:40:00+00:00",
+      "soil_moisture": 29.37,
+      "light": 7552.0,
+      "air_temperature": 24.6,
+      "air_humidity": 44.44,
+      "mood": 23.43,
+      "health": 82.46,
+      "toxicity": 62.25
+    },
+    {
+      "time": "2026-12-06T17:42:00+00:00",
+      "soil_moisture": 29.27,
+      "light": 7484.3,
+      "air_temperature": 24.22,
+      "air_humidity": 43.77,
+      "mood": 23.13,
+      "health": 82.24,
+      "toxicity": 62.17
+    },
+    {
+      "time": "2026-12-06T17:44:00+00:00",
+      "soil_moisture": 29.18,
+      "light": 7373.6,
+      "air_temperature": 24.47,
+      "air_humidity": 45.5,
+      "mood": 22.89,
+      "health": 82.03,
+      "toxicity": 62.08
+    },
+    {
+      "time": "2026-12-06T17:46:00+00:00",
+      "soil_moisture": 29.08,
+      "light": 7161.9,
+      "air_temperature": 24.57,
+      "air_humidity": 44.2,
+      "mood": 22.7,
+      "health": 81.81,
+      "toxicity": 62.0
+    },
+    {
+      "time": "2026-12-06T17:48:00+00:00",
+      "soil_moisture": 28.99,
+      "light": 6985.8,
+      "air_temperature": 24.27,
+      "air_humidity": 44.5,
+      "mood": 22.55,
+      "health": 81.6,
+      "toxicity": 61.92
+    },
+    {
+      "time": "2026-12-06T17:50:00+00:00",
+      "soil_moisture": 28.89,
+      "light": 7048.0,
+      "air_temperature": 24.37,
+      "air_humidity": 44.48,
+      "mood": 22.42,
+      "health": 81.38,
+      "toxicity": 61.83
+    },
+    {
+      "time": "2026-12-06T17:52:00+00:00",
+      "soil_moisture": 28.8,
+      "light": 6930.6,
+      "air_temperature": 24.45,
+      "air_humidity": 43.62,
+      "mood": 22.31,
+      "health": 81.16,
+      "toxicity": 61.75
+    },
+    {
+      "time": "2026-12-06T17:54:00+00:00",
+      "soil_moisture": 28.7,
+      "light": 6882.5,
+      "air_temperature": 24.46,
+      "air_humidity": 43.65,
+      "mood": 22.22,
+      "health": 80.94,
+      "toxicity": 61.67
+    },
+    {
+      "time": "2026-12-06T17:56:00+00:00",
+      "soil_moisture": 28.61,
+      "light": 6902.2,
+      "air_temperature": 24.61,
+      "air_humidity": 43.68,
+      "mood": 22.13,
+      "health": 80.73,
+      "toxicity": 61.58
+    },
+    {
+      "time": "2026-12-06T17:58:00+00:00",
+      "soil_moisture": 28.51,
+      "light": 6769.8,
+      "air_temperature": 24.47,
+      "air_humidity": 43.74,
+      "mood": 22.06,
+      "health": 80.51,
+      "toxicity": 61.5
+    },
+    {
+      "time": "2026-12-06T18:00:00+00:00",
+      "soil_moisture": 28.42,
+      "light": 6836.5,
+      "air_temperature": 24.16,
+      "air_humidity": 45.01,
+      "mood": 21.99,
+      "health": 80.29,
+      "toxicity": 61.42
+    },
+    {
+      "time": "2026-12-06T18:02:00+00:00",
+      "soil_moisture": 28.32,
+      "light": 6564.1,
+      "air_temperature": 24.23,
+      "air_humidity": 45.56,
+      "mood": 21.93,
+      "health": 80.07,
+      "toxicity": 61.33
+    },
+    {
+      "time": "2026-12-06T18:04:00+00:00",
+      "soil_moisture": 28.23,
+      "light": 6442.3,
+      "air_temperature": 24.6,
+      "air_humidity": 44.06,
+      "mood": 21.86,
+      "health": 79.84,
+      "toxicity": 61.25
+    },
+    {
+      "time": "2026-12-06T18:06:00+00:00",
+      "soil_moisture": 28.13,
+      "light": 6637.1,
+      "air_temperature": 24.19,
+      "air_humidity": 45.31,
+      "mood": 21.81,
+      "health": 79.62,
+      "toxicity": 61.17
+    },
+    {
+      "time": "2026-12-06T18:08:00+00:00",
+      "soil_moisture": 28.04,
+      "light": 6555.6,
+      "air_temperature": 24.31,
+      "air_humidity": 44.24,
+      "mood": 21.75,
+      "health": 79.4,
+      "toxicity": 61.08
+    },
+    {
+      "time": "2026-12-06T18:10:00+00:00",
+      "soil_moisture": 27.94,
+      "light": 6593.4,
+      "air_temperature": 24.35,
+      "air_humidity": 43.98,
+      "mood": 21.7,
+      "health": 79.18,
+      "toxicity": 61.0
+    },
+    {
+      "time": "2026-12-06T18:12:00+00:00",
+      "soil_moisture": 27.85,
+      "light": 6140.7,
+      "air_temperature": 24.38,
+      "air_humidity": 44.36,
+      "mood": 21.64,
+      "health": 78.96,
+      "toxicity": 60.92
+    },
+    {
+      "time": "2026-12-06T18:14:00+00:00",
+      "soil_moisture": 27.75,
+      "light": 6154.9,
+      "air_temperature": 24.56,
+      "air_humidity": 43.57,
+      "mood": 21.59,
+      "health": 78.73,
+      "toxicity": 60.83
+    },
+    {
+      "time": "2026-12-06T18:16:00+00:00",
+      "soil_moisture": 27.66,
+      "light": 6107.5,
+      "air_temperature": 24.52,
+      "air_humidity": 43.26,
+      "mood": 21.54,
+      "health": 78.51,
+      "toxicity": 60.75
+    },
+    {
+      "time": "2026-12-06T18:18:00+00:00",
+      "soil_moisture": 27.56,
+      "light": 6092.2,
+      "air_temperature": 24.56,
+      "air_humidity": 42.95,
+      "mood": 21.49,
+      "health": 78.29,
+      "toxicity": 60.67
+    },
+    {
+      "time": "2026-12-06T18:20:00+00:00",
+      "soil_moisture": 27.47,
+      "light": 5752.4,
+      "air_temperature": 24.13,
+      "air_humidity": 43.62,
+      "mood": 21.47,
+      "health": 78.06,
+      "toxicity": 60.58
+    },
+    {
+      "time": "2026-12-06T18:22:00+00:00",
+      "soil_moisture": 27.38,
+      "light": 5854.7,
+      "air_temperature": 24.0,
+      "air_humidity": 45.31,
+      "mood": 27.73,
+      "health": 77.88,
+      "toxicity": 60.5
+    },
+    {
+      "time": "2026-12-06T18:24:00+00:00",
+      "soil_moisture": 27.28,
+      "light": 5890.9,
+      "air_temperature": 24.02,
+      "air_humidity": 44.76,
+      "mood": 26.19,
+      "health": 77.69,
+      "toxicity": 60.42
+    },
+    {
+      "time": "2026-12-06T18:26:00+00:00",
+      "soil_moisture": 27.19,
+      "light": 5402.2,
+      "air_temperature": 24.37,
+      "air_humidity": 43.73,
+      "mood": 25.06,
+      "health": 77.49,
+      "toxicity": 60.33
+    },
+    {
+      "time": "2026-12-06T18:28:00+00:00",
+      "soil_moisture": 27.1,
+      "light": 5516.1,
+      "air_temperature": 24.26,
+      "air_humidity": 44.76,
+      "mood": 24.23,
+      "health": 77.29,
+      "toxicity": 60.25
+    },
+    {
+      "time": "2026-12-06T18:30:00+00:00",
+      "soil_moisture": 27.0,
+      "light": 5421.7,
+      "air_temperature": 24.24,
+      "air_humidity": 44.14,
+      "mood": 23.63,
+      "health": 77.08,
+      "toxicity": 60.17
+    },
+    {
+      "time": "2026-12-06T18:32:00+00:00",
+      "soil_moisture": 26.91,
+      "light": 5392.3,
+      "air_temperature": 24.06,
+      "air_humidity": 44.91,
+      "mood": 23.2,
+      "health": 76.86,
+      "toxicity": 60.08
+    },
+    {
+      "time": "2026-12-06T18:34:00+00:00",
+      "soil_moisture": 26.82,
+      "light": 5061.6,
+      "air_temperature": 24.15,
+      "air_humidity": 45.82,
+      "mood": 22.9,
+      "health": 76.65,
+      "toxicity": 60.0
+    },
+    {
+      "time": "2026-12-06T18:36:00+00:00",
+      "soil_moisture": 26.73,
+      "light": 5217.8,
+      "air_temperature": 24.03,
+      "air_humidity": 45.09,
+      "mood": 22.7,
+      "health": 76.44,
+      "toxicity": 59.92
+    },
+    {
+      "time": "2026-12-06T18:38:00+00:00",
+      "soil_moisture": 26.63,
+      "light": 5006.1,
+      "air_temperature": 23.96,
+      "air_humidity": 44.65,
+      "mood": 28.82,
+      "health": 76.26,
+      "toxicity": 59.83
+    },
+    {
+      "time": "2026-12-06T18:40:00+00:00",
+      "soil_moisture": 26.54,
+      "light": 5125.5,
+      "air_temperature": 24.26,
+      "air_humidity": 44.38,
+      "mood": 27.17,
+      "health": 76.08,
+      "toxicity": 59.75
+    },
+    {
+      "time": "2026-12-06T18:42:00+00:00",
+      "soil_moisture": 26.45,
+      "light": 4840.0,
+      "air_temperature": 24.03,
+      "air_humidity": 45.75,
+      "mood": 20.38,
+      "health": 75.84,
+      "toxicity": 59.67
+    },
+    {
+      "time": "2026-12-06T18:44:00+00:00",
+      "soil_moisture": 26.36,
+      "light": 4894.5,
+      "air_temperature": 24.04,
+      "air_humidity": 43.65,
+      "mood": 15.29,
+      "health": 75.58,
+      "toxicity": 59.58
+    },
+    {
+      "time": "2026-12-06T18:46:00+00:00",
+      "soil_moisture": 26.26,
+      "light": 4614.5,
+      "air_temperature": 24.54,
+      "air_humidity": 43.11,
+      "mood": 11.46,
+      "health": 75.29,
+      "toxicity": 59.5
+    },
+    {
+      "time": "2026-12-06T18:48:00+00:00",
+      "soil_moisture": 26.17,
+      "light": 4683.2,
+      "air_temperature": 24.2,
+      "air_humidity": 44.47,
+      "mood": 8.6,
+      "health": 74.98,
+      "toxicity": 59.42
+    },
+    {
+      "time": "2026-12-06T18:50:00+00:00",
+      "soil_moisture": 26.08,
+      "light": 4572.4,
+      "air_temperature": 23.95,
+      "air_humidity": 44.48,
+      "mood": 12.12,
+      "health": 74.69,
+      "toxicity": 59.33
+    },
+    {
+      "time": "2026-12-06T18:52:00+00:00",
+      "soil_moisture": 25.98,
+      "light": 4721.7,
+      "air_temperature": 24.03,
+      "air_humidity": 45.43,
+      "mood": 9.09,
+      "health": 74.39,
+      "toxicity": 59.25
+    },
+    {
+      "time": "2026-12-06T18:54:00+00:00",
+      "soil_moisture": 25.89,
+      "light": 4228.8,
+      "air_temperature": 24.1,
+      "air_humidity": 44.94,
+      "mood": 6.81,
+      "health": 74.07,
+      "toxicity": 59.17
+    },
+    {
+      "time": "2026-12-06T18:56:00+00:00",
+      "soil_moisture": 25.8,
+      "light": 4469.3,
+      "air_temperature": 23.96,
+      "air_humidity": 45.45,
+      "mood": 10.84,
+      "health": 73.77,
+      "toxicity": 59.08
+    },
+    {
+      "time": "2026-12-06T18:58:00+00:00",
+      "soil_moisture": 25.71,
+      "light": 4304.0,
+      "air_temperature": 24.01,
+      "air_humidity": 45.27,
+      "mood": 8.13,
+      "health": 73.46,
+      "toxicity": 59.0
+    },
+    {
+      "time": "2026-12-06T19:00:00+00:00",
+      "soil_moisture": 25.62,
+      "light": 4062.5,
+      "air_temperature": 23.99,
+      "air_humidity": 45.01,
+      "mood": 11.87,
+      "health": 73.17,
+      "toxicity": 58.92
+    },
+    {
+      "time": "2026-12-06T19:02:00+00:00",
+      "soil_moisture": 25.52,
+      "light": 3757.0,
+      "air_temperature": 24.08,
+      "air_humidity": 44.21,
+      "mood": 8.9,
+      "health": 72.87,
+      "toxicity": 58.83
+    },
+    {
+      "time": "2026-12-06T19:04:00+00:00",
+      "soil_moisture": 25.43,
+      "light": 3819.4,
+      "air_temperature": 24.03,
+      "air_humidity": 45.4,
+      "mood": 6.68,
+      "health": 72.54,
+      "toxicity": 58.75
+    },
+    {
+      "time": "2026-12-06T19:06:00+00:00",
+      "soil_moisture": 25.34,
+      "light": 3858.5,
+      "air_temperature": 24.27,
+      "air_humidity": 43.71,
+      "mood": 5.01,
+      "health": 72.21,
+      "toxicity": 58.67
+    },
+    {
+      "time": "2026-12-06T19:08:00+00:00",
+      "soil_moisture": 25.24,
+      "light": 3661.6,
+      "air_temperature": 24.31,
+      "air_humidity": 44.57,
+      "mood": 3.76,
+      "health": 71.87,
+      "toxicity": 58.58
+    },
+    {
+      "time": "2026-12-06T19:10:00+00:00",
+      "soil_moisture": 25.15,
+      "light": 3844.3,
+      "air_temperature": 23.94,
+      "air_humidity": 45.62,
+      "mood": 8.69,
+      "health": 71.56,
+      "toxicity": 58.5
+    },
+    {
+      "time": "2026-12-06T19:12:00+00:00",
+      "soil_moisture": 25.06,
+      "light": 3673.8,
+      "air_temperature": 24.15,
+      "air_humidity": 44.68,
+      "mood": 6.52,
+      "health": 71.24,
+      "toxicity": 58.42
+    },
+    {
+      "time": "2026-12-06T19:14:00+00:00",
+      "soil_moisture": 24.97,
+      "light": 3699.1,
+      "air_temperature": 23.95,
+      "air_humidity": 44.54,
+      "mood": 4.89,
+      "health": 70.9,
+      "toxicity": 58.33
+    },
+    {
+      "time": "2026-12-06T19:16:00+00:00",
+      "soil_moisture": 24.88,
+      "light": 3288.5,
+      "air_temperature": 24.21,
+      "air_humidity": 44.1,
+      "mood": 3.67,
+      "health": 70.56,
+      "toxicity": 58.25
+    },
+    {
+      "time": "2026-12-06T19:18:00+00:00",
+      "soil_moisture": 24.78,
+      "light": 3252.0,
+      "air_temperature": 23.88,
+      "air_humidity": 44.99,
+      "mood": 2.75,
+      "health": 70.21,
+      "toxicity": 58.17
+    },
+    {
+      "time": "2026-12-06T19:20:00+00:00",
+      "soil_moisture": 24.69,
+      "light": 3136.0,
+      "air_temperature": 23.97,
+      "air_humidity": 44.68,
+      "mood": 2.06,
+      "health": 69.86,
+      "toxicity": 58.08
+    },
+    {
+      "time": "2026-12-06T19:22:00+00:00",
+      "soil_moisture": 24.6,
+      "light": 3133.5,
+      "air_temperature": 23.86,
+      "air_humidity": 45.32,
+      "mood": 1.55,
+      "health": 69.5,
+      "toxicity": 58.0
+    },
+    {
+      "time": "2026-12-06T19:24:00+00:00",
+      "soil_moisture": 24.51,
+      "light": 3055.5,
+      "air_temperature": 24.01,
+      "air_humidity": 45.12,
+      "mood": 1.16,
+      "health": 69.14,
+      "toxicity": 57.92
+    },
+    {
+      "time": "2026-12-06T19:26:00+00:00",
+      "soil_moisture": 24.42,
+      "light": 3062.6,
+      "air_temperature": 23.66,
+      "air_humidity": 45.43,
+      "mood": 0.87,
+      "health": 68.78,
+      "toxicity": 57.83
+    },
+    {
+      "time": "2026-12-06T19:28:00+00:00",
+      "soil_moisture": 24.33,
+      "light": 2837.2,
+      "air_temperature": 24.09,
+      "air_humidity": 43.85,
+      "mood": 0.65,
+      "health": 68.42,
+      "toxicity": 57.75
+    },
+    {
+      "time": "2026-12-06T19:30:00+00:00",
+      "soil_moisture": 24.24,
+      "light": 2757.8,
+      "air_temperature": 23.92,
+      "air_humidity": 44.97,
+      "mood": 0.49,
+      "health": 68.06,
+      "toxicity": 57.67
+    },
+    {
+      "time": "2026-12-06T19:32:00+00:00",
+      "soil_moisture": 24.15,
+      "light": 2873.3,
+      "air_temperature": 23.89,
+      "air_humidity": 45.82,
+      "mood": 0.37,
+      "health": 67.69,
+      "toxicity": 57.58
+    },
+    {
+      "time": "2026-12-06T19:34:00+00:00",
+      "soil_moisture": 24.06,
+      "light": 2489.2,
+      "air_temperature": 23.68,
+      "air_humidity": 46.44,
+      "mood": 0.28,
+      "health": 67.33,
+      "toxicity": 57.5
+    },
+    {
+      "time": "2026-12-06T19:36:00+00:00",
+      "soil_moisture": 23.97,
+      "light": 2628.0,
+      "air_temperature": 24.01,
+      "air_humidity": 45.05,
+      "mood": 0.21,
+      "health": 66.96,
+      "toxicity": 57.42
+    },
+    {
+      "time": "2026-12-06T19:38:00+00:00",
+      "soil_moisture": 23.88,
+      "light": 2544.4,
+      "air_temperature": 23.75,
+      "air_humidity": 46.13,
+      "mood": 0.15,
+      "health": 66.6,
+      "toxicity": 57.33
+    },
+    {
+      "time": "2026-12-06T19:40:00+00:00",
+      "soil_moisture": 23.79,
+      "light": 2332.9,
+      "air_temperature": 24.07,
+      "air_humidity": 44.91,
+      "mood": 0.12,
+      "health": 66.23,
+      "toxicity": 57.25
+    },
+    {
+      "time": "2026-12-06T19:42:00+00:00",
+      "soil_moisture": 23.7,
+      "light": 2070.4,
+      "air_temperature": 23.72,
+      "air_humidity": 46.3,
+      "mood": 0.09,
+      "health": 65.86,
+      "toxicity": 57.17
+    },
+    {
+      "time": "2026-12-06T19:44:00+00:00",
+      "soil_moisture": 23.61,
+      "light": 2201.2,
+      "air_temperature": 23.84,
+      "air_humidity": 45.5,
+      "mood": 0.07,
+      "health": 65.5,
+      "toxicity": 57.08
+    },
+    {
+      "time": "2026-12-06T19:46:00+00:00",
+      "soil_moisture": 23.52,
+      "light": 2077.0,
+      "air_temperature": 23.81,
+      "air_humidity": 45.48,
+      "mood": 0.05,
+      "health": 65.13,
+      "toxicity": 57.0
+    },
+    {
+      "time": "2026-12-06T19:48:00+00:00",
+      "soil_moisture": 23.42,
+      "light": 2055.7,
+      "air_temperature": 24.11,
+      "air_humidity": 44.79,
+      "mood": 0.04,
+      "health": 64.77,
+      "toxicity": 56.92
+    },
+    {
+      "time": "2026-12-06T19:50:00+00:00",
+      "soil_moisture": 23.33,
+      "light": 2174.3,
+      "air_temperature": 24.14,
+      "air_humidity": 45.72,
+      "mood": 0.03,
+      "health": 64.4,
+      "toxicity": 56.83
+    },
+    {
+      "time": "2026-12-06T19:52:00+00:00",
+      "soil_moisture": 23.24,
+      "light": 1986.4,
+      "air_temperature": 23.88,
+      "air_humidity": 45.35,
+      "mood": 0.08,
+      "health": 64.03,
+      "toxicity": 56.75
+    },
+    {
+      "time": "2026-12-06T19:54:00+00:00",
+      "soil_moisture": 23.15,
+      "light": 1752.1,
+      "air_temperature": 23.74,
+      "air_humidity": 45.53,
+      "mood": 0.15,
+      "health": 63.67,
+      "toxicity": 56.67
+    },
+    {
+      "time": "2026-12-06T19:56:00+00:00",
+      "soil_moisture": 23.06,
+      "light": 1602.6,
+      "air_temperature": 24.09,
+      "air_humidity": 45.13,
+      "mood": 0.11,
+      "health": 63.3,
+      "toxicity": 56.58
+    },
+    {
+      "time": "2026-12-06T19:58:00+00:00",
+      "soil_moisture": 22.97,
+      "light": 1536.2,
+      "air_temperature": 23.54,
+      "air_humidity": 45.97,
+      "mood": 0.21,
+      "health": 62.94,
+      "toxicity": 56.5
+    },
+    {
+      "time": "2026-12-06T20:00:00+00:00",
+      "soil_moisture": 22.88,
+      "light": 0.0,
+      "air_temperature": 23.66,
+      "air_humidity": 45.07,
+      "mood": 4.47,
+      "health": 62.6,
+      "toxicity": 56.42
+    },
+    {
+      "time": "2026-12-06T20:02:00+00:00",
+      "soil_moisture": 22.79,
+      "light": 0.0,
+      "air_temperature": 23.5,
+      "air_humidity": 46.44,
+      "mood": 7.68,
+      "health": 62.28,
+      "toxicity": 56.33
+    },
+    {
+      "time": "2026-12-06T20:04:00+00:00",
+      "soil_moisture": 22.7,
+      "light": 0.0,
+      "air_temperature": 23.85,
+      "air_humidity": 46.88,
+      "mood": 10.12,
+      "health": 61.98,
+      "toxicity": 56.25
+    },
+    {
+      "time": "2026-12-06T20:06:00+00:00",
+      "soil_moisture": 22.61,
+      "light": 0.0,
+      "air_temperature": 23.88,
+      "air_humidity": 45.19,
+      "mood": 11.96,
+      "health": 61.7,
+      "toxicity": 56.17
+    },
+    {
+      "time": "2026-12-06T20:08:00+00:00",
+      "soil_moisture": 22.52,
+      "light": 0.0,
+      "air_temperature": 24.12,
+      "air_humidity": 44.82,
+      "mood": 8.97,
+      "health": 61.39,
+      "toxicity": 56.08
+    },
+    {
+      "time": "2026-12-06T20:10:00+00:00",
+      "soil_moisture": 22.43,
+      "light": 0.0,
+      "air_temperature": 23.95,
+      "air_humidity": 44.9,
+      "mood": 11.15,
+      "health": 61.1,
+      "toxicity": 56.0
+    },
+    {
+      "time": "2026-12-06T20:12:00+00:00",
+      "soil_moisture": 22.34,
+      "light": 0.0,
+      "air_temperature": 23.85,
+      "air_humidity": 46.23,
+      "mood": 12.8,
+      "health": 60.82,
+      "toxicity": 55.92
+    },
+    {
+      "time": "2026-12-06T20:14:00+00:00",
+      "soil_moisture": 22.25,
+      "light": 0.0,
+      "air_temperature": 24.11,
+      "air_humidity": 45.79,
+      "mood": 9.6,
+      "health": 60.51,
+      "toxicity": 55.83
+    },
+    {
+      "time": "2026-12-06T20:16:00+00:00",
+      "soil_moisture": 22.15,
+      "light": 0.0,
+      "air_temperature": 23.93,
+      "air_humidity": 45.18,
+      "mood": 11.68,
+      "health": 60.23,
+      "toxicity": 55.75
+    },
+    {
+      "time": "2026-12-06T20:18:00+00:00",
+      "soil_moisture": 22.06,
+      "light": 0.0,
+      "air_temperature": 23.87,
+      "air_humidity": 45.87,
+      "mood": 13.26,
+      "health": 59.95,
+      "toxicity": 55.67
+    },
+    {
+      "time": "2026-12-06T20:20:00+00:00",
+      "soil_moisture": 21.97,
+      "light": 0.0,
+      "air_temperature": 23.81,
+      "air_humidity": 45.75,
+      "mood": 14.46,
+      "health": 59.68,
+      "toxicity": 55.58
+    },
+    {
+      "time": "2026-12-06T20:22:00+00:00",
+      "soil_moisture": 21.88,
+      "light": 0.0,
+      "air_temperature": 24.2,
+      "air_humidity": 45.4,
+      "mood": 10.85,
+      "health": 59.38,
+      "toxicity": 55.5
+    },
+    {
+      "time": "2026-12-06T20:24:00+00:00",
+      "soil_moisture": 21.79,
+      "light": 0.0,
+      "air_temperature": 23.92,
+      "air_humidity": 45.83,
+      "mood": 12.7,
+      "health": 59.1,
+      "toxicity": 55.42
+    },
+    {
+      "time": "2026-12-06T20:26:00+00:00",
+      "soil_moisture": 21.7,
+      "light": 0.0,
+      "air_temperature": 23.97,
+      "air_humidity": 44.61,
+      "mood": 14.11,
+      "health": 58.83,
+      "toxicity": 55.33
+    },
+    {
+      "time": "2026-12-06T20:28:00+00:00",
+      "soil_moisture": 21.61,
+      "light": 0.0,
+      "air_temperature": 23.9,
+      "air_humidity": 45.91,
+      "mood": 15.18,
+      "health": 58.56,
+      "toxicity": 55.25
+    },
+    {
+      "time": "2026-12-06T20:30:00+00:00",
+      "soil_moisture": 21.51,
+      "light": 0.0,
+      "air_temperature": 24.37,
+      "air_humidity": 43.84,
+      "mood": 11.39,
+      "health": 58.27,
+      "toxicity": 55.17
+    },
+    {
+      "time": "2026-12-06T20:32:00+00:00",
+      "soil_moisture": 21.42,
+      "light": 0.0,
+      "air_temperature": 24.03,
+      "air_humidity": 44.74,
+      "mood": 8.54,
+      "health": 57.96,
+      "toxicity": 55.08
+    },
+    {
+      "time": "2026-12-06T20:34:00+00:00",
+      "soil_moisture": 21.32,
+      "light": 0.0,
+      "air_temperature": 24.54,
+      "air_humidity": 44.42,
+      "mood": 6.41,
+      "health": 57.64,
+      "toxicity": 55.0
+    },
+    {
+      "time": "2026-12-06T20:36:00+00:00",
+      "soil_moisture": 21.23,
+      "light": 0.0,
+      "air_temperature": 24.1,
+      "air_humidity": 43.71,
+      "mood": 4.8,
+      "health": 57.3,
+      "toxicity": 54.92
+    },
+    {
+      "time": "2026-12-06T20:38:00+00:00",
+      "soil_moisture": 21.14,
+      "light": 0.0,
+      "air_temperature": 24.1,
+      "air_humidity": 45.49,
+      "mood": 3.6,
+      "health": 56.96,
+      "toxicity": 54.83
+    },
+    {
+      "time": "2026-12-06T20:40:00+00:00",
+      "soil_moisture": 21.04,
+      "light": 0.0,
+      "air_temperature": 24.5,
+      "air_humidity": 43.74,
+      "mood": 2.7,
+      "health": 56.61,
+      "toxicity": 54.75
+    },
+    {
+      "time": "2026-12-06T20:42:00+00:00",
+      "soil_moisture": 20.95,
+      "light": 0.0,
+      "air_temperature": 24.14,
+      "air_humidity": 44.39,
+      "mood": 2.03,
+      "health": 56.26,
+      "toxicity": 54.67
+    },
+    {
+      "time": "2026-12-06T20:44:00+00:00",
+      "soil_moisture": 20.86,
+      "light": 0.0,
+      "air_temperature": 23.98,
+      "air_humidity": 45.6,
+      "mood": 6.29,
+      "health": 55.93,
+      "toxicity": 54.58
+    },
+    {
+      "time": "2026-12-06T20:46:00+00:00",
+      "soil_moisture": 20.77,
+      "light": 0.0,
+      "air_temperature": 24.12,
+      "air_humidity": 45.38,
+      "mood": 4.72,
+      "health": 55.6,
+      "toxicity": 54.5
+    },
+    {
+      "time": "2026-12-06T20:48:00+00:00",
+      "soil_moisture": 20.67,
+      "light": 0.0,
+      "air_temperature": 24.04,
+      "air_humidity": 44.14,
+      "mood": 3.54,
+      "health": 55.26,
+      "toxicity": 54.42
+    },
+    {
+      "time": "2026-12-06T20:50:00+00:00",
+      "soil_moisture": 20.58,
+      "light": 0.0,
+      "air_temperature": 24.36,
+      "air_humidity": 43.74,
+      "mood": 2.65,
+      "health": 54.91,
+      "toxicity": 54.33
+    },
+    {
+      "time": "2026-12-06T20:52:00+00:00",
+      "soil_moisture": 20.48,
+      "light": 0.0,
+      "air_temperature": 24.46,
+      "air_humidity": 44.0,
+      "mood": 1.99,
+      "health": 54.55,
+      "toxicity": 54.25
+    },
+    {
+      "time": "2026-12-06T20:54:00+00:00",
+      "soil_moisture": 20.39,
+      "light": 0.0,
+      "air_temperature": 24.18,
+      "air_humidity": 44.97,
+      "mood": 1.49,
+      "health": 54.2,
+      "toxicity": 54.17
+    },
+    {
+      "time": "2026-12-06T20:56:00+00:00",
+      "soil_moisture": 20.3,
+      "light": 0.0,
+      "air_temperature": 24.51,
+      "air_humidity": 42.74,
+      "mood": 1.12,
+      "health": 53.84,
+      "toxicity": 54.08
+    },
+    {
+      "time": "2026-12-06T20:58:00+00:00",
+      "soil_moisture": 20.2,
+      "light": 0.0,
+      "air_temperature": 24.67,
+      "air_humidity": 43.82,
+      "mood": 0.84,
+      "health": 53.48,
+      "toxicity": 54.0
+    },
+    {
+      "time": "2026-12-06T21:00:00+00:00",
+      "soil_moisture": 20.1,
+      "light": 0.0,
+      "air_temperature": 24.53,
+      "air_humidity": 42.71,
+      "mood": 0.63,
+      "health": 53.11,
+      "toxicity": 53.92
+    },
+    {
+      "time": "2026-12-06T21:02:00+00:00",
+      "soil_moisture": 20.01,
+      "light": 0.0,
+      "air_temperature": 24.33,
+      "air_humidity": 44.06,
+      "mood": 0.47,
+      "health": 52.75,
+      "toxicity": 53.83
+    },
+    {
+      "time": "2026-12-06T21:04:00+00:00",
+      "soil_moisture": 19.91,
+      "light": 0.0,
+      "air_temperature": 24.62,
+      "air_humidity": 42.76,
+      "mood": 0.35,
+      "health": 52.39,
+      "toxicity": 53.75
+    },
+    {
+      "time": "2026-12-06T21:06:00+00:00",
+      "soil_moisture": 19.82,
+      "light": 0.0,
+      "air_temperature": 24.35,
+      "air_humidity": 43.02,
+      "mood": 0.27,
+      "health": 52.02,
+      "toxicity": 53.67
+    },
+    {
+      "time": "2026-12-06T21:08:00+00:00",
+      "soil_moisture": 19.72,
+      "light": 0.0,
+      "air_temperature": 24.46,
+      "air_humidity": 44.19,
+      "mood": 0.2,
+      "health": 51.66,
+      "toxicity": 53.58
+    },
+    {
+      "time": "2026-12-06T21:10:00+00:00",
+      "soil_moisture": 19.63,
+      "light": 0.0,
+      "air_temperature": 24.27,
+      "air_humidity": 44.06,
+      "mood": 0.15,
+      "health": 51.29,
+      "toxicity": 53.5
+    },
+    {
+      "time": "2026-12-06T21:12:00+00:00",
+      "soil_moisture": 19.53,
+      "light": 0.0,
+      "air_temperature": 24.62,
+      "air_humidity": 44.59,
+      "mood": 0.11,
+      "health": 50.92,
+      "toxicity": 53.42
+    },
+    {
+      "time": "2026-12-06T21:14:00+00:00",
+      "soil_moisture": 19.43,
+      "light": 0.0,
+      "air_temperature": 24.66,
+      "air_humidity": 43.37,
+      "mood": 0.08,
+      "health": 50.56,
+      "toxicity": 53.33
+    },
+    {
+      "time": "2026-12-06T21:16:00+00:00",
+      "soil_moisture": 19.34,
+      "light": 0.0,
+      "air_temperature": 24.4,
+      "air_humidity": 43.55,
+      "mood": 0.06,
+      "health": 50.19,
+      "toxicity": 53.25
+    },
+    {
+      "time": "2026-12-06T21:18:00+00:00",
+      "soil_moisture": 19.24,
+      "light": 0.0,
+      "air_temperature": 24.5,
+      "air_humidity": 43.99,
+      "mood": 0.05,
+      "health": 49.83,
+      "toxicity": 53.17
+    },
+    {
+      "time": "2026-12-06T21:20:00+00:00",
+      "soil_moisture": 19.15,
+      "light": 0.0,
+      "air_temperature": 24.61,
+      "air_humidity": 44.65,
+      "mood": 0.04,
+      "health": 49.46,
+      "toxicity": 53.08
+    },
+    {
+      "time": "2026-12-06T21:22:00+00:00",
+      "soil_moisture": 19.05,
+      "light": 0.0,
+      "air_temperature": 24.68,
+      "air_humidity": 42.85,
+      "mood": 0.03,
+      "health": 49.09,
+      "toxicity": 53.0
+    },
+    {
+      "time": "2026-12-06T21:24:00+00:00",
+      "soil_moisture": 18.95,
+      "light": 0.0,
+      "air_temperature": 24.89,
+      "air_humidity": 43.61,
+      "mood": 0.02,
+      "health": 48.73,
+      "toxicity": 52.92
+    },
+    {
+      "time": "2026-12-06T21:26:00+00:00",
+      "soil_moisture": 18.85,
+      "light": 0.0,
+      "air_temperature": 24.7,
+      "air_humidity": 43.04,
+      "mood": 0.01,
+      "health": 48.36,
+      "toxicity": 52.83
+    },
+    {
+      "time": "2026-12-06T21:28:00+00:00",
+      "soil_moisture": 18.76,
+      "light": 0.0,
+      "air_temperature": 24.42,
+      "air_humidity": 43.46,
+      "mood": 0.01,
+      "health": 47.99,
+      "toxicity": 52.75
+    },
+    {
+      "time": "2026-12-06T21:30:00+00:00",
+      "soil_moisture": 18.66,
+      "light": 0.0,
+      "air_temperature": 24.86,
+      "air_humidity": 42.63,
+      "mood": 0.01,
+      "health": 47.63,
+      "toxicity": 52.67
+    },
+    {
+      "time": "2026-12-06T21:32:00+00:00",
+      "soil_moisture": 18.56,
+      "light": 0.0,
+      "air_temperature": 24.54,
+      "air_humidity": 43.92,
+      "mood": 0.01,
+      "health": 47.26,
+      "toxicity": 52.58
+    },
+    {
+      "time": "2026-12-06T21:34:00+00:00",
+      "soil_moisture": 18.46,
+      "light": 0.0,
+      "air_temperature": 24.8,
+      "air_humidity": 43.61,
+      "mood": 0.0,
+      "health": 46.89,
+      "toxicity": 52.5
+    },
+    {
+      "time": "2026-12-06T21:36:00+00:00",
+      "soil_moisture": 18.36,
+      "light": 0.0,
+      "air_temperature": 24.88,
+      "air_humidity": 43.91,
+      "mood": 0.0,
+      "health": 46.53,
+      "toxicity": 52.42
+    },
+    {
+      "time": "2026-12-06T21:38:00+00:00",
+      "soil_moisture": 18.27,
+      "light": 0.0,
+      "air_temperature": 24.67,
+      "air_humidity": 44.1,
+      "mood": 0.0,
+      "health": 46.16,
+      "toxicity": 52.33
+    },
+    {
+      "time": "2026-12-06T21:40:00+00:00",
+      "soil_moisture": 18.17,
+      "light": 0.0,
+      "air_temperature": 24.67,
+      "air_humidity": 43.94,
+      "mood": 0.0,
+      "health": 45.79,
+      "toxicity": 52.25
+    },
+    {
+      "time": "2026-12-06T21:42:00+00:00",
+      "soil_moisture": 18.07,
+      "light": 0.0,
+      "air_temperature": 24.87,
+      "air_humidity": 43.24,
+      "mood": 0.0,
+      "health": 45.43,
+      "toxicity": 52.17
+    },
+    {
+      "time": "2026-12-06T21:44:00+00:00",
+      "soil_moisture": 17.97,
+      "light": 0.0,
+      "air_temperature": 25.01,
+      "air_humidity": 42.78,
+      "mood": 0.0,
+      "health": 45.06,
+      "toxicity": 52.08
+    },
+    {
+      "time": "2026-12-06T21:46:00+00:00",
+      "soil_moisture": 17.87,
+      "light": 0.0,
+      "air_temperature": 25.05,
+      "air_humidity": 43.22,
+      "mood": 0.0,
+      "health": 44.69,
+      "toxicity": 52.0
+    },
+    {
+      "time": "2026-12-06T21:48:00+00:00",
+      "soil_moisture": 17.77,
+      "light": 0.0,
+      "air_temperature": 24.92,
+      "air_humidity": 42.64,
+      "mood": 0.0,
+      "health": 44.33,
+      "toxicity": 51.92
+    },
+    {
+      "time": "2026-12-06T21:50:00+00:00",
+      "soil_moisture": 17.67,
+      "light": 0.0,
+      "air_temperature": 24.81,
+      "air_humidity": 42.91,
+      "mood": 0.0,
+      "health": 43.96,
+      "toxicity": 51.83
+    },
+    {
+      "time": "2026-12-06T21:52:00+00:00",
+      "soil_moisture": 17.57,
+      "light": 0.0,
+      "air_temperature": 24.91,
+      "air_humidity": 42.98,
+      "mood": 0.0,
+      "health": 43.59,
+      "toxicity": 51.75
+    },
+    {
+      "time": "2026-12-06T21:54:00+00:00",
+      "soil_moisture": 17.47,
+      "light": 0.0,
+      "air_temperature": 25.41,
+      "air_humidity": 42.29,
+      "mood": 0.0,
+      "health": 43.23,
+      "toxicity": 51.67
+    },
+    {
+      "time": "2026-12-06T21:56:00+00:00",
+      "soil_moisture": 17.37,
+      "light": 0.0,
+      "air_temperature": 25.1,
+      "air_humidity": 42.07,
+      "mood": 0.0,
+      "health": 42.86,
+      "toxicity": 51.58
+    },
+    {
+      "time": "2026-12-06T21:58:00+00:00",
+      "soil_moisture": 17.27,
+      "light": 0.0,
+      "air_temperature": 24.89,
+      "air_humidity": 42.84,
+      "mood": 0.0,
+      "health": 42.49,
+      "toxicity": 51.5
+    },
+    {
+      "time": "2026-12-06T22:00:00+00:00",
+      "soil_moisture": 17.17,
+      "light": 0.0,
+      "air_temperature": 25.05,
+      "air_humidity": 42.07,
+      "mood": 0.0,
+      "health": 42.13,
+      "toxicity": 51.42
+    },
+    {
+      "time": "2026-12-06T22:02:00+00:00",
+      "soil_moisture": 17.07,
+      "light": 0.0,
+      "air_temperature": 25.28,
+      "air_humidity": 41.84,
+      "mood": 0.0,
+      "health": 41.76,
+      "toxicity": 51.33
+    },
+    {
+      "time": "2026-12-06T22:04:00+00:00",
+      "soil_moisture": 16.97,
+      "light": 0.0,
+      "air_temperature": 25.22,
+      "air_humidity": 40.91,
+      "mood": 0.0,
+      "health": 41.39,
+      "toxicity": 51.25
+    },
+    {
+      "time": "2026-12-06T22:06:00+00:00",
+      "soil_moisture": 16.86,
+      "light": 0.0,
+      "air_temperature": 25.08,
+      "air_humidity": 42.79,
+      "mood": 0.0,
+      "health": 41.03,
+      "toxicity": 51.17
+    },
+    {
+      "time": "2026-12-06T22:08:00+00:00",
+      "soil_moisture": 16.76,
+      "light": 0.0,
+      "air_temperature": 25.13,
+      "air_humidity": 42.88,
+      "mood": 0.0,
+      "health": 40.66,
+      "toxicity": 51.08
+    },
+    {
+      "time": "2026-12-06T22:10:00+00:00",
+      "soil_moisture": 16.66,
+      "light": 0.0,
+      "air_temperature": 25.16,
+      "air_humidity": 42.54,
+      "mood": 0.0,
+      "health": 40.29,
+      "toxicity": 51.0
+    },
+    {
+      "time": "2026-12-06T22:12:00+00:00",
+      "soil_moisture": 16.56,
+      "light": 0.0,
+      "air_temperature": 24.86,
+      "air_humidity": 42.69,
+      "mood": 0.0,
+      "health": 39.93,
+      "toxicity": 50.92
+    },
+    {
+      "time": "2026-12-06T22:14:00+00:00",
+      "soil_moisture": 16.46,
+      "light": 0.0,
+      "air_temperature": 24.81,
+      "air_humidity": 43.6,
+      "mood": 0.0,
+      "health": 39.56,
+      "toxicity": 50.83
+    },
+    {
+      "time": "2026-12-06T22:16:00+00:00",
+      "soil_moisture": 16.36,
+      "light": 0.0,
+      "air_temperature": 25.23,
+      "air_humidity": 42.19,
+      "mood": 0.0,
+      "health": 39.19,
+      "toxicity": 50.75
+    },
+    {
+      "time": "2026-12-06T22:18:00+00:00",
+      "soil_moisture": 16.26,
+      "light": 0.0,
+      "air_temperature": 25.08,
+      "air_humidity": 42.28,
+      "mood": 0.0,
+      "health": 38.83,
+      "toxicity": 50.67
+    },
+    {
+      "time": "2026-12-06T22:20:00+00:00",
+      "soil_moisture": 16.16,
+      "light": 0.0,
+      "air_temperature": 25.5,
+      "air_humidity": 42.75,
+      "mood": 0.0,
+      "health": 38.46,
+      "toxicity": 50.58
+    },
+    {
+      "time": "2026-12-06T22:22:00+00:00",
+      "soil_moisture": 16.06,
+      "light": 0.0,
+      "air_temperature": 25.23,
+      "air_humidity": 43.06,
+      "mood": 0.0,
+      "health": 38.09,
+      "toxicity": 50.5
+    },
+    {
+      "time": "2026-12-06T22:24:00+00:00",
+      "soil_moisture": 15.96,
+      "light": 0.0,
+      "air_temperature": 25.02,
+      "air_humidity": 41.59,
+      "mood": 0.0,
+      "health": 37.73,
+      "toxicity": 50.42
+    },
+    {
+      "time": "2026-12-06T22:26:00+00:00",
+      "soil_moisture": 15.85,
+      "light": 0.0,
+      "air_temperature": 25.21,
+      "air_humidity": 41.82,
+      "mood": 0.0,
+      "health": 37.36,
+      "toxicity": 50.33
+    },
+    {
+      "time": "2026-12-06T22:28:00+00:00",
+      "soil_moisture": 15.75,
+      "light": 0.0,
+      "air_temperature": 25.22,
+      "air_humidity": 42.44,
+      "mood": 0.0,
+      "health": 36.99,
+      "toxicity": 50.25
+    },
+    {
+      "time": "2026-12-06T22:30:00+00:00",
+      "soil_moisture": 15.65,
+      "light": 0.0,
+      "air_temperature": 25.77,
+      "air_humidity": 40.7,
+      "mood": 0.0,
+      "health": 36.63,
+      "toxicity": 50.17
+    },
+    {
+      "time": "2026-12-06T22:32:00+00:00",
+      "soil_moisture": 15.54,
+      "light": 0.0,
+      "air_temperature": 25.35,
+      "air_humidity": 42.2,
+      "mood": 0.0,
+      "health": 36.26,
+      "toxicity": 50.08
+    },
+    {
+      "time": "2026-12-06T22:34:00+00:00",
+      "soil_moisture": 15.44,
+      "light": 0.0,
+      "air_temperature": 25.35,
+      "air_humidity": 42.58,
+      "mood": 0.0,
+      "health": 35.89,
+      "toxicity": 50.0
+    },
+    {
+      "time": "2026-12-06T22:36:00+00:00",
+      "soil_moisture": 15.33,
+      "light": 0.0,
+      "air_temperature": 25.65,
+      "air_humidity": 40.63,
+      "mood": 0.0,
+      "health": 35.53,
+      "toxicity": 49.92
+    },
+    {
+      "time": "2026-12-06T22:38:00+00:00",
+      "soil_moisture": 15.23,
+      "light": 0.0,
+      "air_temperature": 25.42,
+      "air_humidity": 41.71,
+      "mood": 0.0,
+      "health": 35.16,
+      "toxicity": 49.83
+    },
+    {
+      "time": "2026-12-06T22:40:00+00:00",
+      "soil_moisture": 15.13,
+      "light": 0.0,
+      "air_temperature": 25.47,
+      "air_humidity": 40.84,
+      "mood": 0.0,
+      "health": 34.79,
+      "toxicity": 49.75
+    },
+    {
+      "time": "2026-12-06T22:42:00+00:00",
+      "soil_moisture": 15.03,
+      "light": 0.0,
+      "air_temperature": 25.18,
+      "air_humidity": 41.02,
+      "mood": 0.0,
+      "health": 34.43,
+      "toxicity": 49.67
+    },
+    {
+      "time": "2026-12-06T22:44:00+00:00",
+      "soil_moisture": 14.92,
+      "light": 0.0,
+      "air_temperature": 25.54,
+      "air_humidity": 41.73,
+      "mood": 0.0,
+      "health": 34.06,
+      "toxicity": 49.58
+    },
+    {
+      "time": "2026-12-06T22:46:00+00:00",
+      "soil_moisture": 14.82,
+      "light": 0.0,
+      "air_temperature": 25.49,
+      "air_humidity": 40.3,
+      "mood": 0.0,
+      "health": 33.69,
+      "toxicity": 49.5
+    },
+    {
+      "time": "2026-12-06T22:48:00+00:00",
+      "soil_moisture": 14.71,
+      "light": 0.0,
+      "air_temperature": 25.44,
+      "air_humidity": 41.37,
+      "mood": 0.0,
+      "health": 33.33,
+      "toxicity": 49.42
+    },
+    {
+      "time": "2026-12-06T22:50:00+00:00",
+      "soil_moisture": 14.61,
+      "light": 0.0,
+      "air_temperature": 25.31,
+      "air_humidity": 41.57,
+      "mood": 0.0,
+      "health": 32.96,
+      "toxicity": 49.33
+    },
+    {
+      "time": "2026-12-06T22:52:00+00:00",
+      "soil_moisture": 14.51,
+      "light": 0.0,
+      "air_temperature": 25.64,
+      "air_humidity": 41.71,
+      "mood": 0.0,
+      "health": 32.59,
+      "toxicity": 49.25
+    },
+    {
+      "time": "2026-12-06T22:54:00+00:00",
+      "soil_moisture": 14.4,
+      "light": 0.0,
+      "air_temperature": 25.56,
+      "air_humidity": 41.88,
+      "mood": 0.0,
+      "health": 32.23,
+      "toxicity": 49.17
+    },
+    {
+      "time": "2026-12-06T22:56:00+00:00",
+      "soil_moisture": 14.3,
+      "light": 0.0,
+      "air_temperature": 25.49,
+      "air_humidity": 41.77,
+      "mood": 0.0,
+      "health": 31.86,
+      "toxicity": 49.08
+    },
+    {
+      "time": "2026-12-06T22:58:00+00:00",
+      "soil_moisture": 14.19,
+      "light": 0.0,
+      "air_temperature": 25.61,
+      "air_humidity": 41.8,
+      "mood": 0.0,
+      "health": 31.49,
+      "toxicity": 49.0
+    },
+    {
+      "time": "2026-12-06T23:00:00+00:00",
+      "soil_moisture": 14.09,
+      "light": 0.0,
+      "air_temperature": 25.61,
+      "air_humidity": 41.37,
+      "mood": 0.0,
+      "health": 31.13,
+      "toxicity": 48.92
+    },
+    {
+      "time": "2026-12-06T23:02:00+00:00",
+      "soil_moisture": 13.98,
+      "light": 0.0,
+      "air_temperature": 25.62,
+      "air_humidity": 41.05,
+      "mood": 0.0,
+      "health": 30.76,
+      "toxicity": 48.83
+    },
+    {
+      "time": "2026-12-06T23:04:00+00:00",
+      "soil_moisture": 13.87,
+      "light": 0.0,
+      "air_temperature": 26.0,
+      "air_humidity": 40.92,
+      "mood": 0.0,
+      "health": 30.39,
+      "toxicity": 48.75
+    },
+    {
+      "time": "2026-12-06T23:06:00+00:00",
+      "soil_moisture": 13.77,
+      "light": 0.0,
+      "air_temperature": 25.74,
+      "air_humidity": 42.54,
+      "mood": 0.0,
+      "health": 30.03,
+      "toxicity": 48.67
+    },
+    {
+      "time": "2026-12-06T23:08:00+00:00",
+      "soil_moisture": 13.66,
+      "light": 0.0,
+      "air_temperature": 25.91,
+      "air_humidity": 39.86,
+      "mood": 0.0,
+      "health": 29.66,
+      "toxicity": 48.58
+    },
+    {
+      "time": "2026-12-06T23:10:00+00:00",
+      "soil_moisture": 13.55,
+      "light": 0.0,
+      "air_temperature": 25.82,
+      "air_humidity": 41.49,
+      "mood": 0.0,
+      "health": 29.29,
+      "toxicity": 48.5
+    },
+    {
+      "time": "2026-12-06T23:12:00+00:00",
+      "soil_moisture": 13.44,
+      "light": 0.0,
+      "air_temperature": 26.02,
+      "air_humidity": 41.34,
+      "mood": 0.0,
+      "health": 28.93,
+      "toxicity": 48.42
+    },
+    {
+      "time": "2026-12-06T23:14:00+00:00",
+      "soil_moisture": 13.34,
+      "light": 0.0,
+      "air_temperature": 25.88,
+      "air_humidity": 40.17,
+      "mood": 0.0,
+      "health": 28.56,
+      "toxicity": 48.33
+    },
+    {
+      "time": "2026-12-06T23:16:00+00:00",
+      "soil_moisture": 13.23,
+      "light": 0.0,
+      "air_temperature": 25.65,
+      "air_humidity": 41.53,
+      "mood": 0.0,
+      "health": 28.19,
+      "toxicity": 48.25
+    },
+    {
+      "time": "2026-12-06T23:18:00+00:00",
+      "soil_moisture": 13.12,
+      "light": 0.0,
+      "air_temperature": 25.88,
+      "air_humidity": 40.26,
+      "mood": 0.0,
+      "health": 27.83,
+      "toxicity": 48.17
+    },
+    {
+      "time": "2026-12-06T23:20:00+00:00",
+      "soil_moisture": 13.02,
+      "light": 0.0,
+      "air_temperature": 25.76,
+      "air_humidity": 40.88,
+      "mood": 0.0,
+      "health": 27.46,
+      "toxicity": 48.08
+    },
+    {
+      "time": "2026-12-06T23:22:00+00:00",
+      "soil_moisture": 12.91,
+      "light": 0.0,
+      "air_temperature": 25.85,
+      "air_humidity": 41.13,
+      "mood": 0.0,
+      "health": 27.09,
+      "toxicity": 48.0
+    },
+    {
+      "time": "2026-12-06T23:24:00+00:00",
+      "soil_moisture": 12.8,
+      "light": 0.0,
+      "air_temperature": 25.82,
+      "air_humidity": 40.26,
+      "mood": 0.0,
+      "health": 26.73,
+      "toxicity": 47.92
+    },
+    {
+      "time": "2026-12-06T23:26:00+00:00",
+      "soil_moisture": 12.7,
+      "light": 0.0,
+      "air_temperature": 26.07,
+      "air_humidity": 41.41,
+      "mood": 0.0,
+      "health": 26.36,
+      "toxicity": 47.83
+    },
+    {
+      "time": "2026-12-06T23:28:00+00:00",
+      "soil_moisture": 12.59,
+      "light": 0.0,
+      "air_temperature": 25.88,
+      "air_humidity": 41.47,
+      "mood": 0.0,
+      "health": 25.99,
+      "toxicity": 47.75
+    },
+    {
+      "time": "2026-12-06T23:30:00+00:00",
+      "soil_moisture": 12.48,
+      "light": 0.0,
+      "air_temperature": 25.99,
+      "air_humidity": 41.03,
+      "mood": 0.0,
+      "health": 25.63,
+      "toxicity": 47.67
+    },
+    {
+      "time": "2026-12-06T23:32:00+00:00",
+      "soil_moisture": 12.37,
+      "light": 0.0,
+      "air_temperature": 26.01,
+      "air_humidity": 40.12,
+      "mood": 0.0,
+      "health": 25.26,
+      "toxicity": 47.58
+    },
+    {
+      "time": "2026-12-06T23:34:00+00:00",
+      "soil_moisture": 12.26,
+      "light": 0.0,
+      "air_temperature": 26.05,
+      "air_humidity": 41.1,
+      "mood": 0.0,
+      "health": 24.89,
+      "toxicity": 47.5
+    },
+    {
+      "time": "2026-12-06T23:36:00+00:00",
+      "soil_moisture": 12.16,
+      "light": 0.0,
+      "air_temperature": 25.85,
+      "air_humidity": 42.12,
+      "mood": 0.0,
+      "health": 24.53,
+      "toxicity": 47.42
+    },
+    {
+      "time": "2026-12-06T23:38:00+00:00",
+      "soil_moisture": 12.04,
+      "light": 0.0,
+      "air_temperature": 26.31,
+      "air_humidity": 41.0,
+      "mood": 0.0,
+      "health": 24.16,
+      "toxicity": 47.33
+    },
+    {
+      "time": "2026-12-06T23:40:00+00:00",
+      "soil_moisture": 11.93,
+      "light": 0.0,
+      "air_temperature": 26.3,
+      "air_humidity": 40.39,
+      "mood": 0.0,
+      "health": 23.79,
+      "toxicity": 47.25
+    },
+    {
+      "time": "2026-12-06T23:42:00+00:00",
+      "soil_moisture": 11.83,
+      "light": 0.0,
+      "air_temperature": 25.95,
+      "air_humidity": 40.35,
+      "mood": 0.0,
+      "health": 23.43,
+      "toxicity": 47.17
+    },
+    {
+      "time": "2026-12-06T23:44:00+00:00",
+      "soil_moisture": 11.72,
+      "light": 0.0,
+      "air_temperature": 25.88,
+      "air_humidity": 40.94,
+      "mood": 0.0,
+      "health": 23.06,
+      "toxicity": 47.08
+    },
+    {
+      "time": "2026-12-06T23:46:00+00:00",
+      "soil_moisture": 11.61,
+      "light": 0.0,
+      "air_temperature": 26.0,
+      "air_humidity": 41.01,
+      "mood": 0.0,
+      "health": 22.69,
+      "toxicity": 47.0
+    },
+    {
+      "time": "2026-12-06T23:48:00+00:00",
+      "soil_moisture": 11.5,
+      "light": 0.0,
+      "air_temperature": 25.7,
+      "air_humidity": 42.65,
+      "mood": 0.0,
+      "health": 22.33,
+      "toxicity": 46.92
+    },
+    {
+      "time": "2026-12-06T23:50:00+00:00",
+      "soil_moisture": 11.39,
+      "light": 0.0,
+      "air_temperature": 26.34,
+      "air_humidity": 39.83,
+      "mood": 0.0,
+      "health": 21.96,
+      "toxicity": 46.83
+    },
+    {
+      "time": "2026-12-06T23:52:00+00:00",
+      "soil_moisture": 11.28,
+      "light": 0.0,
+      "air_temperature": 26.1,
+      "air_humidity": 40.66,
+      "mood": 0.0,
+      "health": 21.59,
+      "toxicity": 46.75
+    },
+    {
+      "time": "2026-12-06T23:54:00+00:00",
+      "soil_moisture": 11.18,
+      "light": 0.0,
+      "air_temperature": 26.04,
+      "air_humidity": 40.38,
+      "mood": 0.0,
+      "health": 21.23,
+      "toxicity": 46.67
+    },
+    {
+      "time": "2026-12-06T23:56:00+00:00",
+      "soil_moisture": 11.07,
+      "light": 0.0,
+      "air_temperature": 25.98,
+      "air_humidity": 40.15,
+      "mood": 0.0,
+      "health": 20.86,
+      "toxicity": 46.58
+    },
+    {
+      "time": "2026-12-06T23:58:00+00:00",
+      "soil_moisture": 10.96,
+      "light": 0.0,
+      "air_temperature": 26.03,
+      "air_humidity": 40.53,
+      "mood": 0.0,
+      "health": 20.49,
+      "toxicity": 46.5
+    }
+  ],
+  "state": {
+    "mood": 0.0,
+    "health": 20.49,
+    "toxicity": 46.5,
+    "alive": true,
+    "window_open": false,
+    "weather": "sunny",
+    "pests": "spider_mite"
+  },
+  "toggles": {
+    "auto_water": false,
+    "auto_window": false,
+    "grow_lamp": true
+  },
+  "events": [
+    {
+      "time": "2026-12-06T05:00:00+00:00",
+      "kind": "water",
+      "source": "automation",
+      "detail": "Soil below 25%: auto-watered"
+    },
+    {
+      "time": "2026-12-06T10:00:00+00:00",
+      "kind": "weather_change",
+      "source": "random",
+      "detail": "Clouds rolled in",
+      "effect": {
+        "weather": "cloudy"
+      }
+    },
+    {
+      "time": "2026-12-06T12:00:00+00:00",
+      "kind": "toggle",
+      "source": "user",
+      "detail": "auto_water turned off",
+      "effect": {
+        "auto_water": false
+      }
+    },
+    {
+      "time": "2026-12-06T12:00:00+00:00",
+      "kind": "toggle",
+      "source": "user",
+      "detail": "auto_window turned off",
+      "effect": {
+        "auto_window": false
+      }
+    },
+    {
+      "time": "2026-12-06T12:30:00+00:00",
+      "kind": "weather_change",
+      "source": "random",
+      "detail": "The sun is back",
+      "effect": {
+        "weather": "sunny"
+      }
+    },
+    {
+      "time": "2026-12-06T14:00:00+00:00",
+      "kind": "pests_appeared",
+      "source": "random",
+      "detail": "Spider mites spotted",
+      "effect": {
+        "pests": "spider_mite"
+      }
+    },
+    {
+      "time": "2026-12-06T15:00:00+00:00",
+      "kind": "fertilize",
+      "source": "user",
+      "detail": "Swallow potion, dose 1"
+    },
+    {
+      "time": "2026-12-06T15:10:00+00:00",
+      "kind": "fertilize",
+      "source": "user",
+      "detail": "Swallow potion, dose 2"
+    },
+    {
+      "time": "2026-12-06T15:20:00+00:00",
+      "kind": "fertilize",
+      "source": "user",
+      "detail": "Swallow potion, dose 3"
+    },
+    {
+      "time": "2026-12-06T17:00:00+00:00",
+      "kind": "anomaly",
+      "source": "random",
+      "detail": "Draft: air temperature -4 C",
+      "effect": {
+        "metric": "air_temperature",
+        "delta": -4.0,
+        "duration_s": 1200
+      }
+    }
+  ],
+  "last_command_id": null
+}
