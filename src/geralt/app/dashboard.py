@@ -96,8 +96,25 @@ def _current_line(state: str, situations: list[str]) -> str:
     return memory.line
 
 
+def _with_demo_health(snapshot: dict) -> dict:
+    """On the demo, a health slider drives Geralt's card so every picture can be seen."""
+    if snapshot.get("source_mode") != "demo":
+        return snapshot
+    value = st.slider(
+        "Geralt's health (demo)",
+        0,
+        100,
+        int(round(snapshot["state"]["health"])),
+        key="demo_health",
+        help="Demo only: sets mood and health together; 0 means dead.",
+    )
+    shown = deepcopy(snapshot)
+    shown["state"].update(mood=float(value), health=float(value), alive=value > 0)
+    return shown
+
+
 def _card(snapshot: dict) -> None:
-    shown = _with_debug(snapshot)
+    shown = _with_debug(_with_demo_health(snapshot))
     state_info = shown["state"]
     state = mood_state(state_info["mood"], state_info["alive"])
     situations = detect_situations(shown)

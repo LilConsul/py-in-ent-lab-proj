@@ -73,3 +73,34 @@ def test_stub_areas_degrade(app):
     text = _info(app)
     assert "Analysis: coming in issue 2" in text
     assert "Charts: coming in issue 3" in text
+
+
+@pytest.mark.parametrize(
+    ("health", "state", "image"),
+    [(100, "happy", "image/jpeg"), (70, "fine", "image/svg"), (10, "dying", "image/svg")],
+)
+def test_demo_health_slider_switches_picture(app, health, state, image):
+    app.run()
+    app.slider(key="demo_health").set_value(health)
+    app.run()
+    assert not app.exception
+    text = _markdown(app)
+    assert f"Geralt, {state}" in text and f"data:{image}" in text
+
+
+def test_demo_health_slider_zero_is_dead(app):
+    app.run()
+    app.slider(key="demo_health").set_value(0)
+    app.run()
+    assert "Geralt, dead" in _markdown(app)
+
+
+def test_live_session_has_no_demo_slider(app, tmp_path, make_snapshot):
+    latest = tmp_path / "latest.json"
+    latest.write_text(json.dumps(make_snapshot()), encoding="utf-8")
+    app.run()
+    app.selectbox(key="geralt_source").set_value("Custom path")
+    app.run()
+    app.text_input(key="geralt_path").set_value(str(latest))
+    app.run()
+    assert not [s for s in app.slider if s.key == "demo_health"]
