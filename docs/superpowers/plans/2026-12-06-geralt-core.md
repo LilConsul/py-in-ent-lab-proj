@@ -7,10 +7,11 @@ channel, the demo snapshot, Geralt's persona (images, lines, mood → visuals),
 and the dashboard page with care controls and debug overrides, plus stubs for
 the three teammate issues.
 
-**Architecture:** A separate Streamlit page `geralt_dashboard.py` sits next to
-the untouched baseline. It reads a v2 snapshot (`latest.json`), validated by
-`geralt_contract.py`, and appends commands to `commands.jsonl` next to it.
-Persona logic is pure functions in `geralt_persona.py`. Teammate modules exist
+**Architecture:** One package `src/geralt/` with a subpackage per area
+(spec §4a). The Streamlit page `geralt/app/dashboard.py` reads a v2 snapshot
+(`latest.json`), validated by `geralt/core/contract.py`, and appends commands
+to `commands.jsonl` next to it via `geralt/core/commands.py`. Persona logic is
+pure functions in `geralt/persona/`. Teammate modules exist
 as stubs that raise `NotImplementedError`, and the page degrades gracefully
 when it meets one.
 
@@ -21,12 +22,12 @@ when it meets one.
 
 ## Global Constraints
 
-- Do not modify `dashboard.py`, `dashboard_support.py`, `simulation.py`,
-  `run_stream.py`, `records.py`, or the existing `checks/` and `browser_checks/`
-  tests. `uv run test` must keep passing.
-- Tests use `unittest` and live in `checks/test_geralt_*.py`. Streamlit page
-  tests live in `browser_checks/test_geralt_app.py`.
-- Run everything with `uv run …`. Ruff line length is 100.
+- Layout: code in `src/geralt/<area>/`, tests in `tests/<area>/test_*.py`
+  (`unittest`). Do not add project commands: there are exactly two, `uv run test`
+  and `uv run app` (already in `pyproject.toml` and `scripts/`).
+- A new subpackage must also be listed in `[tool.setuptools] packages` in `pyproject.toml`.
+- Imports are absolute: `from geralt.core.contract import COMFORT`.
+- Ruff line length is 100; `uv run ruff check .` and `uv run ruff format --check .` pass.
 - Snapshot: `schema_version: 2`, `kind: "geralt"`, at most 720 points and 200 events.
 - Mood, health and toxicity are always 0..100.
 - Comfort ranges: soil 40–70 %, air temperature 18–24 °C, air humidity
@@ -60,11 +61,11 @@ when it meets one.
 
 ---
 
-### Task 1: Snapshot contract (`geralt_contract.py`)
+### Task 1: Snapshot contract (`geralt/core/contract.py`)
 
 **Files:**
-- Create: `geralt_contract.py`
-- Test: `checks/test_geralt_contract.py`
+- Create: `src/geralt/core/contract.py`
+- Test: `tests/core/test_contract.py`
 
 **Interfaces:**
 - Produces constants:
@@ -81,6 +82,7 @@ when it meets one.
   - `EVENT_SOURCES = ("user", "automation", "random")`
   - `WEATHER = ("sunny", "cloudy", "heatwave")`
   - `PESTS = ("spider_mite", "aphids")`
+  - `PROJECT_ROOT = Path(__file__).resolve().parents[3]`, `SESSIONS_DIR = PROJECT_ROOT / "output" / "sessions"`
 - Produces functions:
   - `validate_geralt_snapshot(document: dict) -> dict` returns the document, or raises `ValueError`.
   - `read_geralt_snapshot(path: Path) -> dict`
@@ -99,23 +101,27 @@ when it meets one.
   - `test_extra_keys_allowed`: an extra top-level key `"foo"` passes.
   - `test_read_rejects_oversized_file`: a file over 8 MiB raises `ValueError`.
   - `test_find_geralt_snapshots_filters_kind`: in a temp dir, `a/latest.json` (geralt),
-    `b/latest.json` (baseline-shaped), and `c/latest.json` (invalid JSON) give `[a/latest.json]`.
-- [ ] **Step 2:** Run `uv run python -m unittest checks.test_geralt_contract -v`. Expected: fails with ImportError.
+    `b/latest.json` (`kind: "room"`), and `c/latest.json` (invalid JSON) give `[a/latest.json]`.
+- [ ] **Step 2:** Run `uv run python -m unittest tests.core.test_contract -v`. Expected: fails with ImportError.
 - [ ] **Step 3: Implement.**
   - Validate exactly the fields in spec §5.1: enums, finite numbers, 0..100
     for mood/health/toxicity (in both points and state), ISO times with a
     timezone, points and events sorted by time, list caps, and `toggles`
     having exactly the `TOGGLES` keys with bool values.
-  - Wrap `KeyError`/`TypeError` in `ValueError` (the same pattern as `dashboard_support.validate_snapshot`).
-  - Reuse `trend_analysis.instant` and `finite_number`.
-- [ ] **Step 4:** Run the same command. Expected: all pass. Also run `uv run test`; expected: no regressions.
+  - Wrap `KeyError`/`TypeError` in `ValueError`.
+  - Private helpers in the same module: `_instant(text: str) -> datetime` (ISO
+    with a timezone, else `ValueError`) and `_finite(value) -> bool` (a real
+    int/float, not bool, finite). Task 4 imports `_instant` too, as `parse_time`
+    (export it under that public name).
+  - Max file size for `read_geralt_snapshot` is 8 MiB.
+- [ ] **Step 4:** Run the same command. Expected: all pass. Also run `uv run test`.
 - [ ] **Step 5: Commit:** `feat: add Geralt v2 snapshot contract`.
 
 ### Task 2: Command channel and control gating
 
 **Files:**
-- Modify: `geralt_contract.py`
-- Test: `checks/test_geralt_commands.py`
+- Create: `src/geralt/core/commands.py`
+- Test: `tests/core/test_commands.py`
 
 **Interfaces:**
 - Produces:
@@ -151,7 +157,7 @@ when it meets one.
     - `status="completed"` gives `(False, …)`;
     - `published_at` 11 s before `now` gives `(False, …)`;
     - a running simulation snapshot published 2 s ago gives `(True, "")`.
-- [ ] **Step 2:** Run `uv run python -m unittest checks.test_geralt_commands -v`. Expected: fails with ImportError.
+- [ ] **Step 2:** Run `uv run python -m unittest tests.core.test_commands -v`. Expected: fails with ImportError.
 - [ ] **Step 3: Implement.** Read in binary from `offset`. Split on `b"\n"`
   and keep the trailing fragment unconsumed. Decode each line as UTF-8 JSON.
   A valid command needs a string `id` and an `action` in `ACTIONS`, plus a
@@ -162,25 +168,27 @@ when it meets one.
 ### Task 3: Teammate stubs and the demo snapshot
 
 **Files:**
-- Create: `events.py`, `geralt_analysis.py`, `geralt_charts.py` (stubs)
-- Create: `tools/make_geralt_demo.py`, `data/geralt_demo.json`
-- Test: `checks/test_geralt_demo.py`
+- Create: `src/geralt/analysis/events.py`, `src/geralt/analysis/stats.py`, `src/geralt/charts/figures.py` (stubs)
+- Create: `src/geralt/core/make_demo.py`, `src/geralt/core/demo.json`
+- Modify: `pyproject.toml` `[tool.setuptools.package-data]`: add `"geralt.core" = ["demo.json"]`
+- Test: `tests/core/test_demo.py`
 
 **Interfaces:**
 - Produces the stubs, with signatures and docstrings copied verbatim from spec
   §5.3. Each body is `raise NotImplementedError("Issue N: …")`:
-  - `events.roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]`
-  - `geralt_analysis.analyze(snapshot: dict) -> dict`
-  - `geralt_charts.CHARTS: list[str] = []`. The names of `fig_*` functions
+  - `geralt.analysis.events.roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]`
+  - `geralt.analysis.stats.analyze(snapshot: dict) -> dict`
+  - `geralt.charts.figures.CHARTS: list[str] = []`. The names of `fig_*` functions
     that are implemented; the dashboard renders only these. The docstring
     lists the planned figures from spec §9, issue 3.
-- Produces `tools/make_geralt_demo.py`:
+- Produces `geralt/core/make_demo.py`:
+  - `DEMO_PATH = Path(__file__).with_name("demo.json")`;
   - `build_demo(seed: int = 7) -> dict`;
-  - `main()` writes `data/geralt_demo.json` with `indent=2`;
-  - it runs with `uv run python tools/make_geralt_demo.py`.
+  - `main()` writes `DEMO_PATH` with `indent=2`;
+  - it runs with `uv run python -m geralt.core.make_demo`.
 
 - [ ] **Step 1: Write failing tests:**
-  - `test_demo_file_is_valid`: `read_geralt_snapshot(ROOT/"data/geralt_demo.json")` passes, and `source_mode == "demo"`.
+  - `test_demo_file_is_valid`: `read_geralt_snapshot(DEMO_PATH)` passes, and `source_mode == "demo"`.
   - `test_demo_is_reproducible`: `build_demo(7) == build_demo(7)`, and it equals the committed file's content after a JSON round-trip.
   - `test_demo_tells_the_story`: 720 points spanning 24 simulated hours at
     2-minute steps. The event kinds include `water` (source automation),
@@ -188,8 +196,8 @@ when it meets one.
     `pests_appeared`, `fertilize` (≥3), and `anomaly`. Maximum toxicity
     > 60. Final health is between 10 and 30, and the final mood is < 35.
     Light is near 0 at sim 02:00 and > 5000 at sim 13:00 on a sunny day.
-  - `test_stubs_raise_not_implemented`: `roll_events(random.Random(1), {}, 120)` and `analyze({})` raise `NotImplementedError`, and `geralt_charts.CHARTS == []`.
-- [ ] **Step 2:** Run `uv run python -m unittest checks.test_geralt_demo -v`. Expected: fails.
+  - `test_stubs_raise_not_implemented`: `roll_events(random.Random(1), {}, 120)` and `analyze({})` raise `NotImplementedError`, and `CHARTS == []`.
+- [ ] **Step 2:** Run `uv run python -m unittest tests.core.test_demo -v`. Expected: fails.
 - [ ] **Step 3: Implement.** `build_demo` is a small deterministic synthetic
   model with `random.Random(seed)`, not the issue 1 simulator: a sinusoidal
   day, soil drying about 2 %/h with refills on `water`, mood from the
@@ -199,18 +207,19 @@ when it meets one.
     `fertilize` events at 15:00–15:20; an `anomaly` (air temperature −4) at 17:00.
   - `sim_time` = the last point's time; `time_scale` = 120; `status` =
     `"completed"`; `started_at` and `published_at` are fixed constants.
-  - Then generate and commit `data/geralt_demo.json`.
+  - Then generate and commit `src/geralt/core/demo.json`.
 - [ ] **Step 4:** Run the same command. Expected: all pass.
 - [ ] **Step 5: Commit:** `feat: add teammate stubs and Geralt demo snapshot`.
 
-### Task 4: Persona logic (`geralt_persona.py`)
+### Task 4: Persona logic (`geralt/persona/`)
 
 **Files:**
-- Create: `geralt_persona.py`
-- Test: `checks/test_geralt_persona.py`
+- Create: `src/geralt/persona/mood.py` (states, styles, situations, lines)
+- Create: `src/geralt/persona/card.py` (`ASSETS_DIR`, `image_for_state`, `card_html`)
+- Test: `tests/persona/test_mood.py`, `tests/persona/test_card.py`
 
 **Interfaces:**
-- Consumes: the `COMFORT` constant from Task 1.
+- Consumes: `COMFORT` and `parse_time` from `geralt.core.contract`.
 - Produces:
   - `STATES = ("happy", "fine", "grumpy", "sad", "dying", "dead")`
   - `SITUATION_PRIORITY = ("revived", "just_watered", "just_fertilized", "medallion", "pests", "toxic", "thirsty", "cold", "hot", "dark")`
@@ -219,7 +228,8 @@ when it meets one.
   - `detect_situations(snapshot: dict) -> list[str]`, in `SITUATION_PRIORITY` order.
   - `load_lines(path: Path) -> dict` returns `{"by_state": {...}, "by_situation": {...}}`. On a missing or invalid file it returns `FALLBACK_LINES` (one line per state, no situations).
   - `pick_line(lines: dict, state: str, situations: list[str], previous: str | None, rng: random.Random) -> str`
-  - `image_for_state(state: str, directory: Path) -> Path | None`
+  - in `card.py`: `ASSETS_DIR = Path(__file__).with_name("assets")`
+  - `image_for_state(state: str, directory: Path = ASSETS_DIR) -> Path | None`
   - `card_html(image: Path | None, style: dict, state: str, line: str) -> str`
 
 - [ ] **Step 1: Write failing tests:**
@@ -251,7 +261,7 @@ when it meets one.
   - `test_card_html_applies_style`: the output contains `grayscale(0.8)`,
     `scale(0.64)`, the state and the HTML-escaped line (`<b>` becomes
     `&lt;b&gt;`). With `image=None`, it contains `🌿`.
-- [ ] **Step 2:** Run `uv run python -m unittest checks.test_geralt_persona -v`. Expected: fails.
+- [ ] **Step 2:** Run `uv run python -m unittest tests.persona.test_mood tests.persona.test_card -v`. Expected: fails.
 - [ ] **Step 3: Implement.**
   - Situation thresholds come from spec §7: thirsty < 25, cold < 18, hot > 27,
     dark is daytime (07–19 sim hours) with light < 2000, toxic > 60.
@@ -269,51 +279,51 @@ when it meets one.
 ### Task 5: Persona assets (placeholder images + ~100 lines)
 
 **Files:**
-- Create: `assets/geralt/{happy,fine,grumpy,sad,dying,dead}.svg`
-- Create: `assets/geralt/lines.json`
-- Create: `assets/geralt/README.md` (how to replace the placeholders with real photos: same file stem, any of png/jpg/webp; a png wins over an svg)
-- Test: `checks/test_geralt_assets.py`
+- Exists: `src/geralt/persona/assets/happy.jpg` (the real photo; it wins over `happy.svg`)
+- Create: `src/geralt/persona/assets/{happy,fine,grumpy,sad,dying,dead}.svg`
+- Create: `src/geralt/persona/assets/lines.json`
+- Create: `src/geralt/persona/assets/README.md` (how to replace the placeholders with real photos: same file stem, any of png/jpg/webp; a png or jpg wins over an svg)
+- Test: `tests/persona/test_assets.py`
 
 **Interfaces:**
 - Consumes: `STATES`, `SITUATION_PRIORITY`, `load_lines`, `image_for_state` from Task 4.
 
 - [ ] **Step 1: Write failing tests:**
-  - `test_every_state_has_an_image`: `image_for_state(s, ASSETS)` is not
+  - `test_every_state_has_an_image`: `image_for_state(s)` is not
     `None` and has a stem equal to `s` for all 6 states.
   - `test_lines_cover_all_keys`: `by_state` has exactly the 6 `STATES` keys,
     and `by_situation` has exactly the 10 `SITUATION_PRIORITY` keys. Every
     list has ≥3 entries.
   - `test_about_100_unique_lines`: the total count is between 95 and 130, with
     no duplicates and no empty strings, and every line is ≤ 120 characters.
-- [ ] **Step 2:** Run `uv run python -m unittest checks.test_geralt_assets -v`. Expected: fails.
+- [ ] **Step 2:** Run `uv run python -m unittest tests.persona.test_assets -v`. Expected: fails.
 - [ ] **Step 3: Create the assets.**
   - SVGs: a simple potted ficus drawn per state, with state-coloured leaves
     (green → yellow → brown; dead is grey with a small tombstone). Each one
     has a white ponytail and a medallion as the joke.
   - Lines: original, dry, terse, monster-hunter tone, written in the
     first person as Geralt.
-- [ ] **Step 4:** Run the same command and `uv run python -m unittest checks.test_geralt_persona -v`. Expected: all pass.
+- [ ] **Step 4:** Run `uv run test`. Expected: all pass.
 - [ ] **Step 5: Commit:** `feat: add Geralt placeholder images and lines`.
 
-### Task 6: Dashboard page and entry point
+### Task 6: Dashboard page
 
 **Files:**
-- Create: `geralt_dashboard.py`
-- Modify: `scripts/__init__.py` (add `geralt_dashboard()`), `scripts/dev-utils.py` (add `geralt_dashboard()` that runs `geralt_dashboard.py` the same way `dashboard()` does), and `pyproject.toml` (add `geralt-dashboard = "scripts:geralt_dashboard"` to `[project.scripts]`)
-- Test: `browser_checks/test_geralt_app.py`
+- Replace: `src/geralt/app/dashboard.py` (today a placeholder that `uv run app` already starts)
+- Test: `tests/app/test_dashboard.py` (Streamlit `AppTest.from_file(<path of dashboard.py>, default_timeout=15)`)
 
 **Interfaces:**
-- Consumes: everything from Tasks 1–5, plus `geralt_analysis.analyze` and
-  `geralt_charts.CHARTS` (stubs).
+- Consumes: everything from Tasks 1–5, plus `geralt.analysis.stats.analyze` and
+  `geralt.charts.figures.CHARTS` (stubs).
 - Widget keys (fixed, because the tests use them):
-  - `geralt_source` (selectbox: `"Demo"`, then each `find_geralt_snapshots(ROOT/"output/sessions")` path, then `"Custom path"`);
+  - `geralt_source` (selectbox: `"Demo"`, then each `find_geralt_snapshots(SESSIONS_DIR)` path, then `"Custom path"`);
   - `geralt_path` (text input);
   - `geralt_paused`, `geralt_refresh`;
   - toggle buttons `cmd_auto_water`, `cmd_auto_window`, `cmd_grow_lamp`;
   - action buttons `cmd_water_now`, `cmd_fertilize`, `cmd_banish_pests`, `cmd_revive`;
   - debug: `debug_override` (checkbox), `debug_mood`, `debug_health` (sliders 0–100).
 
-- [ ] **Step 1: Write failing AppTests** (same skip guard as the existing browser checks):
+- [ ] **Step 1: Write failing AppTests:**
   - `test_demo_renders_without_exception`: default run → `len(app.exception) == 0`, and the markdown contains `"sad"` or `"dying"` (the demo's final state).
   - `test_demo_controls_disabled`: `app.button(key="cmd_water_now").disabled is True`, and the same for `cmd_auto_water`.
   - `test_debug_override_changes_state`: check `debug_override` and set
@@ -325,9 +335,8 @@ when it meets one.
     - then `commands.jsonl` in that dir has exactly one line with `action == "water_now"`.
   - `test_stub_areas_degrade`: for the demo run, the page shows the info text
     `"Analysis: coming in issue 2"` and `"Charts: coming in issue 3"`, with no exception.
-- [ ] **Step 2:** Run `uv run python -m unittest browser_checks.test_geralt_app -v`. Expected: fails (file missing).
-- [ ] **Step 3: Implement `geralt_dashboard.py`** following spec §8 and the
-  baseline page's patterns: `st.fragment(run_every=…)` refresh, a
+- [ ] **Step 2:** Run `uv run python -m unittest tests.app.test_dashboard -v`. Expected: fails (the placeholder has no controls).
+- [ ] **Step 3: Implement `geralt/app/dashboard.py`** following spec §8: `st.fragment(run_every=…)` refresh, a
   last-good snapshot in `session_state` that is reset when the source
   changes, and a warning on read failure.
   - The card is `st.html(card_html(...))`, plus health and toxicity
@@ -346,8 +355,8 @@ when it meets one.
     shows `st.warning` with the message.
   - The charts area renders each name in `CHARTS`. When the list is empty, it shows `st.info("Charts: coming in issue 3")`.
   - The "Witcher's journal" is an `st.dataframe` of events, newest first.
-- [ ] **Step 4:** Add the entry point, then run `uv sync`, and run `uv run test`. Expected: all suites pass (the old ones and the Geralt ones).
-- [ ] **Step 5: Manual check.** Run `uv run geralt-dashboard`, open the
+- [ ] **Step 4:** Run `uv run test`. Expected: all pass.
+- [ ] **Step 5: Manual check.** Run `uv run app`, open the
   printed URL, and confirm that the demo card renders. Move the debug
   sliders through all 6 states and watch the image swap, shrink and turn grey.
 - [ ] **Step 6: Commit:** `feat: add Geralt dashboard page with controls and debug overrides`.

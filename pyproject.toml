@@ -1,24 +1,35 @@
 [project]
-name = "room-sensor-dashboard"
+name = "geralt"
 version = "0.1.0"
-description = "Room sensor acquisition, analysis, and read-only dashboard"
+description = "Geralt of Rivia, the Ficus: a simulated houseplant with a Streamlit dashboard"
 requires-python = ">=3.15,<3.16"
 dependencies = ["streamlit>=1.37,<2"]
 
+# The only two project commands: `uv run test` and `uv run app`.
 [project.scripts]
 test = "scripts:test"
-dashboard = "scripts:dashboard"
-live = "scripts:live"
-finite = "scripts:finite"
-checks = "scripts:checks"
-browser-checks = "scripts:browser_checks"
+app = "scripts:app"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["scripts"]
+package-dir = { "" = "src", "scripts" = "scripts" }
+# One subpackage per area of ownership; add a new one here if you create it.
+packages = [
+    "geralt",
+    "geralt.core",
+    "geralt.persona",
+    "geralt.app",
+    "geralt.sim",
+    "geralt.analysis",
+    "geralt.charts",
+    "scripts",
+]
+
+[tool.setuptools.package-data]
+"geralt.persona" = ["assets/*"]
 
 [dependency-groups]
 dev = [
@@ -29,12 +40,10 @@ dev = [
 [tool.ruff]
 target-version = "py315"
 line-length = 100
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
-
-[tool.ruff.lint.per-file-ignores]
-"checks/*.py" = ["E701", "E702"]
 
 [tool.ruff.format]
 quote-style = "double"

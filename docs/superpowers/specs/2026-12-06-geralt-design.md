@@ -41,8 +41,7 @@ Why this shape:
 **Anti-goals** (failure even if it technically works)
 - The dashboard owns or runs the simulation. Streamlit reruns must never drive acquisition.
 - One teammate's unfinished work breaks the demo. Every part must degrade gracefully.
-- The existing baseline (`dashboard.py`, `checks/`, `browser_checks/`) breaks.
-  The Geralt app is added next to it.
+- More than two project commands. Everything runs through `uv run test` and `uv run app`.
 - Official Witcher art, logos, music or quoted lines. Witcher references are our
   own parody: our own photo, our own wording.
 
@@ -65,7 +64,7 @@ Charts receive the analysis results as arguments and never compute them.
 ## 4. Architecture
 
 ```text
- ┌────────────── collector process (uv run geralt) ───────────────┐
+ ┌────────────── collector process (python -m geralt.sim)──────────┐
  │ plant model ◀── events.py (random weather, pests)              │
  │     │  ▲                                                       │
  │     │  └── reads new lines of commands.jsonl ◀─────────────┐    │
@@ -73,7 +72,7 @@ Charts receive the analysis results as arguments and never compute them.
  │ raw.jsonl (archive) + latest.json (bounded snapshot, v2)   │    │
  └──────────────────────────────┬─────────────────────────────┼────┘
                                 │ read                        │ append
- ┌──────────── dashboard process (uv run geralt-dashboard) ───┴────┐
+ ┌──────────── dashboard process (streamlit) ─────────────────┴────┐
  │ geralt_contract (validate) → analytics (pure) → charts (Plotly)  │
  │ geralt_persona: mood → image + line; health → size/colour        │
  │ control panel → commands.jsonl · debug sliders (display only)    │
@@ -82,6 +81,27 @@ Charts receive the analysis results as arguments and never compute them.
 
 Files live in the existing session folder `output/sessions/<id>/`:
 `raw.jsonl`, `latest.json`, `commands.jsonl`, `session.json`.
+
+## 4a. Project layout
+
+The project was restarted from scratch after the baseline: one package in `src/`, one
+subpackage per area of ownership, and exactly two commands.
+
+```text
+src/geralt/
+  core/       contract.py, commands.py, demo.json, make_demo.py   Denys
+  persona/    mood.py, card.py, assets/ (images, lines.json)      Denys
+  app/        dashboard.py (Streamlit)                            Denys
+  sim/        model.py, __main__.py (collector)                   Valerii
+  analysis/   events.py, stats.py                                 Michał
+  charts/     figures.py (Plotly)                                 Viktoria
+tests/<area>/test_*.py                                            each owner
+```
+
+- `uv run test` runs every `unittest` under `tests/`.
+- `uv run app` starts the collector (when `geralt/sim/__main__.py` exists) and the
+  dashboard; Ctrl+C stops both.
+- Session files go to `output/sessions/<id>/`, which git ignores.
 
 ## 5. Data contract (owned by core, fixed before the issues are opened)
 
@@ -167,7 +187,7 @@ Core commits these signatures as stubs with docstrings before opening the
 issues, so all three issues integrate the same way.
 
 ```python
-# events.py (issue 2), called by the plant model (issue 1) every tick
+# geralt/analysis/events.py (issue 2), called by the plant model (issue 1) every tick
 def roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]:
     """Return new contract events. Never mutates `state`.
     Each event may carry an "effect" dict that the plant model applies:
@@ -177,7 +197,7 @@ def roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[
     """
 
 
-# geralt_analysis.py (issue 2), called by the dashboard
+# geralt/analysis/stats.py (issue 2), called by the dashboard
 def analyze(snapshot: dict) -> dict:
     """Return {
       "soil_forecast": {"slope_per_hour": float|None, "hours_to_thirsty": float|None,
@@ -191,13 +211,13 @@ def analyze(snapshot: dict) -> dict:
     }"""
 
 
-# geralt_charts.py (issue 3): every function is fig_*(snapshot, analysis=None) -> go.Figure,
+# geralt/charts/figures.py (issue 3): every function is fig_*(snapshot, analysis=None) -> go.Figure,
 # where `analysis` is exactly the dict returned by analyze().
 ```
 
 ### 5.4 Demo snapshot
 
-`data/geralt_demo.json` is a valid v2 snapshot with `source_mode: "demo"`. It
+`src/geralt/core/demo.json` is a valid v2 snapshot with `source_mode: "demo"`. It
 covers one simulated day with: automatic watering, a cloudy afternoon, care
 switched off, a pest, rising toxicity after fertiliser, falling health, and at
 least one anomaly. Every teammate develops against it. It is produced by a
@@ -212,7 +232,7 @@ committed script, so it can be regenerated.
 - **Toxicity** rises with each fertiliser dose and decays over time. Above 60,
   mood suffers.
 
-Mood states (an image for each lives in `assets/geralt/<state>.<png|jpg|webp|svg>`):
+Mood states (an image for each lives in `src/geralt/persona/assets/<state>.<png|jpg|webp|svg>`):
 
 | State | Condition | Placeholder line style |
 |---|---|---|
@@ -234,7 +254,7 @@ daytime light ≥ 5 000 lux.
 
 ## 7. Persona: lines
 
-`assets/geralt/lines.json`, about 100 original English lines with a Witcher
+`src/geralt/persona/assets/lines.json`, about 100 original English lines with a Witcher
 flavour (own wording, no quotes from the games or books):
 
 ```json
@@ -264,9 +284,9 @@ lines rotate every ~8 real seconds.
 Fallbacks: a missing image falls back to any available image, then to an emoji.
 A missing or invalid `lines.json` falls back to one built-in line per state.
 
-## 8. Dashboard page `geralt_dashboard.py`
+## 8. Dashboard page `src/geralt/app/dashboard.py`
 
-A new page, separate from the baseline `dashboard.py`.
+`uv run app` starts it, together with the collector once issue 1 exists.
 
 ```text
 ┌ Sidebar ───────────────┐ ┌ Main ─────────────────────────────────────────┐
@@ -303,17 +323,16 @@ A new page, separate from the baseline `dashboard.py`.
 The first implementation plan covers **only the core**. Issues 1–3 get
 stubs (section 5.3) and issue text. They are built later by their owners.
 
-1. `geralt_contract.py`: constants (units, comfort ranges, states, actions),
+1. `geralt/core/contract.py` and `geralt/core/commands.py`: constants (units, comfort ranges, states, actions),
    snapshot v2 validation, `append_command()`, `read_new_commands(path, offset)`.
-2. `data/geralt_demo.json` plus `tools/make_geralt_demo.py`.
-3. `geralt_persona.py`: `mood_state()`, `visual_style(health, alive)`,
+2. `geralt/core/demo.json` plus its generator `geralt/core/make_demo.py`.
+3. `geralt/persona/mood.py` and `geralt/persona/card.py`: `mood_state()`, `visual_style(health, alive)`,
    `detect_situations(snapshot)`, `pick_line(...)`, and the lines loader.
-4. `assets/geralt/`: placeholder images for the 6 states (the owner replaces
+4. `geralt/persona/assets/`: placeholder images for the 6 states (the owner replaces
    them with AI-edited photos of the real ficus) and `lines.json` (~100 lines).
-5. `geralt_dashboard.py`: card, bars, controls, debug sliders, journal table,
+5. `geralt/app/dashboard.py`: card, bars, controls, debug sliders, journal table,
    and the empty areas for charts and analysis.
-6. `uv run geralt-dashboard` entry point. Tests for the contract, commands
-   and persona, in the style of `checks/`.
+6. Tests for the contract, commands, persona and page under `tests/<area>/`.
 7. The text of the three issues below, written after the core works.
 
 ### Issue 1: plant model / producer (Valerii)
@@ -321,24 +340,25 @@ Stateful simulation with a simulated clock (`time_scale`), daily light cycle,
 soil drying, air temperature and humidity, window effects, mood, health and
 toxicity. It applies commands from `commands.jsonl` (using the core reader),
 runs automations when toggles are on, writes `raw.jsonl` and a `latest.json`
-that passes validation, and adds the `uv run geralt` entry point. It calls
+that passes validation. The collector is `geralt/sim/__main__.py`, so `uv run app`
+starts it automatically. Model code lives in `geralt/sim/model.py`. It calls
 `events.roll_events()` from issue 2.
 Targets: mood reacts within about 10–20 real seconds. With all care off,
 death comes in about 3–5 real minutes at the default `time_scale`. Runs are
 reproducible with a seed.
 
 ### Issue 2: randomness + analytics (Michał)
-- `events.py`: `roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]`
+- `geralt/analysis/events.py`: `roll_events(rng: random.Random, state: dict, sim_dt_seconds: float) -> list[dict]`
   produces weather changes, pest arrivals and occasional anomalies (for
   example a draft spike), returned as contract events plus the state changes
   they cause.
-- `geralt_analysis.py`, pure functions over `points`/`events`, with tests:
+- `geralt/analysis/stats.py`, pure functions over `points`/`events`, with tests:
   soil-moisture forecast (linear fit, hours until 25 %), event effects (mean
   before and after, per event kind), anomalies (z-score), correlation matrix,
   and the share of time inside the comfort ranges.
 
 ### Issue 3: charts (Viktoria)
-`geralt_charts.py`: independent `fig_*(snapshot, analysis=None) -> plotly.graph_objects.Figure`
+`geralt/charts/figures.py`: independent `fig_*(snapshot, analysis=None) -> plotly.graph_objects.Figure`
 functions, each developed against the demo snapshot:
 mood and health timeline with state-coloured background and event markers;
 comfort map (temperature × humidity scatter with a comfort rectangle and a
@@ -347,7 +367,7 @@ daily light area with night shading; soil moisture with a forecast line;
 event-effect bars; correlation heatmap. Adds `plotly` as a dependency. Each
 figure is useful on its own, so partial delivery still ships.
 
-Integration into `geralt_dashboard.py` stays with the core owner, so no two
+Integration into `geralt/app/dashboard.py` stays with the core owner, so no two
 people edit the same file.
 
 ## 10. Left to the builder
@@ -355,6 +375,4 @@ people edit the same file.
 - The probabilities of random events (issue 2).
 - Chart styling (issue 3), as long as the comfort ranges and state colours
   come from the shared constants.
-- Whether plant metrics are also written to `raw.jsonl` as baseline-style
-  records (this needs an extension of `records.UNITS`) or in a separate raw
-  format. The existing checks must keep passing either way.
+- The exact line format of `raw.jsonl` (issue 1), as long as every tick is archived.
