@@ -15,7 +15,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-package-dir = { "" = "src", "scripts" = "scripts" }
+package-dir = { "" = "src" }
 # One subpackage per area of ownership; add a new one here if you create it.
 packages = [
     "geralt",
@@ -42,7 +42,7 @@ dev = [
 [tool.ruff]
 target-version = "py315"
 line-length = 100
-src = ["src", "tests"]
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
@@ -52,8 +52,8 @@ quote-style = "double"
 indent-style = "space"
 
 [tool.pytest.ini_options]
-# Tests live next to the code (src/geralt/<area>/tests/) plus project-level tests in tests/.
-testpaths = ["src", "tests"]
+# Tests mirror the package: src/tests/<area>/ tests src/geralt/<area>/.
+testpaths = ["src/tests"]
 python_files = ["test_*.py"]
 # importlib mode lets several areas have test files with the same name;
 # -n auto runs them in parallel on every CPU core (pytest-xdist).

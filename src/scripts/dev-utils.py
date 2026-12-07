@@ -9,7 +9,7 @@ from pathlib import Path
 
 from packaging.requirements import Requirement
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DASHBOARD = ROOT / "src" / "geralt" / "app" / "dashboard.py"
 
 _STYLES = {"error": "[1;97;41m", "warning": "[1;30;43m", "ok": "[1;30;42m"}

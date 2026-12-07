@@ -30,8 +30,8 @@ src/geralt/
   sim/        plant model and collector                          Valerii
   analysis/   random events and statistics                       Michał
   charts/     Plotly figures                                     Viktoria
-  <area>/tests/  each area's tests sit next to its code
-tests/        project-level tests
+src/tests/<area>/  tests, same layout as src/geralt/
+src/scripts/       the two commands (test, app)
 ```
 
 Design: [docs/superpowers/specs/2026-12-06-geralt-design.md](docs/superpowers/specs/2026-12-06-geralt-design.md) ·

@@ -95,11 +95,13 @@ src/geralt/
   sim/        model.py, __main__.py (collector)                   Valerii
   analysis/   events.py, stats.py                                 Michał
   charts/     figures.py (Plotly)                                 Viktoria
-  <area>/tests/test_*.py  tests sit next to the code they test    each owner
-tests/                    project-level tests (the two commands)
+src/tests/<area>/test_*.py  tests mirror src/geralt/<area>/      each owner
+src/tests/test_commands.py  project-level tests (the two commands)
+src/scripts/                the two commands: uv run test, uv run app
 ```
 
-- `uv run test` runs pytest over `src/` and `tests/` in parallel (`-n auto`, pytest-xdist).
+- `uv run test` runs pytest over `src/tests/` in parallel (`-n auto`, pytest-xdist).
+- The project root holds only `src/`, docs and config files.
 - `uv run app` starts the collector (when `geralt/sim/__main__.py` exists) and the
   dashboard; Ctrl+C stops both.
 - Session files go to `output/sessions/<id>/`, which git ignores.
@@ -333,7 +335,7 @@ stubs (section 5.3) and issue text. They are built later by their owners.
    them with AI-edited photos of the real ficus) and `lines.json` (~100 lines).
 5. `geralt/app/dashboard.py`: card, bars, controls, debug sliders, journal table,
    and the empty areas for charts and analysis.
-6. Pytest tests for the contract, commands, persona and page in each area's `tests/` folder.
+6. Pytest tests for the contract, commands, persona and page in `src/tests/<area>/`.
 7. The text of the three issues below, written after the core works.
 
 ### Issue 1: plant model / producer (Valerii)
