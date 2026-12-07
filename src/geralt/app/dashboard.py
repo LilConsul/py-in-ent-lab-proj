@@ -85,6 +85,10 @@ if st.session_state.get("active_path") != str(path):
     st.session_state.last_good = None
     st.session_state.read_problem = None
     st.session_state.issued_id = None
+    for name in [
+        n for n in st.session_state if n.startswith(("synced_cmd_", "cmd_auto", "cmd_grow"))
+    ]:
+        del st.session_state[name]  # switches re-read the new source's toggles
 
 
 def _with_debug(snapshot: dict) -> dict:
@@ -129,6 +133,14 @@ def _card(snapshot: dict) -> None:
         st.caption("Situation: " + ", ".join(situations))
 
 
+def _toggle_changed(toggle: str, commands: Path, enabled: bool) -> None:
+    """A switch was flipped: write the matching set_toggle command."""
+    if enabled:
+        wanted = st.session_state[f"cmd_{toggle}"]
+        command = append_command(commands, "set_toggle", toggle=toggle, enabled=wanted)
+        st.session_state.issued_id = command["id"]
+
+
 def _controls(snapshot: dict) -> None:
     st.subheader("ᚹ Care controls")
     demo = snapshot.get("source_mode") == "demo"
@@ -149,18 +161,22 @@ def _controls(snapshot: dict) -> None:
 
     st.caption("Automation: auto-water · Aard opens the window · Igni lights the lamp")
     for toggle, label in TOGGLE_LABELS.items():
+        key = f"cmd_{toggle}"
         on = snapshot["toggles"][toggle]
-        clicked = st.button(
-            f"{label}: {'ON' if on else 'OFF'}",
-            key=f"cmd_{toggle}",
-            icon=":material/toggle_on:" if on else ":material/toggle_off:",
-            type="primary" if on else "secondary",
+        # The snapshot is the source of truth (spec §5.2). Follow it whenever it changes,
+        # but not while a click is still waiting for the collector, so the switch
+        # never jumps back under the user's finger.
+        if key not in st.session_state or st.session_state.get(f"synced_{key}") != on:
+            st.session_state[key] = on
+            st.session_state[f"synced_{key}"] = on
+        st.toggle(
+            label,
+            key=key,
             disabled=not enabled,
-            help=reason or f"Click to turn {'off' if on else 'on'}.",
-            width="stretch",
+            help=reason or None,
+            on_change=_toggle_changed,
+            args=(toggle, commands, enabled),
         )
-        if clicked and enabled:
-            send("set_toggle", toggle=toggle, enabled=not on)
     st.caption("Actions: Swallow fertilises · Yrden banishes pests · Quen revives")
     for action, label, icon in ACTION_BUTTONS:
         clicked = st.button(

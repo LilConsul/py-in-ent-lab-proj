@@ -42,20 +42,21 @@ def test_demo_renders_without_exception(app):
 def test_demo_controls_are_enabled(app):
     app.run()
     assert app.button(key="cmd_water_now").disabled is False
-    assert app.button(key="cmd_auto_water").disabled is False
+    assert app.toggle(key="cmd_auto_water").disabled is False
 
 
 def test_demo_click_writes_command_and_changes_the_view(app, demo_commands):
     app.run()
-    assert "OFF" in app.button(key="cmd_auto_water").label
-    app.button(key="cmd_auto_water").click()
+    assert app.toggle(key="cmd_auto_water").value is False
+    app.toggle(key="cmd_auto_water").set_value(True)
     app.run()
     assert not app.exception
     lines = [json.loads(line) for line in demo_commands.read_text("utf-8").splitlines()]
     assert [(c["action"], c["toggle"], c["enabled"]) for c in lines] == [
         ("set_toggle", "auto_water", True)
     ]
-    assert "ON" in app.button(key="cmd_auto_water").label
+    assert app.toggle(key="cmd_auto_water").value is True
+    assert "turned on" in str(app.dataframe[0].value)
     app.button(key="cmd_water_now").click()
     app.run()
     assert "Watered by hand" in str(app.dataframe[0].value)
@@ -71,6 +72,16 @@ def test_demo_reset_forgets_commands(app, demo_commands):
     assert not demo_commands.exists()
 
 
+def test_demo_reset_puts_toggles_back(app):
+    app.run()
+    app.toggle(key="cmd_grow_lamp").set_value(False)
+    app.run()
+    assert app.toggle(key="cmd_grow_lamp").value is False
+    app.button(key="demo_reset").click()
+    app.run()
+    assert app.toggle(key="cmd_grow_lamp").value is True
+
+
 def test_stale_session_controls_stay_disabled(app, tmp_path, make_snapshot):
     latest = tmp_path / "latest.json"
     latest.write_text(json.dumps(make_snapshot()), encoding="utf-8")  # published long ago
@@ -80,6 +91,7 @@ def test_stale_session_controls_stay_disabled(app, tmp_path, make_snapshot):
     app.text_input(key="geralt_path").set_value(str(latest))
     app.run()
     assert app.button(key="cmd_water_now").disabled is True
+    assert app.toggle(key="cmd_auto_water").disabled is True
 
 
 def test_live_session_water_writes_command(app, tmp_path, make_snapshot):
@@ -99,6 +111,23 @@ def test_live_session_water_writes_command(app, tmp_path, make_snapshot):
     assert [json.loads(line)["action"] for line in lines] == ["water_now"]
 
 
+def test_live_toggle_waits_for_the_collector_without_snapping_back(app, tmp_path, make_snapshot):
+    snapshot = make_snapshot(published_at=datetime.now(timezone.utc).isoformat())
+    latest = tmp_path / "latest.json"
+    latest.write_text(json.dumps(snapshot), encoding="utf-8")
+    app.run()
+    app.selectbox(key="geralt_source").set_value("Custom path")
+    app.run()
+    app.text_input(key="geralt_path").set_value(str(latest))
+    app.run()
+    app.toggle(key="cmd_auto_water").set_value(False)
+    app.run()
+    app.run()  # the snapshot still says ON: the switch must not jump back
+    assert app.toggle(key="cmd_auto_water").value is False
+    lines = (tmp_path / "commands.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(line).get("enabled") for line in lines] == [False]
+
+
 def test_stub_areas_degrade(app):
     app.run()
     assert not app.exception
@@ -108,9 +137,6 @@ def test_stub_areas_degrade(app):
 
 
 CONTROL_KEYS = [
-    "cmd_auto_water",
-    "cmd_auto_window",
-    "cmd_grow_lamp",
     "cmd_water_now",
     "cmd_fertilize",
     "cmd_banish_pests",
@@ -127,10 +153,11 @@ def test_controls_use_material_icons_not_emoji(app):
         assert button.label.isascii() or any("ᚠ" <= ch <= "᛿" for ch in button.label), key
 
 
-def test_toggle_that_is_on_is_highlighted(app):
+def test_automation_uses_native_toggles_showing_the_snapshot(app):
     app.run()
-    assert app.button(key="cmd_grow_lamp").proto.type == "primary"  # ON in the demo
-    assert app.button(key="cmd_auto_water").proto.type == "secondary"  # OFF in the demo
+    assert app.toggle(key="cmd_grow_lamp").value is True  # ON in the demo
+    assert app.toggle(key="cmd_auto_water").value is False  # OFF in the demo
+    assert not [b for b in app.button if b.key in ("cmd_auto_water", "cmd_grow_lamp")]
 
 
 def _debug(app, health: int):
