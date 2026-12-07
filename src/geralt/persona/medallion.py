@@ -6,6 +6,8 @@
 
 import html
 
+from geralt.persona import runes
+
 RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃ"
 ALARMS = ("medallion", "pests", "toxic", "thirsty", "cold", "hot", "dark")
 REASON_TEXT = {
@@ -42,45 +44,49 @@ def medallion_reading(state: str, situations: list[str]) -> tuple[str, list[str]
 
 def medallion_html(level: str, reasons: list[str]) -> str:
     """HTML and CSS for the medallion at `level`, with the reasons in words."""
-    color = COLORS[level]
-    runes = "".join(
-        f'<span class="gm-rune" style="transform: rotate({i * 30}deg) translateY(-50px) '
-        f'rotate({-i * 30}deg); animation-delay: {i * 0.12:.2f}s;">{rune}</span>'
+    glow = COLORS[level]
+    wolf = runes.icon_svg("wolf-head", size=62) or '<span style="font-size: 44px;">🐺</span>'
+    ring = "".join(
+        f'<span class="gm-rune" style="transform: rotate({i * 30}deg) translateY(-53px);'
+        f' animation-delay: {i * 0.12:.2f}s;">{rune}</span>'
         for i, rune in enumerate(RUNES)
     )
     caption = CAPTIONS[level]
     if reasons:
         caption += ": " + ", ".join(REASON_TEXT.get(r, r) for r in reasons) + "."
-    return f"""
+    lit = "" if level == "calm" else f"color: {glow}; text-shadow: 0 0 6px {glow};"
+    return f"""{runes.font_css()}
 <style>
 .gm-box {{ display: flex; align-items: center; gap: 18px; margin: 4px 0 12px; }}
-.gm-medallion {{ position: relative; width: 120px; height: 120px; flex: none;
-  border-radius: 50%; border: 3px solid {color};
-  background: radial-gradient(circle, #3a3f44 0%, #1d2023 70%);
-  box-shadow: 0 0 10px {color}; }}
-.gm-wolf {{ position: absolute; inset: 0; display: flex; align-items: center;
-  justify-content: center; font-size: 46px; }}
-.gm-rune {{ position: absolute; left: 50%; top: 50%; width: 16px; height: 16px;
-  margin: -8px 0 0 -8px; text-align: center; font-size: 14px; line-height: 16px;
-  color: {color}; text-shadow: 0 0 4px {color}; }}
+.gm-medallion {{ position: relative; width: 128px; height: 128px; flex: none; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #e4e7ea 0%, #a7afb5 38%, #6b737a 70%, #3d4348 100%);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.5), inset 0 -4px 8px rgba(0,0,0,.55),
+    0 3px 8px rgba(0,0,0,.6); }}
+.gm-face {{ position: absolute; inset: 22px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; color: #c9ced2;
+  background: radial-gradient(circle at 40% 35%, #5d656b 0%, #34393d 60%, #23272a 100%);
+  box-shadow: inset 0 3px 6px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.35); }}
+.gm-face svg {{ filter: drop-shadow(0 1px 0 rgba(0,0,0,.8)); }}
+.gm-rune {{ position: absolute; left: 50%; top: 50%; width: 14px; height: 14px;
+  margin: -7px 0 0 -7px; text-align: center; font-size: 12px; line-height: 14px;
+  color: #3a4045; text-shadow: 0 1px 0 rgba(255,255,255,.45); {lit} }}
 .gm-caption {{ font-size: 15px; }}
-.gm-box[data-level="calm"] .gm-medallion {{ animation: gm-glow 4s ease-in-out infinite; }}
-.gm-box[data-level="humming"] .gm-medallion {{ animation: gm-hum 0.5s ease-in-out infinite; }}
+.gm-box[data-level="humming"] .gm-medallion {{ animation: gm-hum 0.6s ease-in-out infinite; }}
 .gm-box[data-level="humming"] .gm-rune {{ animation: gm-flicker 1.4s ease-in-out infinite; }}
 .gm-box[data-level="trembling"] .gm-medallion {{ animation: gm-shake 0.12s linear infinite; }}
 .gm-box[data-level="trembling"] .gm-rune {{ animation: gm-flicker 0.5s steps(2) infinite; }}
-@keyframes gm-glow {{ 50% {{ box-shadow: 0 0 18px {color}; }} }}
-@keyframes gm-hum {{ 50% {{ transform: rotate(1.5deg) scale(1.02); }} }}
+@keyframes gm-hum {{ 50% {{ transform: rotate(1.2deg); }} }}
 @keyframes gm-shake {{
   25% {{ transform: translate(-2px, 1px) rotate(-3deg); }}
   75% {{ transform: translate(2px, -1px) rotate(3deg); }} }}
-@keyframes gm-flicker {{ 50% {{ opacity: 0.3; }} }}
+@keyframes gm-flicker {{ 50% {{ opacity: 0.35; }} }}
 @media (prefers-reduced-motion: reduce) {{
   .gm-medallion, .gm-rune {{ animation: none !important; }} }}
 </style>
 <div class="gm-box" data-level="{level}">
   <div class="gm-medallion" role="img" aria-label="{html.escape(caption)}">
-    <div class="gm-wolf">🐺</div>{runes}
+    <div class="gm-runes">{ring}</div>
+    <div class="gm-face">{wolf}</div>
   </div>
   <div class="gm-caption">{html.escape(caption)}</div>
 </div>

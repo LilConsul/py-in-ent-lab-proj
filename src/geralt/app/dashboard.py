@@ -19,6 +19,7 @@ from geralt.core import sandbox
 from geralt.core.commands import append_command, controls_enabled
 from geralt.core.contract import SESSIONS_DIR, find_geralt_snapshots, read_geralt_snapshot
 from geralt.core.make_demo import DEMO_PATH
+from geralt.persona import runes
 from geralt.persona.card import ASSETS_DIR, card_html, image_for_state
 from geralt.persona.medallion import medallion_html, medallion_reading
 from geralt.persona.mood import (
@@ -44,7 +45,10 @@ ACTION_BUTTONS = [
 
 st.set_page_config(page_title="Geralt the Ficus", page_icon="🌿", layout="wide")
 st.title("ᚹ Geralt of Rivia, the Ficus")
-st.caption("ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ  ·  A witcher in a pot. Keep him alive.  ·  ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ")
+st.markdown(
+    runes.font_css() + runes.banner_html("A witcher in a pot. Keep him alive."),
+    unsafe_allow_html=True,
+)
 
 with st.sidebar:
     st.header("Snapshot")

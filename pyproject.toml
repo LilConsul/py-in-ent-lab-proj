@@ -29,7 +29,7 @@ packages = [
 ]
 
 [tool.setuptools.package-data]
-"geralt.persona" = ["assets/*"]
+"geralt.persona" = ["assets/*", "assets/runes/*"]
 "geralt.core" = ["demo.json"]
 
 [dependency-groups]
