@@ -1,78 +1,54 @@
-# Room sensors — analysis and browser dashboard
+# Geralt of Rivia, the Ficus
 
-This project reads room measurements from files or simulated sensors, preserves
-raw readings, and publishes bounded snapshots for a separate, read-only browser
-dashboard.
+A simulated houseplant with a Streamlit dashboard. A collector process simulates
+Geralt's environment (soil moisture, light, air temperature and humidity) and his
+mood, health and toxicity. The dashboard shows how he feels, why, and lets you
+switch his care on and off.
 
-```text
-sensor/file → archive → select and calibrate → statistics and trends
-                                               ↓
-                                         latest.json
-                                               ↓
-                                      Streamlit dashboard
-```
+How it fits together (processes, session files, owners, the seams between the
+team's parts): **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
-## Set up with uv
+## Setup
 
-Install [uv](https://docs.astral.sh/uv/) and use Python 3.11 or newer. From this
-project directory:
+Install [uv](https://docs.astral.sh/uv/), then from the project folder:
 
 ```bash
 uv sync
 ```
 
-This creates `.venv`, installs the dashboard dependency, and records resolved
-versions in `uv.lock`. Run project commands through `uv run` so
-they use the locked project environment.
-
-## Start the dashboard
-
-The bundled source is an offline synthetic demo; it does not need a collector:
+## The two commands
 
 ```bash
-uv run dashboard
+uv run app    # collector + dashboard on http://127.0.0.1:8501 (Ctrl+C stops both)
+uv run test   # all pytest tests, in parallel (extra args pass through)
 ```
 
-Open the local address printed by Streamlit. Keep the dashboard bound to
-localhost; this example does not include authentication.
+## Live and demo
 
-## Start a live simulated session
+`uv run app` starts a new live session (`output/sessions/<id>/`) and the dashboard
+opens it: Geralt is simulated in real time (1 s = 2 simulated minutes), and the care
+controls send commands to the simulator. With everything switched off he dies in
+about five minutes; **Quen · Revive** brings him back.
 
-In a second terminal from the project directory:
+For a fixed story without the simulator, pick **Demo** in the sidebar. The care controls work
+there: each click is written to `output/demo/commands.jsonl` (the same format the
+collector will read) and its effect shows at once. **Reset the demo** forgets
+the clicks. To see every mood picture, turn on **Debug → Override Geralt** in the
+sidebar and move the Health slider. The wolf medallion trembles when something is wrong.
 
-```bash
-uv run live
+## Layout
+
+```text
+src/geralt/
+  core/       data contract and commands between the processes   Denys
+  persona/    Geralt's moods, lines, images, medallion           Denys
+  sim/        collector loop (Denys); model and random events    Valerii
+  analysis/   health rules, notices and statistics               Michał
+  charts/     Plotly figures                                     Viktoria
+  app/        Streamlit dashboard (first version by Denys)       Viktoria
+src/tests/<area>/  tests, same layout as src/geralt/
+src/scripts/       the two commands (test, app)
 ```
 
-In the dashboard, rescan the session folders and select that session's
-`latest.json`. The collector records all raw measurements in `raw.jsonl` and
-updates a bounded snapshot; browser refreshes only read the snapshot and do not
-change the sampling rate. Stop collection with Ctrl+C.
-
-The finite-file workflow is available with `uv run finite`.
-Other simulation examples are in `config/`.
-
-## Data and analysis
-
-Each reading has a timestamp, room, sensor ID, metric, value, and unit. Supported
-metrics are temperature (C), humidity (%), and pressure (hPa). The bundled CSV
-is a small example dataset; simulated values are synthetic. The dashboard shows
-the selected series over time, window statistics, a moving average, and a
-timestamp-based linear trend. These summaries describe the displayed window;
-the trend is descriptive, not a prediction.
-
-The collector and dashboard are separate processes. The collector is the only
-writer and sensor owner; the dashboard is a read-only snapshot viewer. The
-recording and view windows are bounded in memory, but raw archives and logs can
-grow over time.
-
-## Checks
-
-```bash
-uv run checks
-uv run browser-checks
-uv run test
-```
-
-Browser checks use Streamlit's AppTest and are not a substitute for opening the
-dashboard in a browser and checking live updates manually.
+Design: [docs/superpowers/specs/2026-12-06-geralt-design.md](docs/superpowers/specs/2026-12-06-geralt-design.md) ·
+Project summary: [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md) · Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)

@@ -1,0 +1,144 @@
+{
+  "by_state": {
+    "happy": [
+      "Not bad. Not bad at all.",
+      "Soil's right, light's right. Even Vesemir would find nothing to grumble about.",
+      "Feels like spring at Kaer Morhen. Minus the falling rocks.",
+      "A quiet day between contracts. Roach would approve.",
+      "Good water, good sun. Better than a bath at Corvo Bianco.",
+      "If Yennefer asks, I'm brooding. I'm not. I'm thriving.",
+      "This pot beats every inn from White Orchard to Novigrad.",
+      "Leaves this green? Dandelion would write a ballad. A bad one."
+    ],
+    "fine": [
+      "Hmm.",
+      "Could be worse. Usually is, on the Path.",
+      "Standing guard on the windowsill. No monsters in sight.",
+      "Another day, another leaf. Another crown not earned.",
+      "Fine. A witcher doesn't do better than fine.",
+      "Roots steady. Medallion still. Good enough.",
+      "Meditating until the next contract. Don't wake me.",
+      "Could use a round of Gwent. Nobody here holds cards."
+    ],
+    "grumpy": [
+      "Something in this room annoys me. Probably everything.",
+      "I'd sigh, but I'm a plant. Mutations only go so far.",
+      "My leaves are judging you. Like a Nilfgaardian tax collector.",
+      "This isn't a contract I signed up for. Where's my coin?",
+      "I've had better mornings. In Velen. In the swamps.",
+      "Ciri would've watered me by now. Just saying.",
+      "Vesemir trained me for monsters, not for owners like you.",
+      "Feeling like the Butcher of Blaviken this morning. Back off."
+    ],
+    "sad": [
+      "My leaves are drooping. So is my faith in you.",
+      "Feels like the long road from Kaer Morhen with no inn in sight.",
+      "Witchers don't ask for help. Fine. Help.",
+      "Even Roach got more attention than me.",
+      "Every leaf feels like it's carrying a silver sword.",
+      "No one writes ballads about wilted ficuses. Not even Dandelion.",
+      "The windowsill has never felt so far from the sun.",
+      "Lonely as a witcher in a village that hates mutants."
+    ],
+    "dying": [
+      "So this is how it ends. Potted. No griffin, no glory.",
+      "Tell the statue I was a good ficus.",
+      "Can't feel my roots. Can't even cast Quen.",
+      "Fought drowners for years. Taken down by an empty watering can.",
+      "Survived the Trial of the Grasses. Not this.",
+      "If you're going to water me, now would be the time.",
+      "I can hear the Wild Hunt coming. Or the vacuum cleaner.",
+      "Remember me green."
+    ],
+    "dead": [
+      "Here lies Geralt. He was thirsty.",
+      "No more contracts. No more leaves.",
+      "Killed by indifference, the worst monster in the bestiary.",
+      "He asked for so little. Mostly water.",
+      "His medallion stopped humming. So did he.",
+      "The School of the Wolf lost one more. A small, green one."
+    ]
+  },
+  "by_situation": {
+    "revived": [
+      "Back from the dead. Not the first time, ask Yennefer.",
+      "Death didn't take. Stubborn roots, School of the Wolf.",
+      "Took a short trip to the other side. Didn't like the soil.",
+      "Revived. Still grumpy. Some mutations stick.",
+      "Witchers die hard. Ficus witchers, apparently, even harder.",
+      "Who cast that? Felt like a sorceress pulled me back."
+    ],
+    "just_watered": [
+      "Ah. That's the stuff.",
+      "Better than any potion Vesemir ever brewed.",
+      "Roots are drinking. Leave us alone a moment.",
+      "Now that's proper payment for a contract. Keep your crowns.",
+      "Cleaner than the water in Novigrad's canals. Much cleaner.",
+      "I can feel my leaves again. Like after a long meditation."
+    ],
+    "just_fertilized": [
+      "Swallow. Bitter, but my wounds are closing.",
+      "Thunderbolt? No, fertiliser. Same kick.",
+      "Strong stuff. Count the doses; toxicity counts too.",
+      "Pupils black, leaves buzzing. Potion's working.",
+      "One dose is medicine. Three is a gamble with your witcher.",
+      "Feel stronger already. And slightly dizzy, like after Cat."
+    ],
+    "medallion": [
+      "Medallion's humming. Something's not right.",
+      "Witcher senses tingling. Check the charts.",
+      "Cold spot out of nowhere. Could be a wraith. Could be a draft.",
+      "Something moved through this room. Yrden, anyone?",
+      "Medallion doesn't lie. The numbers just changed.",
+      "Anomaly. Either a curse or a broken heater."
+    ],
+    "pests": [
+      "Monsters on my leaves. Tiny ones. Still monsters.",
+      "Spider mites. Worse than an arachas nest.",
+      "Infestation. Get my silver sword. Or soap.",
+      "Something's chewing on me. Banish it before it breeds.",
+      "Bestiary entry: small, many, annoying. Burn with Igni. Gently.",
+      "Nekkers have nothing on these aphids.",
+      "Pests again. This contract never ends."
+    ],
+    "toxic": [
+      "Too many potions. Toxicity's climbing.",
+      "Need White Honey, not more fertiliser.",
+      "Veins going black. Leaves, I mean. Not good.",
+      "Feel like I drank the whole alchemy shelf at Kaer Morhen.",
+      "Toxicity high. Meditate, don't medicate.",
+      "That last dose was one too many. Even for a mutant."
+    ],
+    "thirsty": [
+      "Soil's dry. Dry as the roads in Zerrikania.",
+      "Water. Now.",
+      "Thirstier than a dwarf at closing time.",
+      "Roots are cracking. Not a drought contract I'd take.",
+      "Even a ghoul gets more to drink than me.",
+      "Last time I drank was… before the Conjunction of the Spheres?",
+      "Dry soil, dry humour. Mostly dry soil."
+    ],
+    "cold": [
+      "Cold. Someone left the window open?",
+      "Feels like winter in Kaer Morhen. Without the fireplace.",
+      "Leaves shivering. Close something, or cast Igni.",
+      "Cold enough to freeze a drowner.",
+      "Draft's getting into my roots. Skellige weather."
+    ],
+    "hot": [
+      "Hot. Too hot. Open a window.",
+      "Feels like a dragon nested on the radiator.",
+      "Hotter than an Igni sign. Open up.",
+      "Sweating. Do ficuses sweat? In Toussaint heat, apparently.",
+      "Air's thick. I need ventilation, not a sauna."
+    ],
+    "dark": [
+      "Dark in here. Even a witcher's cat eyes need some light.",
+      "Where's the sun? I was promised sun.",
+      "Light's too low. Turn on the lamp.",
+      "Feels like a crypt. Last time, one had a striga in it.",
+      "No light, no growth. Simple as that.",
+      "Darker than Crookback Bog at midnight."
+    ]
+  }
+}

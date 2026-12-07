@@ -1,0 +1,252 @@
+"""The plant model behind the collector (issue 1, owner: Valerii).
+
+THIS IS CORE'S STAND-IN so `uv run app` works before issue 1 lands. Issue 1
+replaces the internals; the public interface (spec §5.3) must stay:
+
+    PlantModel(seed, sim_start)
+    .sim_time, .toggles
+    .apply(command) -> list[event]      a §5.2 command, events with source "user"
+    .tick(sim_dt_seconds) -> list[event] automation and random events
+    .point() -> dict                     a §5.1 point
+    .state() -> dict                     the §5.1 "state" object
+
+Random events come from `geralt.sim.events.roll_events` and Geralt's reaction from
+`geralt.analysis.health.assess`. While those still raise NotImplementedError,
+no random events happen and `fallback_assess` stands in for `assess`.
+"""
+
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+from math import exp, isfinite, pi, sin
+
+from geralt.analysis import health
+from geralt.core.contract import COMFORT
+from geralt.sim import events
+
+LAMP_HOURS = range(7, 20)
+MOOD_TIME_CONSTANT_S = 1200.0  # mood covers ~63 % of the gap to its target in 20 sim minutes
+THIRSTY = 25.0
+
+
+def _clamp(value: float, low: float = 0.0, high: float = 100.0) -> float:
+    return max(low, min(high, value))
+
+
+def _inside(metric: str, value: float) -> bool:
+    low, high = COMFORT[metric]
+    return value >= low and (high is None or value <= high)
+
+
+def _ideal(metric: str) -> str:
+    low, high = COMFORT[metric]
+    return f"≥ {low:g}" if high is None else f"{low:g}-{high:g}"
+
+
+def fallback_assess(conditions: dict) -> dict:
+    """A simple comfort check with the same shape as `health.assess` (spec §5.3)."""
+    metrics = ["soil_moisture", "air_temperature", "air_humidity"]
+    if conditions["daytime"]:
+        metrics.append("light")
+    notices, inside = [], 0
+    for metric in metrics:
+        value = conditions[metric]
+        ok = _inside(metric, value)
+        inside += ok
+        severity = "ok" if ok else "warn"
+        if metric == "soil_moisture" and value < THIRSTY:
+            severity = "bad"
+        notices.append(
+            {
+                "metric": metric,
+                "value": round(value, 1),
+                "ideal": _ideal(metric),
+                "severity": severity,
+                "text": f"{metric.replace('_', ' ')} is {value:.0f}; ideal {_ideal(metric)}.",
+            }
+        )
+    target = 100.0 * inside / len(metrics)
+    if conditions["pests"]:
+        target -= 25
+        notices.append(
+            {
+                "metric": "pests",
+                "value": None,
+                "ideal": "none",
+                "severity": "bad",
+                "text": f"{conditions['pests']} on the leaves.",
+            }
+        )
+    if conditions["toxicity"] > 60:
+        target -= conditions["toxicity"] - 60
+    if conditions["soil_moisture"] < THIRSTY:
+        target -= 25
+    target = _clamp(target)
+    return {"mood_target": target, "health_per_hour": (target - 50) / 50 * 20, "notices": notices}
+
+
+class PlantModel:
+    """Geralt and his room, advanced by `tick` on a simulated clock."""
+
+    def __init__(self, seed: int = 7, sim_start: datetime | None = None):
+        self.rng = random.Random(seed)
+        self.sim_time = sim_start or datetime.now(timezone.utc).replace(microsecond=0)
+        self.toggles = {"auto_water": True, "auto_window": True, "grow_lamp": True}
+        self.soil, self.mood, self.health, self.toxicity = 55.0, 75.0, 90.0, 0.0
+        self.alive, self.window_open = True, False
+        self.weather, self.pests = "sunny", None
+        self.stuffiness = 0.0
+        self.anomaly: tuple[str, float, datetime] | None = None
+        self._environment()
+
+    # --- the interface ---------------------------------------------------
+
+    def apply(self, command: dict) -> list[dict]:
+        action = command["action"]
+        if action == "set_toggle":
+            self.toggles[command["toggle"]] = command["enabled"]
+            word = "on" if command["enabled"] else "off"
+            return [self._event("toggle", "user", f"{command['toggle']} turned {word}")]
+        if action == "revive":
+            if self.alive:
+                return []
+            self.alive, self.health, self.mood = True, 40.0, 40.0
+            return [self._event("revive", "user", "Revived")]
+        if not self.alive:
+            return []
+        if action == "water_now":
+            self.soil = _clamp(self.soil + 35)
+            return [self._event("water", "user", "Watered by hand")]
+        if action == "fertilize":
+            self.toxicity = _clamp(self.toxicity + 20)
+            self.mood = _clamp(self.mood + 8)
+            return [self._event("fertilize", "user", "Swallow potion")]
+        if action == "banish_pests" and self.pests:
+            self.pests = None
+            return [self._event("pests_banished", "user", "Pests banished")]
+        return []
+
+    def tick(self, sim_dt_seconds: float) -> list[dict]:
+        hours = sim_dt_seconds / 3600
+        self.sim_time += timedelta(seconds=sim_dt_seconds)
+        happened = self._random_events(sim_dt_seconds)
+        self._environment(hours)
+        happened += self._automation()
+        self.soil = _clamp(self.soil - (8 + 0.5 * max(0.0, self.temperature - 21)) * hours)
+        self.toxicity = _clamp(self.toxicity - 2.5 * hours)
+        if self.alive:
+            reaction = self._assess()
+            pull = 1 - exp(-sim_dt_seconds / MOOD_TIME_CONSTANT_S)
+            self.mood = _clamp(self.mood + (reaction["mood_target"] - self.mood) * pull)
+            self.health = _clamp(self.health + reaction["health_per_hour"] * hours)
+            if self.health <= 0:
+                self.alive, self.mood = False, 0.0
+                happened.append(self._event("death", "automation", "Geralt has died"))
+        return happened
+
+    def point(self) -> dict:
+        return {
+            "time": self.sim_time.isoformat(),
+            "soil_moisture": round(self.soil, 2),
+            "light": round(self.light, 1),
+            "air_temperature": round(self.temperature, 2),
+            "air_humidity": round(self.humidity, 2),
+            "mood": round(self.mood, 2),
+            "health": round(self.health, 2),
+            "toxicity": round(self.toxicity, 2),
+        }
+
+    def state(self) -> dict:
+        return {
+            "mood": round(self.mood, 2),
+            "health": round(self.health, 2),
+            "toxicity": round(self.toxicity, 2),
+            "alive": self.alive,
+            "window_open": self.window_open,
+            "weather": self.weather,
+            "pests": self.pests,
+        }
+
+    # --- internals (issue 1 may replace all of this) ----------------------
+
+    def _event(self, kind: str, source: str, detail: str) -> dict:
+        return {"time": self.sim_time.isoformat(), "kind": kind, "source": source, "detail": detail}
+
+    def _hour(self) -> float:
+        return self.sim_time.hour + self.sim_time.minute / 60
+
+    def _environment(self, hours: float = 0.0) -> None:
+        hour = self._hour()
+        daylight = max(0.0, sin(pi * (hour - 6) / 14)) if 6 <= hour <= 20 else 0.0
+        sun = daylight * 12000 * {"sunny": 1.0, "cloudy": 0.35, "heatwave": 1.1}[self.weather]
+        lamp = 1500.0 if self.toggles["grow_lamp"] and int(hour) in LAMP_HOURS else 0.0
+        noise = self.rng.gauss(0, 120) if sun + lamp > 0 else 0.0
+        self.light = max(0.0, sun + lamp + noise)
+        if self.window_open:
+            self.stuffiness = max(0.0, self.stuffiness - 3.0 * hours)
+        else:
+            self.stuffiness = min(8.0, self.stuffiness + 0.8 * hours)
+        temperature = 19.0 + 4.0 * daylight + self.stuffiness + self.rng.gauss(0, 0.15)
+        temperature += 5.0 if self.weather == "heatwave" else 0.0
+        temperature -= 1.5 if self.window_open else 0.0
+        if self.anomaly and self.sim_time < self.anomaly[2]:
+            temperature += self.anomaly[1]
+        self.temperature = temperature
+        self.humidity = _clamp(56.0 - 2.2 * (temperature - 19.0) + self.rng.gauss(0, 0.6))
+
+    def _automation(self) -> list[dict]:
+        happened = []
+        if self.toggles["auto_water"] and self.alive and self.soil < THIRSTY:
+            self.soil = _clamp(self.soil + 40)
+            happened.append(self._event("water", "automation", "Soil below 25%: auto-watered"))
+        if self.toggles["auto_window"]:
+            if not self.window_open and self.temperature > 24:
+                self.window_open = True
+                happened.append(self._event("window_open", "automation", "Too warm: Aard"))
+            elif self.window_open and self.temperature < 21:
+                self.window_open = False
+                happened.append(self._event("window_close", "automation", "Cool again"))
+        return happened
+
+    def _random_events(self, sim_dt_seconds: float) -> list[dict]:
+        try:
+            rolled = events.roll_events(self.rng, self.state(), sim_dt_seconds)
+        except NotImplementedError:
+            return []
+        except Exception as error:  # issue 1's bug must not stop the live session
+            print(f"[model] roll_events failed: {error!r}", file=sys.stderr)
+            return []
+        happened = []
+        for event in rolled:
+            event = {**event, "time": self.sim_time.isoformat(), "source": "random"}
+            effect = event.get("effect") or {}
+            if "weather" in effect:
+                self.weather = effect["weather"]
+            if "pests" in effect:
+                self.pests = effect["pests"]
+            if "metric" in effect:
+                until = self.sim_time + timedelta(seconds=effect.get("duration_s", 600))
+                self.anomaly = (effect["metric"], float(effect.get("delta", 0.0)), until)
+            happened.append(event)
+        return happened
+
+    def _assess(self) -> dict:
+        conditions = {
+            "soil_moisture": self.soil,
+            "light": self.light,
+            "air_temperature": self.temperature,
+            "air_humidity": self.humidity,
+            "toxicity": self.toxicity,
+            "pests": self.pests,
+            "daytime": int(self._hour()) in LAMP_HOURS,
+        }
+        try:
+            reaction = health.assess(conditions)
+            if all(isfinite(reaction[k]) for k in ("mood_target", "health_per_hour")):
+                return reaction
+            print(f"[model] assess gave non-finite numbers: {reaction!r}", file=sys.stderr)
+        except NotImplementedError:
+            pass
+        except Exception as error:  # issue 2's bug must not stop the live session
+            print(f"[model] assess failed: {error!r}", file=sys.stderr)
+        return fallback_assess(conditions)

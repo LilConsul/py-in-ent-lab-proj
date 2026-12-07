@@ -1,0 +1,316 @@
+"""Geralt's dashboard (spec §8). Started by `uv run app`.
+
+The page never runs the simulation: it reads `latest.json` snapshots and only
+appends commands to `commands.jsonl` next to the selected snapshot. On the demo,
+commands go to the sandbox file instead and the sandbox shows their effect.
+"""
+
+import json
+import random
+import time
+from copy import deepcopy
+from datetime import datetime, timezone
+from pathlib import Path
+
+import streamlit as st
+
+from geralt.analysis.stats import analyze
+from geralt.charts import figures
+from geralt.core import sandbox
+from geralt.core.commands import append_command, controls_enabled
+from geralt.core.contract import (
+    FRESH_SECONDS,
+    SESSIONS_DIR,
+    find_geralt_snapshots,
+    parse_time,
+    read_geralt_snapshot,
+)
+from geralt.core.make_demo import DEMO_PATH
+from geralt.persona import runes
+from geralt.persona.card import ASSETS_DIR, card_html, image_for_state
+from geralt.persona.medallion import medallion_html, medallion_reading
+from geralt.persona.mood import (
+    detect_situations,
+    load_lines,
+    mood_state,
+    pick_line,
+    visual_style,
+)
+
+LINE_SECONDS = 8
+# Labels carry the Sign's rune where a Sign fits; icons are Material Symbols built into Streamlit.
+TOGGLE_LABELS = {
+    "auto_water": "Auto-water",
+    "auto_window": "ᚨ Aard · Window",
+    "grow_lamp": "ᛁ Igni · Lamp",
+}
+ACTION_BUTTONS = [
+    ("water_now", "Water now", ":material/water_drop:"),
+    ("fertilize", "Swallow", ":material/science:"),
+    ("banish_pests", "ᛃ Yrden · Pests", ":material/pest_control:"),
+    ("revive", "ᚲ Quen · Revive", ":material/shield:"),
+]
+
+
+STALE_RUNNING_SECONDS = 3 * FRESH_SECONDS
+
+
+def _default_source(sessions: list[Path]) -> int:
+    """Open the newest live session (what `uv run app` just started), else the demo.
+
+    A session still says "running" after its collector was killed, so it must
+    also have published recently.
+    """
+    now = datetime.now(timezone.utc)
+    for number, latest in enumerate(sessions, start=1):
+        try:
+            document = json.loads(latest.read_text(encoding="utf-8"))
+            age = (now - parse_time(document["published_at"])).total_seconds()
+        except OSError, ValueError, KeyError, TypeError:
+            continue
+        if document.get("status") == "running" and age <= STALE_RUNNING_SECONDS:
+            return number
+    return 0
+
+
+st.set_page_config(page_title="Geralt the Ficus", page_icon="🌿", layout="wide")
+st.title("ᚹ Geralt of Rivia, the Ficus")
+st.markdown(
+    runes.font_css() + runes.banner_html("A witcher in a pot. Keep him alive."),
+    unsafe_allow_html=True,
+)
+
+with st.sidebar:
+    st.header("Snapshot")
+    sessions = find_geralt_snapshots(SESSIONS_DIR)
+    choice = st.selectbox(
+        "Source",
+        ["Demo", *[str(p) for p in sessions], "Custom path"],
+        index=_default_source(sessions),
+        key="geralt_source",
+    )
+    if choice == "Demo":
+        path = DEMO_PATH
+    elif choice == "Custom path":
+        text = st.text_input("Path to latest.json", key="geralt_path")
+        path = Path(text).expanduser() if text.strip() else None
+    else:
+        path = Path(choice)
+    st.button("Rescan sessions", icon=":material/refresh:")
+    paused = st.checkbox("Pause updates", key="geralt_paused")
+    refresh = st.selectbox("Refresh every (s)", [1, 2, 5], key="geralt_refresh")
+
+    st.header("Debug")
+    override = st.toggle(
+        "Override Geralt",
+        key="debug_override",
+        help="Display only: sets mood and health together to see every picture. "
+        "Writes no commands.",
+    )
+    debug_health = st.slider("Health", 0, 100, 80, key="debug_health", disabled=not override)
+
+# A different source must never show the previous source's data.
+if st.session_state.get("active_path") != str(path):
+    st.session_state.active_path = str(path)
+    st.session_state.last_good = None
+    st.session_state.read_problem = None
+    st.session_state.issued_id = None
+    for name in [
+        n for n in st.session_state if n.startswith(("synced_cmd_", "cmd_auto", "cmd_grow"))
+    ]:
+        del st.session_state[name]  # switches re-read the new source's toggles
+
+
+def _with_debug(snapshot: dict) -> dict:
+    """Apply the debug slider to a copy used only for Geralt's card (mood follows health)."""
+    if not override:
+        return snapshot
+    shown = deepcopy(snapshot)
+    shown["state"].update(mood=float(debug_health), health=float(debug_health))
+    shown["state"]["alive"] = debug_health > 0
+    return shown
+
+
+def _current_line(state: str, situations: list[str]) -> str:
+    """Rotate lines every LINE_SECONDS, or at once when the situation changes."""
+    key = (state, tuple(situations))
+    now = time.monotonic()
+    memory = st.session_state
+    if (
+        memory.get("line") is None
+        or memory.get("line_key") != key
+        or now - memory.get("line_at", 0.0) >= LINE_SECONDS
+    ):
+        lines = load_lines(ASSETS_DIR / "lines.json")
+        memory.line = pick_line(lines, state, situations, memory.get("line"), random.Random())
+        memory.line_key, memory.line_at = key, now
+    return memory.line
+
+
+def _card(snapshot: dict) -> None:
+    shown = _with_debug(snapshot)
+    state_info = shown["state"]
+    state = mood_state(state_info["mood"], state_info["alive"])
+    situations = detect_situations(shown)
+    st.markdown(medallion_html(*medallion_reading(state, situations)), unsafe_allow_html=True)
+    line = _current_line(state, situations)
+    style = visual_style(state_info["health"], state_info["alive"])
+    st.markdown(card_html(image_for_state(state), style, state, line), unsafe_allow_html=True)
+    st.metric("Mood", f"{state_info['mood']:.0f} / 100")
+    st.progress(int(round(state_info["health"])), text=f"Health {state_info['health']:.0f}")
+    st.progress(int(round(state_info["toxicity"])), text=f"Toxicity {state_info['toxicity']:.0f}")
+    if situations:
+        st.caption("Situation: " + ", ".join(situations))
+
+
+def _toggle_changed(toggle: str, commands: Path, enabled: bool) -> None:
+    """A switch was flipped: write the matching set_toggle command."""
+    if enabled:
+        wanted = st.session_state[f"cmd_{toggle}"]
+        command = append_command(commands, "set_toggle", toggle=toggle, enabled=wanted)
+        st.session_state.issued_id = command["id"]
+
+
+def _controls(snapshot: dict) -> None:
+    st.subheader("ᚹ Care controls")
+    demo = snapshot.get("source_mode") == "demo"
+    if demo:
+        enabled, reason = True, ""
+        commands = sandbox.DEMO_COMMANDS
+        st.caption("Demo sandbox: clicks are written to output/demo/commands.jsonl.")
+    else:
+        enabled, reason = controls_enabled(snapshot, datetime.now(timezone.utc))
+        commands = Path(path).parent / "commands.jsonl"
+    if not enabled:
+        st.caption(reason)
+
+    def send(action: str, **fields) -> None:
+        st.session_state.issued_id = append_command(commands, action, **fields)["id"]
+        if demo:  # the sandbox applies it at once; redraw so the click shows now
+            st.rerun(scope="fragment")
+
+    st.caption("Automation: auto-water · Aard opens the window · Igni lights the lamp")
+    for toggle, label in TOGGLE_LABELS.items():
+        key = f"cmd_{toggle}"
+        on = snapshot["toggles"][toggle]
+        # The snapshot is the source of truth (spec §5.2). Follow it whenever it changes,
+        # but not while a click is still waiting for the collector, so the switch
+        # never jumps back under the user's finger.
+        if key not in st.session_state or st.session_state.get(f"synced_{key}") != on:
+            st.session_state[key] = on
+            st.session_state[f"synced_{key}"] = on
+        st.toggle(
+            label,
+            key=key,
+            disabled=not enabled,
+            help=reason or None,
+            on_change=_toggle_changed,
+            args=(toggle, commands, enabled),
+        )
+    st.caption("Actions: Swallow fertilises · Yrden banishes pests · Quen revives")
+    for action, label, icon in ACTION_BUTTONS:
+        clicked = st.button(
+            label,
+            key=f"cmd_{action}",
+            icon=icon,
+            disabled=not enabled,
+            help=reason or None,
+            width="stretch",
+        )
+        if clicked and enabled:
+            send(action)
+    if demo and st.button(
+        "ᛟ Reset the demo",
+        key="demo_reset",
+        icon=":material/restart_alt:",
+        type="tertiary",
+        width="stretch",
+    ):
+        sandbox.reset_sandbox(sandbox.DEMO_COMMANDS)
+        st.session_state.issued_id = None
+        st.rerun(scope="fragment")
+
+    issued = st.session_state.get("issued_id")
+    if issued and snapshot.get("last_command_id") != issued:
+        st.caption("⏳ Waiting for the collector to apply your last command…")
+
+
+def _analysis(snapshot: dict) -> dict | None:
+    st.subheader("ᛞ Analysis")
+    try:
+        result = analyze(snapshot)
+    except NotImplementedError:
+        st.info("Analysis: coming in issue 2")
+        return None
+    except Exception as error:  # a teammate's bug must not take the page down
+        st.warning(f"Analysis failed: {error}")
+        return None
+    st.json(result, expanded=False)
+    return result
+
+
+def _charts(snapshot: dict, analysis: dict | None) -> None:
+    st.subheader("ᚱ Charts")
+    if not figures.CHARTS:
+        st.info("Charts: coming in issue 3")
+        return
+    for name in figures.CHARTS:
+        try:
+            st.plotly_chart(getattr(figures, name)(snapshot, analysis), key=f"chart_{name}")
+        except Exception as error:
+            st.warning(f"Chart {name} failed: {error}")
+
+
+def _journal(snapshot: dict) -> None:
+    st.subheader("ᛟ Witcher's journal")
+    rows = [
+        {
+            "time": e["time"],
+            "event": e["kind"],
+            "source": e["source"],
+            "detail": e.get("detail", ""),
+        }
+        for e in reversed(snapshot["events"])
+    ]
+    if rows:
+        st.dataframe(rows, hide_index=True, width="stretch")
+    else:
+        st.caption("No events yet.")
+
+
+@st.fragment(run_every=None if paused else refresh)
+def view() -> None:
+    if path is None:
+        st.info("Paste the path of a session's latest.json, or pick the demo.")
+        return
+    if not paused or st.session_state.last_good is None:
+        try:
+            st.session_state.last_good = read_geralt_snapshot(path)
+            st.session_state.read_problem = None
+        except (OSError, ValueError) as error:
+            st.session_state.read_problem = str(error)
+    snapshot = st.session_state.last_good
+    if snapshot is not None and snapshot.get("source_mode") == "demo":
+        snapshot = sandbox.load_sandbox(snapshot, sandbox.DEMO_COMMANDS)
+    if st.session_state.read_problem:
+        st.warning(
+            "Snapshot unavailable; showing the last good one. " + st.session_state.read_problem
+        )
+    if snapshot is None:
+        st.info("No snapshot yet. Start the collector or pick the demo.")
+        return
+    if not snapshot["points"]:
+        st.info("The collector has not produced any measurements yet.")
+        return
+
+    left, right = st.columns([3, 2], gap="large")
+    with left:
+        _card(snapshot)
+    with right:
+        _controls(snapshot)
+    analysis = _analysis(snapshot)
+    _charts(snapshot, analysis)
+    _journal(snapshot)
+
+
+view()
