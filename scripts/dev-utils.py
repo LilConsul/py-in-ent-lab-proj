@@ -4,10 +4,38 @@ import importlib.util
 import subprocess
 import sys
 import unittest
+from importlib import metadata
 from pathlib import Path
+
+from packaging.requirements import Requirement
 
 ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD = ROOT / "src" / "geralt" / "app" / "dashboard.py"
+
+
+def missing_dependencies(requirements: list[str] | None = None) -> list[str]:
+    """Return one message per declared dependency that is absent or does not match.
+
+    By default the requirements come from the installed `geralt` project metadata,
+    i.e. `[project] dependencies` in pyproject.toml. Optional extras are ignored.
+    """
+    if requirements is None:
+        requirements = metadata.requires("geralt") or []
+    problems = []
+    for text in requirements:
+        requirement = Requirement(text)
+        if requirement.marker is not None and not requirement.marker.evaluate({"extra": ""}):
+            continue
+        try:
+            installed = metadata.version(requirement.name)
+        except metadata.PackageNotFoundError:
+            problems.append(f"{requirement.name} is not installed (needs {requirement})")
+            continue
+        if not requirement.specifier.contains(installed, prereleases=True):
+            problems.append(
+                f"{requirement.name} {installed} is installed, but {requirement} is required"
+            )
+    return problems
 
 
 def test() -> None:
@@ -20,9 +48,17 @@ def test() -> None:
 def app() -> None:
     """Run the collector in the background and the dashboard in the foreground.
 
+    It first checks that every dependency from pyproject.toml is installed.
     Ctrl+C stops both. Until issue 1 adds geralt/sim/__main__.py, only the
     dashboard starts and shows the demo snapshot. Extra CLI options go to Streamlit.
     """
+    problems = missing_dependencies()
+    if problems:
+        print("The environment is not in sync with pyproject.toml:")
+        for problem in problems:
+            print(f"  - {problem}")
+        print("Run `uv sync` and try again.")
+        raise SystemExit(1)
     collector = None
     if importlib.util.find_spec("geralt.sim.__main__") is not None:
         collector = subprocess.Popen([sys.executable, "-m", "geralt.sim"], cwd=ROOT)

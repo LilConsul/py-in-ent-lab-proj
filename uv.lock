@@ -150,6 +150,7 @@ name = "geralt"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "packaging" },
     { name = "streamlit" },
 ]
 
@@ -160,7 +161,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "streamlit", specifier = ">=1.37,<2" }]
+requires-dist = [
+    { name = "packaging", specifier = ">=24" },
+    { name = "streamlit", specifier = ">=1.37,<2" },
+]
 
 [package.metadata.requires-dev]
 dev = [
