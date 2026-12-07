@@ -1,0 +1,134 @@
+{
+  "by_state": {
+    "happy": [
+      "Not bad. Not bad at all.",
+      "Soil's right, light's right. Even I can't find anything to complain about.",
+      "Feels like a quiet day between contracts. I'll take it.",
+      "Leaves are green, roots are calm. Tell no one I'm content.",
+      "Good water, good sun. A witcher could get used to this.",
+      "If anyone asks, I'm brooding. I'm not. I'm thriving.",
+      "This pot is the best inn I've stayed at in years."
+    ],
+    "fine": [
+      "Hmm.",
+      "Could be worse. Usually is.",
+      "Standing guard on the windowsill. Nothing to report.",
+      "Another day, another leaf.",
+      "Fine. Just fine. Don't push it.",
+      "Roots steady. Eyes open.",
+      "I've seen calmer days. Also much worse ones."
+    ],
+    "grumpy": [
+      "Something in this room annoys me. Probably everything.",
+      "Not thrilled. Not dying either. Leave it at that.",
+      "I'd sigh, but I'm a plant.",
+      "My leaves are judging you. Silently.",
+      "Medallion's not humming, but my patience is thinning.",
+      "This isn't a contract I signed up for.",
+      "I've had better mornings. In swamps."
+    ],
+    "sad": [
+      "I've had better contracts.",
+      "My leaves are drooping. So is my faith in you.",
+      "Feels like the end of a long road with no inn.",
+      "I'd ask for help, but witchers don't ask.",
+      "Fine, I'll ask. Help.",
+      "Every leaf feels like it's carrying a sword.",
+      "The windowsill has never felt so far from the sun."
+    ],
+    "dying": [
+      "So this is how it ends. Potted.",
+      "Tell the statue I was a good ficus.",
+      "Can't feel my roots anymore.",
+      "Fought monsters for years. Taken down by neglect.",
+      "If you're going to water me, now would be the time.",
+      "The light is fading. Literally.",
+      "Remember me green."
+    ],
+    "dead": [
+      "Here lies Geralt. He was thirsty.",
+      "Gone to the great greenhouse in the sky.",
+      "No more contracts. No more leaves.",
+      "Killed by indifference. Worst monster of them all.",
+      "He asked for so little. Mostly water."
+    ]
+  },
+  "by_situation": {
+    "revived": [
+      "Back from the dead. Not the first time.",
+      "Death didn't take. Stubborn roots.",
+      "I was gone. Now I'm not. Let's not do that again.",
+      "Revived. Still grumpy. Some things don't change.",
+      "Took a short trip to the other side. Didn't like the soil."
+    ],
+    "just_watered": [
+      "Ah. That's the stuff.",
+      "Water. Finally someone remembers the basics.",
+      "Better than any potion.",
+      "Roots are drinking. Leave us alone for a moment.",
+      "Now that's a proper reward for a contract.",
+      "I can feel my leaves again."
+    ],
+    "just_fertilized": [
+      "Swallow. Bitter, but it works.",
+      "Potion's kicking in. Everything's sharper.",
+      "Strong stuff. Don't overdo it.",
+      "My leaves are buzzing. That's normal, right?",
+      "One dose is medicine. Three is a gamble.",
+      "Feel stronger already. And slightly dizzy."
+    ],
+    "medallion": [
+      "Medallion's humming. Something's not right.",
+      "Felt that? Something moved through this room.",
+      "Something's off with the air. Stay sharp.",
+      "Cold spot. Out of nowhere. I don't like it.",
+      "Medallion doesn't lie. Check the charts.",
+      "Anomaly. Could be a draft. Could be worse."
+    ],
+    "pests": [
+      "Monsters on my leaves. Tiny ones. Still monsters.",
+      "Spider mites. Hate spiders. Hate mites more.",
+      "Infestation. Get me a sword. Or soap.",
+      "Something's chewing on me. Banish it.",
+      "Bestiary entry: small, many, annoying. Kill on sight.",
+      "Pests again. This contract never ends."
+    ],
+    "toxic": [
+      "Too many potions. Toxicity's climbing.",
+      "Head's spinning. Lay off the fertiliser.",
+      "That last dose was one too many.",
+      "Feel like I drank the whole alchemy shelf.",
+      "Toxicity high. Need rest, not more potions.",
+      "My veins are glowing. Leaves, I mean. Not good."
+    ],
+    "thirsty": [
+      "Soil's dry. Dry as a desert road.",
+      "Water. Now.",
+      "I'd kill for a glass of water. And I have.",
+      "Roots are cracking. This isn't a drought contract.",
+      "Thirsty. Very thirsty. Ask the charts.",
+      "Last time I drank was… I don't remember."
+    ],
+    "cold": [
+      "Cold. Someone left the window open?",
+      "Feels like winter came early.",
+      "Leaves are shivering. Close something.",
+      "Cold enough to freeze a drowner.",
+      "Draft's getting into my roots."
+    ],
+    "hot": [
+      "Hot. Too hot. Open a window.",
+      "Feels like a dragon's breath in here.",
+      "Sweating. Do ficuses sweat? Apparently.",
+      "This heat is worse than any monster.",
+      "Air's thick. I need ventilation, not a sauna."
+    ],
+    "dark": [
+      "Dark in here. Can't see my own leaves.",
+      "Where's the sun? I was promised sun.",
+      "Light's too low. Turn on the lamp.",
+      "Feels like a crypt. Not my favourite place.",
+      "No light, no growth. Simple as that."
+    ]
+  }
+}

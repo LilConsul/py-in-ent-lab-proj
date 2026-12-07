@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Geralt the ficus, dying">
+<rect width="400" height="420" fill="#E4DCCB"/>
+<path d="M200 330 C198 260 205 210 200 160" stroke="#6B4F2A" stroke-width="10" fill="none"/>
+<ellipse cx="139.4" cy="178.4" rx="13" ry="30" fill="#8A6A3A" transform="rotate(-28.0 139.4 178.4)"/><ellipse cx="144.2" cy="136.5" rx="13" ry="30" fill="#8A6A3A" transform="rotate(-4.0 144.2 136.5)"/><ellipse cx="175.1" cy="96.0" rx="13" ry="30" fill="#8A6A3A" transform="rotate(20.0 175.1 96.0)"/><ellipse cx="214.6" cy="144.9" rx="13" ry="30" fill="#8A6A3A" transform="rotate(44.0 214.6 144.9)"/><ellipse cx="255.8" cy="136.5" rx="13" ry="30" fill="#8A6A3A" transform="rotate(68.0 255.8 136.5)"/><ellipse cx="303.9" cy="153.4" rx="13" ry="30" fill="#8A6A3A" transform="rotate(92.0 303.9 153.4)"/>
+<path d="M226 120 C250 140 248 175 238 200" stroke="#F4F4F0" stroke-width="9" stroke-linecap="round" fill="none"/>
+<line x1="200" y1="190" x2="200" y2="225" stroke="#9A7B2C" stroke-width="2"/>
+<circle cx="200" cy="232" r="10" fill="#C9A227" stroke="#7A5E12" stroke-width="2"/>
+<path d="M130 320 L270 320 L255 400 L145 400 Z" fill="#FBFAF6" stroke="#CFC8B6" stroke-width="3"/>
+
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Geralt the ficus, sad">
+<rect width="400" height="420" fill="#EAE4D3"/>
+<path d="M200 330 C198 260 205 210 200 160" stroke="#6B4F2A" stroke-width="10" fill="none"/>
+<ellipse cx="139.4" cy="164.0" rx="13" ry="30" fill="#B89A2E" transform="rotate(-40.0 139.4 164.0)"/><ellipse cx="132.8" cy="131.8" rx="13" ry="30" fill="#B89A2E" transform="rotate(-25.0 132.8 131.8)"/><ellipse cx="140.0" cy="95.1" rx="13" ry="30" fill="#B89A2E" transform="rotate(-10.0 140.0 95.1)"/><ellipse cx="181.9" cy="131.4" rx="13" ry="30" fill="#B89A2E" transform="rotate(5.0 181.9 131.4)"/><ellipse cx="200.0" cy="104.0" rx="13" ry="30" fill="#B89A2E" transform="rotate(20.0 200.0 104.0)"/><ellipse cx="231.1" cy="83.1" rx="13" ry="30" fill="#B89A2E" transform="rotate(35.0 231.1 83.1)"/><ellipse cx="235.0" cy="138.4" rx="13" ry="30" fill="#B89A2E" transform="rotate(50.0 235.0 138.4)"/><ellipse cx="267.2" cy="131.8" rx="13" ry="30" fill="#B89A2E" transform="rotate(65.0 267.2 131.8)"/><ellipse cx="303.9" cy="139.0" rx="13" ry="30" fill="#B89A2E" transform="rotate(80.0 303.9 139.0)"/>
+<path d="M226 120 C250 140 248 175 238 200" stroke="#F4F4F0" stroke-width="9" stroke-linecap="round" fill="none"/>
+<line x1="200" y1="190" x2="200" y2="225" stroke="#9A7B2C" stroke-width="2"/>
+<circle cx="200" cy="232" r="10" fill="#C9A227" stroke="#7A5E12" stroke-width="2"/>
+<path d="M130 320 L270 320 L255 400 L145 400 Z" fill="#FBFAF6" stroke="#CFC8B6" stroke-width="3"/>
+
+</svg>

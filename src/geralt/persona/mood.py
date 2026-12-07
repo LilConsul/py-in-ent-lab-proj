@@ -32,7 +32,7 @@ FALLBACK_LINES = {
     "by_state": {
         "happy": ["Not bad. Not bad at all."],
         "fine": ["Hmm."],
-        "grumpy": ["Wind's howling. So am I."],
+        "grumpy": ["Something in this room annoys me. Probably everything."],
         "sad": ["I've had better contracts."],
         "dying": ["So this is how it ends. Potted."],
         "dead": ["Here lies Geralt. He was thirsty."],

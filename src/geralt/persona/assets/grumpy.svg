@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Geralt the ficus, grumpy">
+<rect width="400" height="420" fill="#EFEBDD"/>
+<path d="M200 330 C198 260 205 210 200 160" stroke="#6B4F2A" stroke-width="10" fill="none"/>
+<ellipse cx="139.4" cy="152.0" rx="13" ry="30" fill="#8FA33A" transform="rotate(-50.0 139.4 152.0)"/><ellipse cx="128.2" cy="124.8" rx="13" ry="30" fill="#8FA33A" transform="rotate(-39.1 128.2 124.8)"/><ellipse cx="125.8" cy="92.7" rx="13" ry="30" fill="#8FA33A" transform="rotate(-28.2 125.8 92.7)"/><ellipse cx="167.9" cy="124.8" rx="13" ry="30" fill="#8FA33A" transform="rotate(-17.3 167.9 124.8)"/><ellipse cx="173.2" cy="95.8" rx="13" ry="30" fill="#8FA33A" transform="rotate(-6.4 173.2 95.8)"/><ellipse cx="188.6" cy="67.5" rx="13" ry="30" fill="#8FA33A" transform="rotate(4.5 188.6 67.5)"/><ellipse cx="206.7" cy="117.3" rx="13" ry="30" fill="#8FA33A" transform="rotate(15.5 206.7 117.3)"/><ellipse cx="226.8" cy="95.8" rx="13" ry="30" fill="#8FA33A" transform="rotate(26.4 226.8 95.8)"/><ellipse cx="255.0" cy="80.3" rx="13" ry="30" fill="#8FA33A" transform="rotate(37.3 255.0 80.3)"/><ellipse cx="243.3" cy="132.0" rx="13" ry="30" fill="#8FA33A" transform="rotate(48.2 243.3 132.0)"/><ellipse cx="271.8" cy="124.8" rx="13" ry="30" fill="#8FA33A" transform="rotate(59.1 271.8 124.8)"/><ellipse cx="303.9" cy="127.0" rx="13" ry="30" fill="#8FA33A" transform="rotate(70.0 303.9 127.0)"/>
+<path d="M226 120 C250 140 248 175 238 200" stroke="#F4F4F0" stroke-width="9" stroke-linecap="round" fill="none"/>
+<line x1="200" y1="190" x2="200" y2="225" stroke="#9A7B2C" stroke-width="2"/>
+<circle cx="200" cy="232" r="10" fill="#C9A227" stroke="#7A5E12" stroke-width="2"/>
+<path d="M130 320 L270 320 L255 400 L145 400 Z" fill="#FBFAF6" stroke="#CFC8B6" stroke-width="3"/>
+
+</svg>
