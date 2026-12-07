@@ -5,6 +5,9 @@ Geralt's environment (soil moisture, light, air temperature and humidity) and hi
 mood, health and toxicity. The dashboard shows how he feels, why, and lets you
 switch his care on and off.
 
+How it fits together (processes, session files, owners, the seams between the
+team's parts): **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
 ## Setup
 
 Install [uv](https://docs.astral.sh/uv/), then from the project folder:
