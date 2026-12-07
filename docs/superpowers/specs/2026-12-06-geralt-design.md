@@ -309,8 +309,22 @@ A missing or invalid `lines.json` falls back to one built-in line per state.
 └────────────────────────┘
 ```
 
-- Controls are enabled only for a live session snapshot. For the demo, they
-  are disabled with an explanation.
+- Controls are enabled for a live, fresh session snapshot (§5.2) and on the
+  demo. *(Changed 2026-12-07 at Denys's request.)* On the demo the page is a
+  **sandbox**: clicks are appended to `output/demo/commands.jsonl` in the §5.2
+  format, and `geralt/core/sandbox.py` applies them to a copy of the demo
+  snapshot (toggle flips, water raises soil and mood, Swallow adds toxicity,
+  pests are banished, a dead Geralt is revived), each logged as a `user` event.
+  "Reset the demo" deletes that file. This toy reaction is not the issue 1 model.
+- On the demo, a health slider above the card sets mood and health together, so
+  every picture can be shown.
+- **Medallion.** A wolf medallion ringed with runes sits above the card
+  (`geralt/persona/medallion.py`). It is still when all is well, hums for one
+  problem (pests, toxic, thirsty, cold, hot, dark) and trembles for an anomaly,
+  two or more problems, or when Geralt is dying or dead. A caption names the
+  reasons. Motion stops under `prefers-reduced-motion`.
+- Sign names decorate the controls: Aard (auto-window), Igni (grow lamp),
+  Yrden (banish pests), Quen (revive); section headers carry runes.
 - Debug overrides change **only the display**. They do not write commands.
   Health has a slider too, so the dying and dead visuals can be tested.
 - Charts and analysis areas call issue 2/3 functions when they exist. If a

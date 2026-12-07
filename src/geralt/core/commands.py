@@ -40,6 +40,7 @@ def append_command(path: Path, action: str, **fields) -> dict:
     problem = _problem(command)
     if problem:
         raise ValueError(f"Invalid command: {problem}.")
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     with Path(path).open("a", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(command) + "\n")
     return command

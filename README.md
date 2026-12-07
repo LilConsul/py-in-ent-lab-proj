@@ -20,6 +20,14 @@ uv run app    # collector + dashboard on http://127.0.0.1:8501 (Ctrl+C stops bot
 uv run test   # all pytest tests, in parallel (extra args pass through)
 ```
 
+## Demo sandbox
+
+Until the collector exists, pick **Demo** in the sidebar. The care controls work
+there: each click is written to `output/demo/commands.jsonl` (the same format the
+collector will read) and its effect shows at once. **Reset the demo** forgets
+the clicks. The health slider above the card shows every mood picture, and the
+wolf medallion trembles when something is wrong.
+
 ## Layout
 
 ```text

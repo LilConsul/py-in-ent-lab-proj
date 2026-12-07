@@ -5,12 +5,21 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import geralt.app
+from geralt.core import sandbox
 
 DASHBOARD = str(geralt.app.__path__[0]) + "/dashboard.py"
 
 
 @pytest.fixture
-def app():
+def demo_commands(tmp_path, monkeypatch):
+    """Demo clicks go to a temporary file, never to the real output/demo."""
+    path = tmp_path / "demo" / "commands.jsonl"
+    monkeypatch.setattr(sandbox, "DEMO_COMMANDS", path)
+    return path
+
+
+@pytest.fixture
+def app(demo_commands):
     return AppTest.from_file(DASHBOARD, default_timeout=30)
 
 
@@ -29,10 +38,59 @@ def test_demo_renders_without_exception(app):
     assert "sad" in text or "dying" in text
 
 
-def test_demo_controls_disabled(app):
+def test_demo_controls_are_enabled(app):
+    app.run()
+    assert app.button(key="cmd_water_now").disabled is False
+    assert app.button(key="cmd_auto_water").disabled is False
+
+
+def test_demo_click_writes_command_and_changes_the_view(app, demo_commands):
+    app.run()
+    assert "OFF" in app.button(key="cmd_auto_water").label
+    app.button(key="cmd_auto_water").click()
+    app.run()
+    assert not app.exception
+    lines = [json.loads(line) for line in demo_commands.read_text("utf-8").splitlines()]
+    assert [(c["action"], c["toggle"], c["enabled"]) for c in lines] == [
+        ("set_toggle", "auto_water", True)
+    ]
+    assert "ON" in app.button(key="cmd_auto_water").label
+    app.button(key="cmd_water_now").click()
+    app.run()
+    assert "Watered by hand" in str(app.dataframe[0].value)
+
+
+def test_demo_reset_forgets_commands(app, demo_commands):
+    app.run()
+    app.button(key="cmd_water_now").click()
+    app.run()
+    assert demo_commands.exists()
+    app.button(key="demo_reset").click()
+    app.run()
+    assert not demo_commands.exists()
+
+
+def test_stale_session_controls_stay_disabled(app, tmp_path, make_snapshot):
+    latest = tmp_path / "latest.json"
+    latest.write_text(json.dumps(make_snapshot()), encoding="utf-8")  # published long ago
+    app.run()
+    app.selectbox(key="geralt_source").set_value("Custom path")
+    app.run()
+    app.text_input(key="geralt_path").set_value(str(latest))
     app.run()
     assert app.button(key="cmd_water_now").disabled is True
-    assert app.button(key="cmd_auto_water").disabled is True
+
+
+@pytest.mark.parametrize(("health", "level"), [(100, "calm"), (10, "trembling")])
+def test_medallion_follows_geralt(app, health, level):
+    app.run()
+    app.slider(key="demo_health").set_value(health)
+    app.run()
+    text = _markdown(app)
+    if level == "calm":
+        assert 'data-level="calm"' in text or 'data-level="humming"' in text
+    else:
+        assert 'data-level="trembling"' in text
 
 
 def test_debug_override_changes_state(app):
@@ -104,3 +162,14 @@ def test_live_session_has_no_demo_slider(app, tmp_path, make_snapshot):
     app.text_input(key="geralt_path").set_value(str(latest))
     app.run()
     assert not [s for s in app.slider if s.key == "demo_health"]
+
+
+def test_demo_care_moves_the_health_slider(app):
+    app.run()
+    before = app.slider(key="demo_health").value
+    app.button(key="cmd_water_now").click()
+    app.run()
+    assert app.slider(key="demo_health").value > before
+    app.button(key="demo_reset").click()
+    app.run()
+    assert app.slider(key="demo_health").value == before

@@ -1,7 +1,8 @@
 """Geralt's dashboard (spec §8). Started by `uv run app`.
 
 The page never runs the simulation: it reads `latest.json` snapshots and only
-appends commands to `commands.jsonl` next to the selected snapshot.
+appends commands to `commands.jsonl` next to the selected snapshot. On the demo,
+commands go to the sandbox file instead and the sandbox shows their effect.
 """
 
 import random
@@ -14,10 +15,12 @@ import streamlit as st
 
 from geralt.analysis.stats import analyze
 from geralt.charts import figures
+from geralt.core import sandbox
 from geralt.core.commands import append_command, controls_enabled
 from geralt.core.contract import SESSIONS_DIR, find_geralt_snapshots, read_geralt_snapshot
 from geralt.core.make_demo import DEMO_PATH
 from geralt.persona.card import ASSETS_DIR, card_html, image_for_state
+from geralt.persona.medallion import medallion_html, medallion_reading
 from geralt.persona.mood import (
     detect_situations,
     load_lines,
@@ -27,16 +30,21 @@ from geralt.persona.mood import (
 )
 
 LINE_SECONDS = 8
-TOGGLE_LABELS = {"auto_water": "Auto-water", "auto_window": "Auto-window", "grow_lamp": "Grow lamp"}
+TOGGLE_LABELS = {
+    "auto_water": "💧 Auto-water",
+    "auto_window": "💨 Aard · Auto-window",
+    "grow_lamp": "🔥 Igni · Grow lamp",
+}
 ACTION_BUTTONS = [
     ("water_now", "💧 Water now"),
     ("fertilize", "🧪 Swallow (fertilise)"),
-    ("banish_pests", "🕷 Banish pests"),
-    ("revive", "✨ Revive"),
+    ("banish_pests", "🕸 Yrden · Banish pests"),
+    ("revive", "🛡 Quen · Revive"),
 ]
 
 st.set_page_config(page_title="Geralt the Ficus", page_icon="🌿", layout="wide")
-st.title("Geralt of Rivia, the Ficus")
+st.title("ᚹ Geralt of Rivia, the Ficus")
+st.caption("ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ  ·  A witcher in a pot. Keep him alive.  ·  ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ")
 
 with st.sidebar:
     st.header("Snapshot")
@@ -100,6 +108,11 @@ def _with_demo_health(snapshot: dict) -> dict:
     """On the demo, a health slider drives Geralt's card so every picture can be seen."""
     if snapshot.get("source_mode") != "demo":
         return snapshot
+    # After a care click (or a reset) the slider jumps to the sandbox's new health.
+    applied = snapshot.get("last_command_id")
+    if applied != st.session_state.get("demo_synced_command"):
+        st.session_state.demo_synced_command = applied
+        st.session_state.demo_health = int(round(snapshot["state"]["health"]))
     value = st.slider(
         "Geralt's health (demo)",
         0,
@@ -118,6 +131,7 @@ def _card(snapshot: dict) -> None:
     state_info = shown["state"]
     state = mood_state(state_info["mood"], state_info["alive"])
     situations = detect_situations(shown)
+    st.markdown(medallion_html(*medallion_reading(state, situations)), unsafe_allow_html=True)
     line = _current_line(state, situations)
     style = visual_style(state_info["health"], state_info["alive"])
     st.markdown(card_html(image_for_state(state), style, state, line), unsafe_allow_html=True)
@@ -129,23 +143,42 @@ def _card(snapshot: dict) -> None:
 
 
 def _controls(snapshot: dict) -> None:
-    st.subheader("Care controls")
-    enabled, reason = controls_enabled(snapshot, datetime.now(timezone.utc))
+    st.subheader("ᚹ Care controls")
+    demo = snapshot.get("source_mode") == "demo"
+    if demo:
+        enabled, reason = True, ""
+        commands = sandbox.DEMO_COMMANDS
+        st.caption("Demo sandbox: clicks are written to output/demo/commands.jsonl.")
+    else:
+        enabled, reason = controls_enabled(snapshot, datetime.now(timezone.utc))
+        commands = Path(path).parent / "commands.jsonl"
     if not enabled:
         st.caption(reason)
-    commands = Path(path).parent / "commands.jsonl"
 
     def send(action: str, **fields) -> None:
         st.session_state.issued_id = append_command(commands, action, **fields)["id"]
+        if demo:  # the sandbox applies it at once; redraw so the click shows now
+            st.rerun(scope="fragment")
 
     for toggle, label in TOGGLE_LABELS.items():
         on = snapshot["toggles"][toggle]
-        text = f"{label}: {'ON' if on else 'OFF'} → turn {'off' if on else 'on'}"
-        if st.button(text, key=f"cmd_{toggle}", disabled=not enabled, help=reason or None):
+        text = f"{label}: {'ON' if on else 'OFF'}"
+        tip = reason or f"Click to turn {'off' if on else 'on'}."
+        clicked = st.button(
+            text, key=f"cmd_{toggle}", disabled=not enabled, help=tip, width="stretch"
+        )
+        if clicked and enabled:
             send("set_toggle", toggle=toggle, enabled=not on)
     for action, label in ACTION_BUTTONS:
-        if st.button(label, key=f"cmd_{action}", disabled=not enabled, help=reason or None):
+        clicked = st.button(
+            label, key=f"cmd_{action}", disabled=not enabled, help=reason or None, width="stretch"
+        )
+        if clicked and enabled:
             send(action)
+    if demo and st.button("ᛟ Reset the demo", key="demo_reset", width="stretch"):
+        sandbox.reset_sandbox(sandbox.DEMO_COMMANDS)
+        st.session_state.issued_id = None
+        st.rerun(scope="fragment")
 
     issued = st.session_state.get("issued_id")
     if issued and snapshot.get("last_command_id") != issued:
@@ -153,7 +186,7 @@ def _controls(snapshot: dict) -> None:
 
 
 def _analysis(snapshot: dict) -> dict | None:
-    st.subheader("Analysis")
+    st.subheader("ᛞ Analysis")
     try:
         result = analyze(snapshot)
     except NotImplementedError:
@@ -167,7 +200,7 @@ def _analysis(snapshot: dict) -> dict | None:
 
 
 def _charts(snapshot: dict, analysis: dict | None) -> None:
-    st.subheader("Charts")
+    st.subheader("ᚱ Charts")
     if not figures.CHARTS:
         st.info("Charts: coming in issue 3")
         return
@@ -179,7 +212,7 @@ def _charts(snapshot: dict, analysis: dict | None) -> None:
 
 
 def _journal(snapshot: dict) -> None:
-    st.subheader("Witcher's journal")
+    st.subheader("ᛟ Witcher's journal")
     rows = [
         {
             "time": e["time"],
@@ -207,6 +240,8 @@ def view() -> None:
         except (OSError, ValueError) as error:
             st.session_state.read_problem = str(error)
     snapshot = st.session_state.last_good
+    if snapshot is not None and snapshot.get("source_mode") == "demo":
+        snapshot = sandbox.load_sandbox(snapshot, sandbox.DEMO_COMMANDS)
     if st.session_state.read_problem:
         st.warning(
             "Snapshot unavailable; showing the last good one. " + st.session_state.read_problem
