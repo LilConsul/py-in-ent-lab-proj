@@ -216,10 +216,10 @@ Mood states (an image for each lives in `assets/geralt/<state>.<png|jpg|webp|svg
 
 | State | Condition | Placeholder line style |
 |---|---|---|
-| `thriving` | mood ≥ 85 | smug, satisfied |
-| `content` | 60 ≤ mood < 85 | "Hmm." |
+| `happy` | mood ≥ 85 | smug, satisfied |
+| `fine` | 60 ≤ mood < 85 | "Hmm." |
 | `grumpy` | 35 ≤ mood < 60 | irritated |
-| `suffering` | 15 ≤ mood < 35 | asks for help, dramatically |
+| `sad` | 15 ≤ mood < 35 | asks for help, dramatically |
 | `dying` | mood < 15 and alive | farewell monologue |
 | `dead` | `alive` is false | tombstone |
 
@@ -239,8 +239,8 @@ flavour (own wording, no quotes from the games or books):
 
 ```json
 {
-  "by_state":     {"thriving": [...], "content": [...], "grumpy": [...],
-                   "suffering": [...], "dying": [...], "dead": [...]},
+  "by_state":     {"happy": [...], "fine": [...], "grumpy": [...],
+                   "sad": [...], "dying": [...], "dead": [...]},
   "by_situation": {"thirsty": [...], "cold": [...], "hot": [...], "dark": [...],
                    "toxic": [...], "pests": [...], "just_watered": [...],
                    "just_fertilized": [...], "medallion": [...], "revived": [...]}

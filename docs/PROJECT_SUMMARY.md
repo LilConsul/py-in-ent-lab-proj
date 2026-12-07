@@ -1,6 +1,6 @@
 # Geralt of Rivia, the Ficus — project summary
 
-Team: Denys Shevchenko, Valerii, Viktoria, Michał
+Team: Denys Shevchenko, Valerii Matviiv, Michał Rawski, Viktoria Melnyk
 
 ## The idea
 
@@ -12,8 +12,8 @@ A simulator produces Geralt's environment: soil moisture, light, air temperature
 and air humidity. It also models his **mood**, **health** and fertiliser
 **toxicity**. The dashboard shows how he is doing:
 
-- **Geralt's card.** His photo changes with his mood: thriving, content, grumpy,
-  suffering, dying, dead. As his health falls, the photo shrinks and loses its
+- **Geralt's card.** His photo changes with his mood: happy, fine, grumpy,
+  sad, dying, dead. As his health falls, the photo shrinks and loses its
   colour. About 100 pre-written lines with a Witcher flavour react to what is
   happening, for example "thirsty", "cold", "just watered" or "the medallion is
   humming" for an anomaly.
