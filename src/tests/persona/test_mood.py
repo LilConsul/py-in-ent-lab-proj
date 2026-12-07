@@ -43,15 +43,16 @@ def test_visual_style():
         "rotate_deg": 0,
         "opacity": 1.0,
     }
+    # The photos already show the decay, so the CSS only hints at it (2026-12-07).
     weak = visual_style(20, True)
-    assert weak["scale"] == pytest.approx(0.64)
-    assert weak["grayscale"] == pytest.approx(0.8)
-    assert weak["rotate_deg"] == -6
+    assert weak["scale"] == pytest.approx(0.88)
+    assert weak["grayscale"] == pytest.approx(0.4)
+    assert weak["rotate_deg"] == -2
     assert visual_style(80, False) == {
-        "scale": 0.55,
-        "grayscale": 1.0,
-        "rotate_deg": -6,
-        "opacity": 0.5,
+        "scale": 0.85,
+        "grayscale": 0.5,
+        "rotate_deg": -2,
+        "opacity": 0.9,
     }
 
 

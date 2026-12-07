@@ -57,14 +57,17 @@ def mood_state(mood: float, alive: bool) -> str:
 
 
 def visual_style(health: float, alive: bool) -> dict:
-    """CSS parameters for the photo: smaller, greyer and drooping as health falls."""
+    """CSS parameters for the photo: a little smaller, greyer and drooping as health falls.
+
+    The mood photos already show the decay, so these effects stay gentle.
+    """
     if not alive:
-        return {"scale": 0.55, "grayscale": 1.0, "rotate_deg": -6, "opacity": 0.5}
+        return {"scale": 0.85, "grayscale": 0.5, "rotate_deg": -2, "opacity": 0.9}
     share = max(0.0, min(100.0, health)) / 100
     return {
-        "scale": round(0.55 + 0.45 * share, 3),
-        "grayscale": round(1 - share, 3),
-        "rotate_deg": -6 if health < 30 else 0,
+        "scale": round(0.85 + 0.15 * share, 3),
+        "grayscale": round(0.5 * (1 - share), 3),
+        "rotate_deg": -2 if health < 30 else 0,
         "opacity": 1.0,
     }
 

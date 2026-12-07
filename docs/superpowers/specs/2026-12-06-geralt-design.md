@@ -287,9 +287,10 @@ Mood states (an image for each lives in `src/geralt/persona/assets/<state>.<png|
 | `dead` | `alive` is false | tombstone |
 
 Visual degradation by health h (0..100), applied with CSS on the image:
-scale = 0.55 + 0.45·h/100; grayscale = 1 − h/100; when h < 30, a slight droop
-(rotate a few degrees). When dead: full grayscale, reduced opacity, and an
-epitaph caption.
+scale = 0.85 + 0.15·h/100; grayscale = 0.5·(1 − h/100); when h < 30, a slight
+droop (−2°). When dead: scale 0.85, grayscale 0.5, opacity 0.9, and an epitaph
+caption. *(Softened 2026-12-07: the real mood photos already show the decay, and
+the stronger effects made the dead photo too small and dark to read.)*
 
 Comfort ranges (used by the model, analytics and charts; one shared constant):
 soil 40–70 %, air temperature 18–24 °C, air humidity 40–60 %,
