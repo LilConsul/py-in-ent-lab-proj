@@ -120,3 +120,28 @@ def test_load_lines_reads_valid_file(tmp_path):
     path = tmp_path / "lines.json"
     path.write_text(json.dumps(LINES), encoding="utf-8")
     assert load_lines(path)["by_situation"]["thirsty"] == ["a", "b"]
+
+
+def _valid_lines() -> dict:
+    return {"by_state": {s: [f"{s} line"] for s in STATES}, "by_situation": {"thirsty": ["a"]}}
+
+
+@pytest.mark.parametrize(
+    "breakage",
+    [
+        lambda d: d["by_situation"].update(thirsty="Water me, witcher"),
+        lambda d: d["by_situation"].update(thirsty=[42]),
+        lambda d: d["by_state"].update(happy=[42]),
+        lambda d: d["by_state"].update(happy="Fine day"),
+    ],
+)
+def test_fallback_lines_when_values_are_wrongly_typed(tmp_path, breakage):
+    document = _valid_lines()
+    breakage(document)
+    path = tmp_path / "lines.json"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    lines = load_lines(path)
+    for group in (lines["by_state"], lines["by_situation"]):
+        for choices in group.values():
+            assert isinstance(choices, list)
+            assert all(isinstance(line, str) and line for line in choices)

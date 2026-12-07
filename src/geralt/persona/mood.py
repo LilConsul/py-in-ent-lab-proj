@@ -96,15 +96,26 @@ def detect_situations(snapshot: dict) -> list[str]:
     return [name for name in SITUATION_PRIORITY if name in active]
 
 
+def _is_line_list(choices, allow_empty: bool = False) -> bool:
+    """True for a list of non-empty strings (non-empty itself unless allow_empty)."""
+    return (
+        isinstance(choices, list)
+        and (allow_empty or bool(choices))
+        and all(isinstance(line, str) and line for line in choices)
+    )
+
+
 def load_lines(path: Path) -> dict:
     """Read lines.json; on a missing or malformed file use one built-in line per state."""
     try:
         lines = json.loads(Path(path).read_text(encoding="utf-8"))
         by_state, by_situation = lines["by_state"], lines.get("by_situation", {})
-        if not all(isinstance(by_state.get(s), list) and by_state[s] for s in STATES):
-            raise ValueError("every state needs at least one line")
-        if not isinstance(by_situation, dict):
-            raise ValueError("by_situation must be an object")
+        if not all(_is_line_list(by_state.get(s)) for s in STATES):
+            raise ValueError("every state needs a non-empty list of text lines")
+        if not isinstance(by_situation, dict) or not all(
+            _is_line_list(choices, allow_empty=True) for choices in by_situation.values()
+        ):
+            raise ValueError("by_situation must map names to lists of text lines")
     except OSError, ValueError, KeyError, TypeError, AttributeError:
         return FALLBACK_LINES
     return {"by_state": by_state, "by_situation": by_situation}
