@@ -71,8 +71,12 @@ with st.sidebar:
     refresh = st.selectbox("Refresh every (s)", [1, 2, 5], key="geralt_refresh")
 
     st.header("Debug")
-    override = st.checkbox("Override mood and health (display only)", key="debug_override")
-    debug_mood = st.slider("Mood", 0, 100, 80, key="debug_mood", disabled=not override)
+    override = st.toggle(
+        "Override Geralt",
+        key="debug_override",
+        help="Display only: sets mood and health together to see every picture. "
+        "Writes no commands.",
+    )
     debug_health = st.slider("Health", 0, 100, 80, key="debug_health", disabled=not override)
 
 # A different source must never show the previous source's data.
@@ -84,11 +88,11 @@ if st.session_state.get("active_path") != str(path):
 
 
 def _with_debug(snapshot: dict) -> dict:
-    """Apply the debug sliders to a copy used only for Geralt's card."""
+    """Apply the debug slider to a copy used only for Geralt's card (mood follows health)."""
     if not override:
         return snapshot
     shown = deepcopy(snapshot)
-    shown["state"].update(mood=float(debug_mood), health=float(debug_health))
+    shown["state"].update(mood=float(debug_health), health=float(debug_health))
     shown["state"]["alive"] = debug_health > 0
     return shown
 
@@ -109,30 +113,8 @@ def _current_line(state: str, situations: list[str]) -> str:
     return memory.line
 
 
-def _with_demo_health(snapshot: dict) -> dict:
-    """On the demo, a health slider drives Geralt's card so every picture can be seen."""
-    if snapshot.get("source_mode") != "demo":
-        return snapshot
-    # After a care click (or a reset) the slider jumps to the sandbox's new health.
-    applied = snapshot.get("last_command_id")
-    if applied != st.session_state.get("demo_synced_command"):
-        st.session_state.demo_synced_command = applied
-        st.session_state.demo_health = int(round(snapshot["state"]["health"]))
-    value = st.slider(
-        "Geralt's health (demo)",
-        0,
-        100,
-        int(round(snapshot["state"]["health"])),
-        key="demo_health",
-        help="Demo only: sets mood and health together; 0 means dead.",
-    )
-    shown = deepcopy(snapshot)
-    shown["state"].update(mood=float(value), health=float(value), alive=value > 0)
-    return shown
-
-
 def _card(snapshot: dict) -> None:
-    shown = _with_debug(_with_demo_health(snapshot))
+    shown = _with_debug(snapshot)
     state_info = shown["state"]
     state = mood_state(state_info["mood"], state_info["alive"])
     situations = detect_situations(shown)

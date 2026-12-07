@@ -25,8 +25,8 @@ uv run test   # all pytest tests, in parallel (extra args pass through)
 Until the collector exists, pick **Demo** in the sidebar. The care controls work
 there: each click is written to `output/demo/commands.jsonl` (the same format the
 collector will read) and its effect shows at once. **Reset the demo** forgets
-the clicks. The health slider above the card shows every mood picture, and the
-wolf medallion trembles when something is wrong.
+the clicks. To see every mood picture, turn on **Debug → Override Geralt** in the
+sidebar and move the Health slider. The wolf medallion trembles when something is wrong.
 
 ## Layout
 

@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime, timezone
 
 import pytest
@@ -81,33 +82,6 @@ def test_stale_session_controls_stay_disabled(app, tmp_path, make_snapshot):
     assert app.button(key="cmd_water_now").disabled is True
 
 
-@pytest.mark.parametrize(("health", "level"), [(100, "calm"), (10, "trembling")])
-def test_medallion_follows_geralt(app, health, level):
-    app.run()
-    app.slider(key="demo_health").set_value(health)
-    app.run()
-    text = _markdown(app)
-    if level == "calm":
-        assert 'data-level="calm"' in text or 'data-level="humming"' in text
-    else:
-        assert 'data-level="trembling"' in text
-
-
-def test_debug_override_changes_state(app):
-    app.run()
-    app.checkbox(key="debug_override").check()
-    app.run()  # the sliders become enabled only after the checkbox rerun
-    app.slider(key="debug_mood").set_value(95)
-    app.slider(key="debug_health").set_value(100)
-    app.run()
-    assert not app.exception
-    text = _markdown(app)
-    assert "happy" in text and "scale(1" in text
-    app.slider(key="debug_health").set_value(0)
-    app.run()
-    assert "grayscale(1" in _markdown(app)
-
-
 def test_live_session_water_writes_command(app, tmp_path, make_snapshot):
     snapshot = make_snapshot(published_at=datetime.now(timezone.utc).isoformat())
     latest = tmp_path / "latest.json"
@@ -131,48 +105,6 @@ def test_stub_areas_degrade(app):
     text = _info(app)
     assert "Analysis: coming in issue 2" in text
     assert "Charts: coming in issue 3" in text
-
-
-@pytest.mark.parametrize(
-    ("health", "state", "image"),
-    [(100, "happy", "image/jpeg"), (70, "fine", "image/svg"), (10, "dying", "image/svg")],
-)
-def test_demo_health_slider_switches_picture(app, health, state, image):
-    app.run()
-    app.slider(key="demo_health").set_value(health)
-    app.run()
-    assert not app.exception
-    text = _markdown(app)
-    assert f"Geralt, {state}" in text and f"data:{image}" in text
-
-
-def test_demo_health_slider_zero_is_dead(app):
-    app.run()
-    app.slider(key="demo_health").set_value(0)
-    app.run()
-    assert "Geralt, dead" in _markdown(app)
-
-
-def test_live_session_has_no_demo_slider(app, tmp_path, make_snapshot):
-    latest = tmp_path / "latest.json"
-    latest.write_text(json.dumps(make_snapshot()), encoding="utf-8")
-    app.run()
-    app.selectbox(key="geralt_source").set_value("Custom path")
-    app.run()
-    app.text_input(key="geralt_path").set_value(str(latest))
-    app.run()
-    assert not [s for s in app.slider if s.key == "demo_health"]
-
-
-def test_demo_care_moves_the_health_slider(app):
-    app.run()
-    before = app.slider(key="demo_health").value
-    app.button(key="cmd_water_now").click()
-    app.run()
-    assert app.slider(key="demo_health").value > before
-    app.button(key="demo_reset").click()
-    app.run()
-    assert app.slider(key="demo_health").value == before
 
 
 CONTROL_KEYS = [
@@ -199,3 +131,53 @@ def test_toggle_that_is_on_is_highlighted(app):
     app.run()
     assert app.button(key="cmd_grow_lamp").proto.type == "primary"  # ON in the demo
     assert app.button(key="cmd_auto_water").proto.type == "secondary"  # OFF in the demo
+
+
+def _debug(app, health: int):
+    """Turn the sidebar override on and set Geralt's health."""
+    app.run()
+    app.toggle(key="debug_override").set_value(True)
+    app.run()  # the slider is enabled only after the toggle rerun
+    app.slider(key="debug_health").set_value(health)
+    app.run()
+    assert not app.exception
+
+
+def test_one_debug_place_in_the_sidebar(app):
+    app.run()
+    keys = {slider.key for slider in app.slider}
+    assert keys == {"debug_health"}
+    assert app.slider(key="debug_health").disabled is True
+    assert [s.key for s in app.sidebar.slider] == ["debug_health"]
+
+
+@pytest.mark.parametrize(
+    ("health", "state", "image"),
+    [
+        (100, "happy", "image/jpeg"),
+        (70, "fine", "image/svg"),
+        (10, "dying", "image/svg"),
+        (0, "dead", "image/svg"),
+    ],
+)
+def test_debug_health_switches_picture(app, health, state, image):
+    _debug(app, health)
+    text = _markdown(app)
+    assert f"Geralt, {state}" in text and f"data:{image}" in text
+
+
+@pytest.mark.parametrize(("health", "near_death"), [(100, False), (10, True)])
+def test_medallion_follows_geralt(app, health, near_death):
+    _debug(app, health)
+    caption = re.search(r'class="gm-caption">([^<]*)<', _markdown(app)).group(1)
+    assert ("near death" in caption) is near_death
+    if near_death:
+        assert 'class="gm-box" data-level="trembling"' in _markdown(app)
+
+
+def test_demo_care_changes_the_card_without_debug(app):
+    app.run()
+    before = float(app.metric[0].value.split("/")[0])
+    app.button(key="cmd_water_now").click()
+    app.run()
+    assert float(app.metric[0].value.split("/")[0]) > before

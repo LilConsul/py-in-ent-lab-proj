@@ -304,8 +304,8 @@ A missing or invalid `lines.json` falls back to one built-in line per state.
 │ 🕷 Banish pests        │
 │ ✨ Revive              │
 │ ── Debug ──            │
-│ override mood  [0–100] │
-│ override health[0–100] │
+│ override       [on/off]│
+│ health         [0–100] │
 └────────────────────────┘
 ```
 
@@ -316,8 +316,6 @@ A missing or invalid `lines.json` falls back to one built-in line per state.
   snapshot (toggle flips, water raises soil and mood, Swallow adds toxicity,
   pests are banished, a dead Geralt is revived), each logged as a `user` event.
   "Reset the demo" deletes that file. This toy reaction is not the issue 1 model.
-- On the demo, a health slider above the card sets mood and health together, so
-  every picture can be shown.
 - **Medallion.** A wolf medallion ringed with runes sits above the card
   (`geralt/persona/medallion.py`). It is still when all is well, hums for one
   problem (pests, toxic, thirsty, cold, hot, dark) and trembles for an anomaly,
@@ -325,8 +323,11 @@ A missing or invalid `lines.json` falls back to one built-in line per state.
   reasons. Motion stops under `prefers-reduced-motion`.
 - Sign names decorate the controls: Aard (auto-window), Igni (grow lamp),
   Yrden (banish pests), Quen (revive); section headers carry runes.
-- Debug overrides change **only the display**. They do not write commands.
-  Health has a slider too, so the dying and dead visuals can be tested.
+- Debug lives in one place, the sidebar: an "Override Geralt" toggle and one
+  Health slider. When on, it sets mood and health together for the card only, so
+  every picture (happy to dead) can be shown. It writes no commands.
+  *(Changed 2026-12-07: the separate demo slider and mood slider were merged
+  into this one control.)*
 - Charts and analysis areas call issue 2/3 functions when they exist. If a
   function is missing or raises an error, that area shows a neutral note and the
   rest of the page still works.
