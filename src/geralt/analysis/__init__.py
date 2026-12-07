@@ -1,4 +1,4 @@
 """Random events and statistical analysis (issue 2).
 
-Owner: Michał. Pure functions over snapshot points and events.
+Owner: Michał. Health rules and notices (health.py) and statistics (stats.py).
 """

@@ -7,6 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 import geralt.app
 from geralt.core import sandbox
+from geralt.persona.card import MIME, image_for_state
 
 DASHBOARD = str(geralt.app.__path__[0]) + "/dashboard.py"
 
@@ -179,18 +180,13 @@ def test_one_debug_place_in_the_sidebar(app):
 
 
 @pytest.mark.parametrize(
-    ("health", "state", "image"),
-    [
-        (100, "happy", "image/jpeg"),
-        (70, "fine", "image/svg"),
-        (10, "dying", "image/svg"),
-        (0, "dead", "image/svg"),
-    ],
+    ("health", "state"), [(100, "happy"), (70, "fine"), (10, "dying"), (0, "dead")]
 )
-def test_debug_health_switches_picture(app, health, state, image):
+def test_debug_health_switches_picture(app, health, state):
     _debug(app, health)
     text = _markdown(app)
-    assert f"Geralt, {state}" in text and f"data:{image}" in text
+    mime = MIME[image_for_state(state).suffix.lstrip(".")]  # whatever photo or placeholder is there
+    assert f"Geralt, {state}" in text and f"data:{mime}" in text
 
 
 @pytest.mark.parametrize(("health", "near_death"), [(100, False), (10, True)])
