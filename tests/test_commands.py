@@ -1,33 +1,35 @@
-"""The `uv run app` pre-flight check reports missing or outdated dependencies."""
+"""Project-level checks for the two commands in scripts/dev-utils.py."""
 
-import os
 import runpy
-import unittest
 from pathlib import Path
-from unittest.mock import patch
+
+import pytest
 
 DEV_UTILS = Path(__file__).resolve().parents[1] / "scripts" / "dev-utils.py"
 
 
-class DependencyCheckTests(unittest.TestCase):
-    def setUp(self):
-        self.missing = runpy.run_path(str(DEV_UTILS))["missing_dependencies"]
-
-    def test_synced_environment_has_nothing_missing(self):
-        self.assertEqual(self.missing(), [])
-
-    def test_reports_absent_and_too_old_packages(self):
-        problems = self.missing(["surely-not-installed-pkg>=1", "streamlit>=999", "streamlit>=1"])
-        self.assertEqual(len(problems), 2)
-        self.assertIn("surely-not-installed-pkg", problems[0])
-        self.assertIn("streamlit", problems[1])
-
-    def test_ignores_optional_extras(self):
-        self.assertEqual(self.missing(['surely-not-installed-pkg; extra == "docs"']), [])
+@pytest.fixture(scope="module")
+def dev_utils():
+    return runpy.run_path(str(DEV_UTILS))
 
 
-class BannerTests(unittest.TestCase):
-    def test_plain_text_when_no_color_is_set(self):
-        banner = runpy.run_path(str(DEV_UTILS))["banner"]
-        with patch.dict(os.environ, {"NO_COLOR": "1"}):
-            self.assertEqual(banner("error", "boom"), "[ERROR] boom")
+def test_synced_environment_has_nothing_missing(dev_utils):
+    assert dev_utils["missing_dependencies"]() == []
+
+
+def test_reports_absent_and_too_old_packages(dev_utils):
+    problems = dev_utils["missing_dependencies"](
+        ["surely-not-installed-pkg>=1", "streamlit>=999", "streamlit>=1"]
+    )
+    assert len(problems) == 2
+    assert "surely-not-installed-pkg" in problems[0]
+    assert "streamlit" in problems[1]
+
+
+def test_ignores_optional_extras(dev_utils):
+    assert dev_utils["missing_dependencies"](['surely-not-installed-pkg; extra == "docs"']) == []
+
+
+def test_banner_is_plain_text_when_no_color_is_set(dev_utils, monkeypatch):
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert dev_utils["banner"]("error", "boom") == "[ERROR] boom"

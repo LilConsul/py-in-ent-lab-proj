@@ -34,6 +34,8 @@ packages = [
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-xdist>=3.8.0",
     "ruff>=0.17.6",
 ]
 
@@ -48,3 +50,11 @@ select = ["E4", "E7", "E9", "F", "I"]
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.pytest.ini_options]
+# Tests live next to the code (src/geralt/<area>/tests/) plus project-level tests in tests/.
+testpaths = ["src", "tests"]
+python_files = ["test_*.py"]
+# importlib mode lets several areas have test files with the same name;
+# -n auto runs them in parallel on every CPU core (pytest-xdist).
+addopts = ["--import-mode=importlib", "-n", "auto"]

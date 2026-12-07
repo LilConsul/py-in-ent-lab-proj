@@ -17,7 +17,7 @@ uv sync
 
 ```bash
 uv run app    # collector + dashboard on http://127.0.0.1:8501 (Ctrl+C stops both)
-uv run test   # every test under tests/
+uv run test   # all pytest tests, in parallel (extra args pass through)
 ```
 
 ## Layout
@@ -30,7 +30,8 @@ src/geralt/
   sim/        plant model and collector                          Valerii
   analysis/   random events and statistics                       Michał
   charts/     Plotly figures                                     Viktoria
-tests/<area>/ tests for each subpackage
+  <area>/tests/  each area's tests sit next to its code
+tests/        project-level tests
 ```
 
 Design: [docs/superpowers/specs/2026-12-06-geralt-design.md](docs/superpowers/specs/2026-12-06-geralt-design.md) ·

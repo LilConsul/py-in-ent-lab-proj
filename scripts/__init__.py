@@ -7,7 +7,7 @@ _COMMANDS = Path(__file__).with_name("dev-utils.py")
 
 
 def test() -> None:
-    """Run every unittest under tests/."""
+    """Run every pytest test in the project, in parallel."""
     runpy.run_path(str(_COMMANDS))["test"]()
 
 

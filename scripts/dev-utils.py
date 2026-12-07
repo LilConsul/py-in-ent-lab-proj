@@ -1,10 +1,9 @@
-"""Implementation of `uv run test` and `uv run app`."""
+"""Implementation of `uv run test` (pytest) and `uv run app`."""
 
 import importlib.util
 import os
 import subprocess
 import sys
-import unittest
 from importlib import metadata
 from pathlib import Path
 
@@ -55,10 +54,8 @@ def missing_dependencies(requirements: list[str] | None = None) -> list[str]:
 
 
 def test() -> None:
-    """Discover and run all tests under tests/."""
-    suite = unittest.TestLoader().discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
-    raise SystemExit(not result.wasSuccessful())
+    """Run pytest over every test in the project, in parallel; extra CLI options pass through."""
+    raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", *sys.argv[1:]], cwd=ROOT))
 
 
 def app() -> None:

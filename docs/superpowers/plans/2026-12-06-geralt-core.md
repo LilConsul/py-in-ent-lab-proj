@@ -15,15 +15,15 @@ pure functions in `geralt/persona/`. Teammate modules exist
 as stubs that raise `NotImplementedError`, and the page degrades gracefully
 when it meets one.
 
-**Tech Stack:** Python 3.15, Streamlit ≥1.37, standard library `unittest`
-(project convention), uv.
+**Tech Stack:** Python 3.15, Streamlit ≥1.37, pytest + pytest-xdist (parallel), uv.
 
 **Spec:** `docs/superpowers/specs/2026-12-06-geralt-design.md`
 
 ## Global Constraints
 
-- Layout: code in `src/geralt/<area>/`, tests in `tests/<area>/test_*.py`
-  (`unittest`). Do not add project commands: there are exactly two, `uv run test`
+- Layout: code in `src/geralt/<area>/`, its tests next to it in
+  `src/geralt/<area>/tests/test_*.py` (plain pytest functions and fixtures, no
+  `unittest` classes). Project-level tests live in `tests/`. Do not add project commands: there are exactly two, `uv run test`
   and `uv run app` (already in `pyproject.toml` and `scripts/`).
 - A new subpackage must also be listed in `[tool.setuptools] packages` in `pyproject.toml`.
 - Imports are absolute: `from geralt.core.contract import COMFORT`.
@@ -65,7 +65,7 @@ when it meets one.
 
 **Files:**
 - Create: `src/geralt/core/contract.py`
-- Test: `tests/core/test_contract.py`
+- Test: `src/geralt/core/tests/test_contract.py`
 
 **Interfaces:**
 - Produces constants:
@@ -102,7 +102,7 @@ when it meets one.
   - `test_read_rejects_oversized_file`: a file over 8 MiB raises `ValueError`.
   - `test_find_geralt_snapshots_filters_kind`: in a temp dir, `a/latest.json` (geralt),
     `b/latest.json` (`kind: "room"`), and `c/latest.json` (invalid JSON) give `[a/latest.json]`.
-- [ ] **Step 2:** Run `uv run python -m unittest tests.core.test_contract -v`. Expected: fails with ImportError.
+- [ ] **Step 2:** Run `uv run test src/geralt/core/tests/test_contract.py`. Expected: fails with ImportError.
 - [ ] **Step 3: Implement.**
   - Validate exactly the fields in spec §5.1: enums, finite numbers, 0..100
     for mood/health/toxicity (in both points and state), ISO times with a
@@ -121,7 +121,7 @@ when it meets one.
 
 **Files:**
 - Create: `src/geralt/core/commands.py`
-- Test: `tests/core/test_commands.py`
+- Test: `src/geralt/core/tests/test_commands.py`
 
 **Interfaces:**
 - Produces:
@@ -157,7 +157,7 @@ when it meets one.
     - `status="completed"` gives `(False, …)`;
     - `published_at` 11 s before `now` gives `(False, …)`;
     - a running simulation snapshot published 2 s ago gives `(True, "")`.
-- [ ] **Step 2:** Run `uv run python -m unittest tests.core.test_commands -v`. Expected: fails with ImportError.
+- [ ] **Step 2:** Run `uv run test src/geralt/core/tests/test_commands.py`. Expected: fails with ImportError.
 - [ ] **Step 3: Implement.** Read in binary from `offset`. Split on `b"\n"`
   and keep the trailing fragment unconsumed. Decode each line as UTF-8 JSON.
   A valid command needs a string `id` and an `action` in `ACTIONS`, plus a
@@ -171,7 +171,7 @@ when it meets one.
 - Create: `src/geralt/analysis/events.py`, `src/geralt/analysis/stats.py`, `src/geralt/charts/figures.py` (stubs)
 - Create: `src/geralt/core/make_demo.py`, `src/geralt/core/demo.json`
 - Modify: `pyproject.toml` `[tool.setuptools.package-data]`: add `"geralt.core" = ["demo.json"]`
-- Test: `tests/core/test_demo.py`
+- Test: `src/geralt/core/tests/test_demo.py`
 
 **Interfaces:**
 - Produces the stubs, with signatures and docstrings copied verbatim from spec
@@ -197,7 +197,7 @@ when it meets one.
     > 60. Final health is between 10 and 30, and the final mood is < 35.
     Light is near 0 at sim 02:00 and > 5000 at sim 13:00 on a sunny day.
   - `test_stubs_raise_not_implemented`: `roll_events(random.Random(1), {}, 120)` and `analyze({})` raise `NotImplementedError`, and `CHARTS == []`.
-- [ ] **Step 2:** Run `uv run python -m unittest tests.core.test_demo -v`. Expected: fails.
+- [ ] **Step 2:** Run `uv run test src/geralt/core/tests/test_demo.py`. Expected: fails.
 - [ ] **Step 3: Implement.** `build_demo` is a small deterministic synthetic
   model with `random.Random(seed)`, not the issue 1 simulator: a sinusoidal
   day, soil drying about 2 %/h with refills on `water`, mood from the
@@ -216,7 +216,7 @@ when it meets one.
 **Files:**
 - Create: `src/geralt/persona/mood.py` (states, styles, situations, lines)
 - Create: `src/geralt/persona/card.py` (`ASSETS_DIR`, `image_for_state`, `card_html`)
-- Test: `tests/persona/test_mood.py`, `tests/persona/test_card.py`
+- Test: `src/geralt/persona/tests/test_mood.py`, `src/geralt/persona/tests/test_card.py`
 
 **Interfaces:**
 - Consumes: `COMFORT` and `parse_time` from `geralt.core.contract`.
@@ -261,7 +261,7 @@ when it meets one.
   - `test_card_html_applies_style`: the output contains `grayscale(0.8)`,
     `scale(0.64)`, the state and the HTML-escaped line (`<b>` becomes
     `&lt;b&gt;`). With `image=None`, it contains `🌿`.
-- [ ] **Step 2:** Run `uv run python -m unittest tests.persona.test_mood tests.persona.test_card -v`. Expected: fails.
+- [ ] **Step 2:** Run `uv run test src/geralt/persona/tests/test_mood.py src/geralt/persona/tests/test_card.py`. Expected: fails.
 - [ ] **Step 3: Implement.**
   - Situation thresholds come from spec §7: thirsty < 25, cold < 18, hot > 27,
     dark is daytime (07–19 sim hours) with light < 2000, toxic > 60.
@@ -283,7 +283,7 @@ when it meets one.
 - Create: `src/geralt/persona/assets/{happy,fine,grumpy,sad,dying,dead}.svg`
 - Create: `src/geralt/persona/assets/lines.json`
 - Create: `src/geralt/persona/assets/README.md` (how to replace the placeholders with real photos: same file stem, any of png/jpg/webp; a png or jpg wins over an svg)
-- Test: `tests/persona/test_assets.py`
+- Test: `src/geralt/persona/tests/test_assets.py`
 
 **Interfaces:**
 - Consumes: `STATES`, `SITUATION_PRIORITY`, `load_lines`, `image_for_state` from Task 4.
@@ -296,7 +296,7 @@ when it meets one.
     list has ≥3 entries.
   - `test_about_100_unique_lines`: the total count is between 95 and 130, with
     no duplicates and no empty strings, and every line is ≤ 120 characters.
-- [ ] **Step 2:** Run `uv run python -m unittest tests.persona.test_assets -v`. Expected: fails.
+- [ ] **Step 2:** Run `uv run test src/geralt/persona/tests/test_assets.py`. Expected: fails.
 - [ ] **Step 3: Create the assets.**
   - SVGs: a simple potted ficus drawn per state, with state-coloured leaves
     (green → yellow → brown; dead is grey with a small tombstone). Each one
@@ -310,7 +310,7 @@ when it meets one.
 
 **Files:**
 - Replace: `src/geralt/app/dashboard.py` (today a placeholder that `uv run app` already starts)
-- Test: `tests/app/test_dashboard.py` (Streamlit `AppTest.from_file(<path of dashboard.py>, default_timeout=15)`)
+- Test: `src/geralt/app/tests/test_dashboard.py` (Streamlit `AppTest.from_file(<path of dashboard.py>, default_timeout=15)`)
 
 **Interfaces:**
 - Consumes: everything from Tasks 1–5, plus `geralt.analysis.stats.analyze` and
@@ -335,7 +335,7 @@ when it meets one.
     - then `commands.jsonl` in that dir has exactly one line with `action == "water_now"`.
   - `test_stub_areas_degrade`: for the demo run, the page shows the info text
     `"Analysis: coming in issue 2"` and `"Charts: coming in issue 3"`, with no exception.
-- [ ] **Step 2:** Run `uv run python -m unittest tests.app.test_dashboard -v`. Expected: fails (the placeholder has no controls).
+- [ ] **Step 2:** Run `uv run test src/geralt/app/tests/test_dashboard.py`. Expected: fails (the placeholder has no controls).
 - [ ] **Step 3: Implement `geralt/app/dashboard.py`** following spec §8: `st.fragment(run_every=…)` refresh, a
   last-good snapshot in `session_state` that is reset when the source
   changes, and a warning on read failure.
