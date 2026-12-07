@@ -31,16 +31,17 @@ from geralt.persona.mood import (
 )
 
 LINE_SECONDS = 8
+# Labels carry the Sign's rune where a Sign fits; icons are Material Symbols built into Streamlit.
 TOGGLE_LABELS = {
-    "auto_water": "💧 Auto-water",
-    "auto_window": "💨 Aard · Auto-window",
-    "grow_lamp": "🔥 Igni · Grow lamp",
+    "auto_water": "Auto-water",
+    "auto_window": "ᚨ Aard · Window",
+    "grow_lamp": "ᛁ Igni · Lamp",
 }
 ACTION_BUTTONS = [
-    ("water_now", "💧 Water now"),
-    ("fertilize", "🧪 Swallow (fertilise)"),
-    ("banish_pests", "🕸 Yrden · Banish pests"),
-    ("revive", "🛡 Quen · Revive"),
+    ("water_now", "Water now", ":material/water_drop:"),
+    ("fertilize", "Swallow", ":material/science:"),
+    ("banish_pests", "ᛃ Yrden · Pests", ":material/pest_control:"),
+    ("revive", "ᚲ Quen · Revive", ":material/shield:"),
 ]
 
 st.set_page_config(page_title="Geralt the Ficus", page_icon="🌿", layout="wide")
@@ -65,7 +66,7 @@ with st.sidebar:
         path = Path(text).expanduser() if text.strip() else None
     else:
         path = Path(choice)
-    st.button("Rescan sessions")
+    st.button("Rescan sessions", icon=":material/refresh:")
     paused = st.checkbox("Pause updates", key="geralt_paused")
     refresh = st.selectbox("Refresh every (s)", [1, 2, 5], key="geralt_refresh")
 
@@ -164,22 +165,39 @@ def _controls(snapshot: dict) -> None:
         if demo:  # the sandbox applies it at once; redraw so the click shows now
             st.rerun(scope="fragment")
 
+    st.caption("Automation: auto-water · Aard opens the window · Igni lights the lamp")
     for toggle, label in TOGGLE_LABELS.items():
         on = snapshot["toggles"][toggle]
-        text = f"{label}: {'ON' if on else 'OFF'}"
-        tip = reason or f"Click to turn {'off' if on else 'on'}."
         clicked = st.button(
-            text, key=f"cmd_{toggle}", disabled=not enabled, help=tip, width="stretch"
+            f"{label}: {'ON' if on else 'OFF'}",
+            key=f"cmd_{toggle}",
+            icon=":material/toggle_on:" if on else ":material/toggle_off:",
+            type="primary" if on else "secondary",
+            disabled=not enabled,
+            help=reason or f"Click to turn {'off' if on else 'on'}.",
+            width="stretch",
         )
         if clicked and enabled:
             send("set_toggle", toggle=toggle, enabled=not on)
-    for action, label in ACTION_BUTTONS:
+    st.caption("Actions: Swallow fertilises · Yrden banishes pests · Quen revives")
+    for action, label, icon in ACTION_BUTTONS:
         clicked = st.button(
-            label, key=f"cmd_{action}", disabled=not enabled, help=reason or None, width="stretch"
+            label,
+            key=f"cmd_{action}",
+            icon=icon,
+            disabled=not enabled,
+            help=reason or None,
+            width="stretch",
         )
         if clicked and enabled:
             send(action)
-    if demo and st.button("ᛟ Reset the demo", key="demo_reset", width="stretch"):
+    if demo and st.button(
+        "ᛟ Reset the demo",
+        key="demo_reset",
+        icon=":material/restart_alt:",
+        type="tertiary",
+        width="stretch",
+    ):
         sandbox.reset_sandbox(sandbox.DEMO_COMMANDS)
         st.session_state.issued_id = None
         st.rerun(scope="fragment")
@@ -257,7 +275,7 @@ def view() -> None:
         st.info("The collector has not produced any measurements yet.")
         return
 
-    left, right = st.columns([2, 1])
+    left, right = st.columns([3, 2], gap="large")
     with left:
         _card(snapshot)
     with right:

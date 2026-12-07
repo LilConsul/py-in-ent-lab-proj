@@ -36,9 +36,9 @@ def font_css(directory: Path | None = None) -> str:
         return ""
     data = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"""<style>
-@font-face {{ font-family: "{FONT_FAMILY}"; unicode-range: {RUNE_RANGE};
+@font-face {{ font-family: "{FONT_FAMILY}"; unicode-range: {RUNE_RANGE}; size-adjust: 135%;
   src: url(data:font/ttf;base64,{data}) format("truetype"); }}
-h1, h2, h3, .stCaption, .gm-runes, .gm-banner {{
+h1, h2, h3, .stCaption, .stButton p, .gm-runes, .gm-banner {{
   font-family: "{FONT_FAMILY}", "Source Sans Pro", "Source Sans 3", sans-serif; }}
 </style>"""
 

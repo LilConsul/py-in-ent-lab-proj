@@ -173,3 +173,29 @@ def test_demo_care_moves_the_health_slider(app):
     app.button(key="demo_reset").click()
     app.run()
     assert app.slider(key="demo_health").value == before
+
+
+CONTROL_KEYS = [
+    "cmd_auto_water",
+    "cmd_auto_window",
+    "cmd_grow_lamp",
+    "cmd_water_now",
+    "cmd_fertilize",
+    "cmd_banish_pests",
+    "cmd_revive",
+    "demo_reset",
+]
+
+
+def test_controls_use_material_icons_not_emoji(app):
+    app.run()
+    for key in CONTROL_KEYS:
+        button = app.button(key=key)
+        assert button.proto.icon.startswith(":material/"), key
+        assert button.label.isascii() or any("ᚠ" <= ch <= "᛿" for ch in button.label), key
+
+
+def test_toggle_that_is_on_is_highlighted(app):
+    app.run()
+    assert app.button(key="cmd_grow_lamp").proto.type == "primary"  # ON in the demo
+    assert app.button(key="cmd_auto_water").proto.type == "secondary"  # OFF in the demo
