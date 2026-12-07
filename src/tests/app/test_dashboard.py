@@ -42,7 +42,8 @@ def _session(sessions_dir, name, snapshot):
 
 
 def test_running_session_is_the_default_source(app, sessions_dir, make_snapshot):
-    running = _session(sessions_dir, "20261206T100000_aaaa", make_snapshot())
+    now = datetime.now(timezone.utc).isoformat()
+    running = _session(sessions_dir, "20261206T100000_aaaa", make_snapshot(published_at=now))
     _session(sessions_dir, "20261206T110000_bbbb", make_snapshot(status="completed"))
     app.run()
     assert app.selectbox(key="geralt_source").value == str(running)
@@ -233,3 +234,14 @@ def test_demo_care_changes_the_card_without_debug(app):
     app.button(key="cmd_water_now").click()
     app.run()
     assert float(app.metric[0].value.split("/")[0]) > before
+
+
+def test_a_stale_running_session_is_not_the_default(app, sessions_dir, make_snapshot):
+    """A collector that was killed leaves "running" behind; its clock gives it away."""
+    _session(
+        sessions_dir,
+        "20261206T100000_aaaa",
+        make_snapshot(published_at="2026-12-06T10:00:00+00:00"),
+    )
+    app.run()
+    assert app.selectbox(key="geralt_source").value == "Demo"

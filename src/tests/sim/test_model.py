@@ -165,3 +165,61 @@ def test_fallback_assess_explains_problems(conditions, worse):
     assert good["mood_target"] > bad["mood_target"]
     assert good["health_per_hour"] > 0 > bad["health_per_hour"] or bad["mood_target"] < 80
     assert worse in [n["metric"] for n in bad["notices"] if n["severity"] != "ok"]
+
+
+def test_a_crashing_assess_falls_back_instead_of_stopping(monkeypatch):
+    from geralt.analysis import health
+
+    def broken(conditions):
+        raise KeyError("light")
+
+    monkeypatch.setattr(health, "assess", broken)
+    model = PlantModel(seed=1)
+    model.tick(120)
+    assert 0 <= model.health <= 100
+
+
+def test_a_nan_assess_result_is_not_trusted(monkeypatch):
+    from geralt.analysis import health
+
+    monkeypatch.setattr(
+        health,
+        "assess",
+        lambda c: {"mood_target": float("nan"), "health_per_hour": float("nan"), "notices": []},
+    )
+    model = PlantModel(seed=1)
+    before = model.health
+    model.tick(120)
+    assert model.health != 100.0 or before == 100.0
+    assert model.mood == model.mood  # not NaN
+
+
+def test_a_crashing_roll_events_means_no_events(monkeypatch):
+    from geralt.sim import events
+
+    def broken(rng, state, dt):
+        raise ValueError("oops")
+
+    monkeypatch.setattr(events, "roll_events", broken)
+    assert all(e["source"] != "random" for e in PlantModel(seed=1).tick(120))
+
+
+def test_random_events_cannot_fake_their_time_or_source(monkeypatch):
+    from geralt.sim import events
+
+    monkeypatch.setattr(
+        events,
+        "roll_events",
+        lambda rng, state, dt: [
+            {
+                "kind": "weather",
+                "detail": "rain",
+                "time": "1999-01-01T00:00:00+00:00",
+                "source": "user",
+            }
+        ],
+    )
+    model = PlantModel(seed=1)
+    [event] = [e for e in model.tick(120) if e["kind"] == "weather"]
+    assert event["source"] == "random"
+    assert event["time"] == model.sim_time.isoformat()

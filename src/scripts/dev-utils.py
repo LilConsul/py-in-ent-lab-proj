@@ -2,6 +2,7 @@
 
 import importlib.util
 import os
+import signal
 import subprocess
 import sys
 from importlib import metadata
@@ -58,6 +59,31 @@ def test() -> None:
     raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", *sys.argv[1:]], cwd=ROOT))
 
 
+STOP_TIMEOUT_S = 10
+
+
+def collector_options() -> dict:
+    """Popen options that let us stop the collector gently on Windows (CTRL_BREAK)."""
+    if os.name == "nt":
+        return {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+    return {}
+
+
+def stop_collector(process) -> None:
+    """Ask the collector to finish its session files; kill it only if it hangs.
+
+    On Windows terminate() is a hard kill, so the collector gets CTRL_BREAK instead.
+    """
+    if os.name == "nt":
+        process.send_signal(signal.CTRL_BREAK_EVENT)
+    else:
+        process.terminate()
+    try:
+        process.wait(timeout=STOP_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        process.kill()
+
+
 def app() -> None:
     """Run the collector in the background and the dashboard in the foreground.
 
@@ -75,7 +101,9 @@ def app() -> None:
         raise SystemExit(1)
     collector = None
     if importlib.util.find_spec("geralt.sim.__main__") is not None:
-        collector = subprocess.Popen([sys.executable, "-m", "geralt.sim"], cwd=ROOT)
+        collector = subprocess.Popen(
+            [sys.executable, "-m", "geralt.sim"], cwd=ROOT, **collector_options()
+        )
     else:
         print(
             banner("warning", "Collector not implemented yet (issue 1): dashboard only."),
@@ -98,6 +126,5 @@ def app() -> None:
         code = 0
     finally:
         if collector is not None:
-            collector.terminate()
-            collector.wait(timeout=10)
+            stop_collector(collector)
     raise SystemExit(code)

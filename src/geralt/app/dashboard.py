@@ -18,7 +18,13 @@ from geralt.analysis.stats import analyze
 from geralt.charts import figures
 from geralt.core import sandbox
 from geralt.core.commands import append_command, controls_enabled
-from geralt.core.contract import SESSIONS_DIR, find_geralt_snapshots, read_geralt_snapshot
+from geralt.core.contract import (
+    FRESH_SECONDS,
+    SESSIONS_DIR,
+    find_geralt_snapshots,
+    parse_time,
+    read_geralt_snapshot,
+)
 from geralt.core.make_demo import DEMO_PATH
 from geralt.persona import runes
 from geralt.persona.card import ASSETS_DIR, card_html, image_for_state
@@ -46,14 +52,24 @@ ACTION_BUTTONS = [
 ]
 
 
+STALE_RUNNING_SECONDS = 3 * FRESH_SECONDS
+
+
 def _default_source(sessions: list[Path]) -> int:
-    """Open the newest running session (what `uv run app` just started), else the demo."""
+    """Open the newest live session (what `uv run app` just started), else the demo.
+
+    A session still says "running" after its collector was killed, so it must
+    also have published recently.
+    """
+    now = datetime.now(timezone.utc)
     for number, latest in enumerate(sessions, start=1):
         try:
-            if json.loads(latest.read_text(encoding="utf-8")).get("status") == "running":
-                return number
-        except OSError, ValueError:
+            document = json.loads(latest.read_text(encoding="utf-8"))
+            age = (now - parse_time(document["published_at"])).total_seconds()
+        except OSError, ValueError, KeyError, TypeError:
             continue
+        if document.get("status") == "running" and age <= STALE_RUNNING_SECONDS:
+            return number
     return 0
 
 

@@ -16,8 +16,9 @@ no random events happen and `fallback_assess` stands in for `assess`.
 """
 
 import random
+import sys
 from datetime import datetime, timedelta, timezone
-from math import exp, pi, sin
+from math import exp, isfinite, pi, sin
 
 from geralt.analysis import health
 from geralt.core.contract import COMFORT
@@ -212,9 +213,12 @@ class PlantModel:
             rolled = events.roll_events(self.rng, self.state(), sim_dt_seconds)
         except NotImplementedError:
             return []
+        except Exception as error:  # issue 1's bug must not stop the live session
+            print(f"[model] roll_events failed: {error!r}", file=sys.stderr)
+            return []
         happened = []
         for event in rolled:
-            event = {"time": self.sim_time.isoformat(), "source": "random", **event}
+            event = {**event, "time": self.sim_time.isoformat(), "source": "random"}
             effect = event.get("effect") or {}
             if "weather" in effect:
                 self.weather = effect["weather"]
@@ -237,6 +241,12 @@ class PlantModel:
             "daytime": int(self._hour()) in LAMP_HOURS,
         }
         try:
-            return health.assess(conditions)
+            reaction = health.assess(conditions)
+            if all(isfinite(reaction[k]) for k in ("mood_target", "health_per_hour")):
+                return reaction
+            print(f"[model] assess gave non-finite numbers: {reaction!r}", file=sys.stderr)
         except NotImplementedError:
-            return fallback_assess(conditions)
+            pass
+        except Exception as error:  # issue 2's bug must not stop the live session
+            print(f"[model] assess failed: {error!r}", file=sys.stderr)
+        return fallback_assess(conditions)

@@ -33,3 +33,52 @@ def test_ignores_optional_extras(dev_utils):
 def test_banner_is_plain_text_when_no_color_is_set(dev_utils, monkeypatch):
     monkeypatch.setenv("NO_COLOR", "1")
     assert dev_utils["banner"]("error", "boom") == "[ERROR] boom"
+
+
+class _FakeProcess:
+    def __init__(self, exits=True):
+        self.exits, self.calls = exits, []
+
+    def send_signal(self, sig):
+        self.calls.append(("signal", sig))
+
+    def terminate(self):
+        self.calls.append(("terminate",))
+
+    def wait(self, timeout=None):
+        import subprocess
+
+        self.calls.append(("wait", timeout))
+        if not self.exits:
+            raise subprocess.TimeoutExpired("collector", timeout)
+        return 0
+
+    def kill(self):
+        self.calls.append(("kill",))
+
+
+def test_stop_collector_asks_politely_then_waits(dev_utils):
+    process = _FakeProcess()
+    dev_utils["stop_collector"](process)
+    assert process.calls[0][0] in {"signal", "terminate"}
+    assert process.calls[1][0] == "wait"
+    assert ("kill",) not in process.calls
+
+
+def test_stop_collector_kills_only_after_a_timeout(dev_utils):
+    process = _FakeProcess(exits=False)
+    dev_utils["stop_collector"](process)
+    assert process.calls[-1] == ("kill",)
+
+
+@pytest.mark.skipif(__import__("os").name != "nt", reason="Windows only")
+def test_on_windows_the_collector_gets_ctrl_break(dev_utils):
+    import signal
+    import subprocess
+
+    assert dev_utils["collector_options"]() == {
+        "creationflags": subprocess.CREATE_NEW_PROCESS_GROUP
+    }
+    process = _FakeProcess()
+    dev_utils["stop_collector"](process)
+    assert process.calls[0] == ("signal", signal.CTRL_BREAK_EVENT)

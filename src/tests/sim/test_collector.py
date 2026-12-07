@@ -168,3 +168,53 @@ def test_write_snapshot_gives_up_when_the_file_stays_locked(tmp_path, monkeypatc
     with pytest.raises(PermissionError):
         write_snapshot(tmp_path / "latest.json", {"a": 1})
     assert not (tmp_path / "latest.json.tmp").exists()
+
+
+@pytest.mark.skipif(not hasattr(__import__("signal"), "SIGBREAK"), reason="Windows only")
+def test_ctrl_break_marks_interrupted(tmp_path, monkeypatch):
+    """`uv run app` stops the collector on Windows with CTRL_BREAK, not a hard kill."""
+    import signal
+
+    calls = {"n": 0}
+    original = PlantModel.tick
+
+    def tick(self, sim_dt_seconds):
+        calls["n"] += 1
+        if calls["n"] == 3:
+            signal.raise_signal(signal.SIGBREAK)
+        return original(self, sim_dt_seconds)
+
+    monkeypatch.setattr(PlantModel, "tick", tick)
+    code = main(["--ticks", "10", "--interval", "0", "--output", str(tmp_path)])
+    assert code == 130
+    assert _json(_only_session(tmp_path) / "session.json")["status"] == "interrupted"
+
+
+def test_a_busy_latest_json_skips_one_publish_without_stopping(collector, session, monkeypatch):
+    real = collector_module.write_snapshot
+    busy = {"left": 1}
+
+    def flaky(path, document):
+        if path.name == "latest.json" and busy["left"]:
+            busy["left"] -= 1
+            raise PermissionError(5, "Access is denied")
+        real(path, document)
+
+    monkeypatch.setattr(collector_module, "write_snapshot", flaky)
+    collector.step()
+    collector.step()
+    assert len(read_geralt_snapshot(session / "latest.json")["points"]) == 2
+
+
+def test_finish_records_the_status_even_if_latest_json_stays_busy(collector, session, monkeypatch):
+    collector.step()
+    real = collector_module.write_snapshot
+
+    def latest_locked(path, document):
+        if path.name == "latest.json":
+            raise PermissionError(5, "Access is denied")
+        real(path, document)
+
+    monkeypatch.setattr(collector_module, "write_snapshot", latest_locked)
+    collector.finish("interrupted")
+    assert _json(session / "session.json")["status"] == "interrupted"

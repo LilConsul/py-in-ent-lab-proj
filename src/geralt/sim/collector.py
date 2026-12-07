@@ -126,18 +126,29 @@ class Collector:
         document = self._document("running")
         validate_geralt_snapshot(document)  # a model bug stops here, not in the dashboard
         self._archive(point, new_events, [c["id"] for c in commands])
-        write_snapshot(self.session / "latest.json", document)
+        try:
+            write_snapshot(self.session / "latest.json", document)
+        except PermissionError as error:  # still busy after the retries: publish next tick
+            print(f"[collector] latest.json busy, skipped one publish: {error}", file=sys.stderr)
         self.last_good = document
         self.ticks += 1
         return document
 
     def finish(self, status: str) -> None:
-        """Record the final status in session.json and in the last good latest.json."""
+        """Record the final status in session.json and in the last good latest.json.
+
+        Each file is written on its own, so one that stays locked cannot stop the other.
+        """
+        self.metadata.update(status=status, finished_at=_now(), ticks=self.ticks)
+        documents = [(self.session / "session.json", self.metadata)]
         if self.last_good is not None:
             final = {**self.last_good, "status": status, "published_at": _now()}
-            write_snapshot(self.session / "latest.json", final)
-        self.metadata.update(status=status, finished_at=_now(), ticks=self.ticks)
-        write_snapshot(self.session / "session.json", self.metadata)
+            documents.append((self.session / "latest.json", final))
+        for path, document in documents:
+            try:
+                write_snapshot(path, document)
+            except OSError as error:
+                print(f"[collector] could not finalise {path.name}: {error}", file=sys.stderr)
 
     def _document(self, status: str) -> dict:
         return {
@@ -184,8 +195,13 @@ def _parse(argv: list[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def _stop_on_sigterm(signum, frame) -> None:
+def _stop_on_signal(signum, frame) -> None:
     raise KeyboardInterrupt
+
+
+# SIGTERM elsewhere; on Windows `uv run app` sends CTRL_BREAK (SIGBREAK) instead,
+# because terminate() there is a hard kill that would leave the session "running".
+STOP_SIGNALS = [getattr(signal, name) for name in ("SIGTERM", "SIGBREAK") if hasattr(signal, name)]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -196,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     sim_start = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     collector = Collector(session, PlantModel(seed, sim_start), args.time_scale, seed)
     print(f"[collector] session {session}", flush=True)
-    previous = signal.signal(signal.SIGTERM, _stop_on_sigterm)
+    previous = {number: signal.signal(number, _stop_on_signal) for number in STOP_SIGNALS}
     next_tick = time.monotonic()
     try:
         while args.ticks is None or collector.ticks < args.ticks:
@@ -211,6 +227,7 @@ def main(argv: list[str] | None = None) -> int:
         collector.finish("failed")
         return 1
     finally:
-        signal.signal(signal.SIGTERM, previous)
+        for number, handler in previous.items():
+            signal.signal(number, handler)
     collector.finish("completed")
     return 0
