@@ -1,8 +1,10 @@
 """The `uv run app` pre-flight check reports missing or outdated dependencies."""
 
+import os
 import runpy
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 DEV_UTILS = Path(__file__).resolve().parents[1] / "scripts" / "dev-utils.py"
 
@@ -22,3 +24,10 @@ class DependencyCheckTests(unittest.TestCase):
 
     def test_ignores_optional_extras(self):
         self.assertEqual(self.missing(['surely-not-installed-pkg; extra == "docs"']), [])
+
+
+class BannerTests(unittest.TestCase):
+    def test_plain_text_when_no_color_is_set(self):
+        banner = runpy.run_path(str(DEV_UTILS))["banner"]
+        with patch.dict(os.environ, {"NO_COLOR": "1"}):
+            self.assertEqual(banner("error", "boom"), "[ERROR] boom")
